@@ -171,7 +171,7 @@ details.ss .in{padding:0 14px 14px}
 </style>
 
 <style>
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:700;gap:3px}
 nav.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--berry)}
@@ -209,6 +209,7 @@ details.card summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 <nav class="tabs" id="tabs">
 <a href="#today" data-t="today"><svg viewBox="0 0 24 24"><path d="M6 12h12M4 9v6M20 9v6M2 11v2M22 11v2"/></svg>Today</a>
 <a href="#food" data-t="food"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg>Food</a>
+<a href="#journal" data-t="journal"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6M5 17a3 3 0 0 1 3-3h11"/></svg>Journal</a>
 <a href="#week" data-t="train"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Train</a>
 <a href="#history" data-t="progress"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
 <a href="#goals" data-t="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Goals</a>
@@ -380,7 +381,7 @@ nav.tabs a svg{position:relative;width:22px;height:22px;margin-top:3px}nav.tabs 
 
 /* motion */
 .pg-in{animation:pageIn .42s var(--ease) both}
-.pg-in .card,.pg-in .ex,.pg-in .day,.pg-in .kpi,.pg-in .gl,.pg-in .dcard,.pg-in .lc,.pg-in details.ss,.pg-in .qa,.pg-in .motiv,.pg-in .li{animation:rise .55s var(--ease) both;animation-delay:var(--d,0ms)}
+.pg-in .card,.pg-in .ex,.pg-in .day,.pg-in .jdd,.pg-in .kpi,.pg-in .gl,.pg-in .dcard,.pg-in .lc,.pg-in details.ss,.pg-in .qa,.pg-in .motiv,.pg-in .li{animation:rise .55s var(--ease) both;animation-delay:var(--d,0ms)}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -415,7 +416,24 @@ img,video{max-width:100%}
 .gl3{color:var(--amber);margin:2px 0 4px}.gl3:empty{display:none}
 .prc{border-color:rgba(255,179,31,.45)!important;background:linear-gradient(160deg,rgba(255,179,31,.12),transparent),var(--card)!important}
 .gex .fld{margin:8px 0}.fe.gl2{align-items:center}
+
+/* save indicator + journal */
+.sync.sv-ok{color:var(--ok)}.sync.sv-err{color:var(--danger);font-weight:700}
+nav.tabs a{font-size:10.5px}nav.tabs a::before{width:48px;margin-left:-24px}
+.jweek{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr)) 36px;gap:4px;align-items:center;margin:12px 0 8px}.jweek .chip{padding:0;min-height:40px;display:grid;place-items:center}
+.jdd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s var(--ease)}
+.jdd span{font-size:11px;color:var(--mute);font-weight:700}.jdd b{font-family:var(--num);font-size:20px;line-height:1}.jdd i{width:6px;height:6px;border-radius:50%;background:transparent}.jdd i.has{background:var(--berry)}
+.jdd.now{border-color:rgba(255,79,123,.6)}.jdd.on{background:var(--grad);border-color:transparent}.jdd.on span{color:#fff}.jdd.on i.has{background:#fff}.jdd:disabled{opacity:.3}.jdd:active{transform:scale(.94)}
+.jday{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin:14px 2px 0}
+.jr{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.jr:last-child{border-bottom:0}
+.jic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent)}.jic svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jm{display:flex;flex-direction:column;gap:2px}.jm b{font-size:15px;line-height:1.3}
+.ja{display:flex;gap:6px;margin-top:8px}.ja button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-size:13px;font-weight:700;transition:transform .15s var(--ease)}.ja button:active{transform:scale(.94)}.ja .del{color:var(--danger)}
+.jempty{text-align:center}.jempty .btn{margin-top:10px}
+.jt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}.jt span{color:var(--mute)}.jt b{text-align:right}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 </style>
+
 
 <script>
 {
@@ -622,19 +640,19 @@ let store={mode:'pending'};
 let draft=null,lastRes=null;
 const UI={lq:'',lcat:'All',leq:'Any',scope:'every',swapScope:'today',strEx:null,delArm:null};
 try{const d=localStorage.getItem('hindfit-draft');if(d)draft=JSON.parse(d)}catch(e){}
-const saveDraft=()=>{try{draft?localStorage.setItem('hindfit-draft',JSON.stringify(draft)):localStorage.removeItem('hindfit-draft')}catch(e){}};
+const saveDraft=()=>{try{draft?localStorage.setItem('hindfit-draft',JSON.stringify(draft)):localStorage.removeItem('hindfit-draft')}catch(e){}try{if(typeof LDB!=='undefined'&&LDB.ok)metaSet('draft',draft?clean(draft):null).catch(()=>{})}catch(e){}};
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
 const clean=o=>JSON.parse(JSON.stringify(o));
 function prune(){const cut=addD(today(),-60);for(const k of ['ovr','dsw','check'])for(const d of Object.keys(S.p[k]||{}))if(d<cut)delete S.p[k][d]}
 function localWrite(){try{localStorage.setItem('hindfit-v1',JSON.stringify({p:S.p,sess:S.sess,days:S.days,foods:S.foods,goals:S.goals,body:S.body,notif:S.notif,rem:S.rem,gym:S.gym}));return true}catch(e){return false}}
 let pT=null;
-function saveProfile(){prune();clearTimeout(pT);pT=setTimeout(async()=>{if(store.mode==='db'){try{await store.db.doc(store.base+'/profile').set(clean(S.p))}catch(e){toast('Could not save — check your connection')}}else localWrite()},500)}
-async function saveSess(s){if(store.mode==='db'){try{await store.db.doc(store.base+'/s_'+s.id).set(clean(s))}catch(e){toast('Could not save the session — check your connection')}}else localWrite()}
-async function delSess(id){S.sess=S.sess.filter(s=>s.id!==id);if(store.mode==='db'){try{await store.db.doc(store.base+'/s_'+id).delete()}catch(e){toast('Could not delete')}}else localWrite()}
+function saveProfile(){prune();if(store.mode==='db'){setSave('saving');debounce('profile',async()=>{try{await store.db.doc(store.base+'/profile').set(clean(S.p));setSave('saved')}catch(e){toast('Could not save — check your connection')}},500)}else qPut('profile',S.p)}
+async function saveSess(s){if(store.mode==='db'){try{await store.db.doc(store.base+'/s_'+s.id).set(clean(s))}catch(e){toast('Could not save the session — check your connection')}}else qPut('s_'+s.id,{...s,kind:'sess'})}
+async function delSess(id){S.sess=S.sess.filter(s=>s.id!==id);if(store.mode==='db'){try{await store.db.doc(store.base+'/s_'+id).delete()}catch(e){toast('Could not delete')}}else qDel('s_'+id)}
 function setSync(){const el=$('#sync');if(window.HF_PWA&&store.mode!=='pending'){el.textContent=`Saved on this iPhone · ${S.sess.length} workouts · back up from Profile`;return}el.textContent=store.mode==='db'?`Saved to your Claude account · ${S.sess.length} workout${S.sess.length===1?'':'s'} · ${Object.values(S.days).filter(dayHasFood).length} food days logged`:store.mode==='local'?'Saved in this browser only (sign in on claude.ai to keep it across devices)':'Loading your data…'}
 async function boot(){
   let done=false;
-  const local=()=>{if(done)return;done=true;store={mode:'local'};try{const raw=localStorage.getItem('hindfit-v1');if(raw){const d=JSON.parse(raw);S.p={...DEF,...d.p};S.sess=d.sess||[];Object.values(d.days||{}).forEach(loadV2);Object.values(d.body||{}).forEach(loadV2);Object.values(d.gym||{}).forEach(loadV2);for(const k of ['foods','goals','notif','rem'])if(d[k])loadV2(d[k])}}catch(e){}render()};
+  const local=async()=>{if(done)return;done=true;try{await localLoad()}catch(e){store={mode:'safe',err:String(e&&e.message||e)}}render()};
   const t=setTimeout(local,10000);
   try{
     if(!window.claude||typeof claude.use!=='function'){clearTimeout(t);return local()}
@@ -1149,8 +1167,8 @@ const toHM=m=>pad(Math.floor(((m%1440)+1440)%1440/60))+':'+pad(((m%60)+60)%60);
 const dT={};
 function sumOf(t){const r=reportData(t);return {kind:'sum',...r,updated:new Date().toISOString()}}
 async function mirror(t){if(store.mode!=='db')return;try{await store.db.doc('hind/sum_'+t).set(clean(sumOf(t)))}catch(e){}}
-function saveDay(t){clearTimeout(dT[t]);dT[t]=setTimeout(async()=>{const d=S.days[t];if(!d)return;if(store.mode==='db'){try{await store.db.doc(store.base+'/d_'+t).set(clean(d))}catch(e){toast('Could not save — check your connection')}mirror(t)}else localWrite()},350)}
-async function saveDoc(name,obj){if(store.mode==='db'){try{await store.db.doc(store.base+'/'+name).set(clean(obj))}catch(e){toast('Could not save — check your connection')}}else localWrite()}
+function saveDay(t){const d0=S.days[t];if(!d0)return;if(store.mode!=='db'){qPut('d_'+t,d0);return}setSave('saving');debounce('day'+t,async()=>{const d=S.days[t];if(!d)return;try{await store.db.doc(store.base+'/d_'+t).set(clean(d));setSave('saved')}catch(e){toast('Could not save — check your connection')}mirror(t)},350)}
+async function saveDoc(name,obj){if(store.mode==='db'){try{await store.db.doc(store.base+'/'+name).set(clean(obj))}catch(e){toast('Could not save — check your connection')}}else qPut(name,obj)}
 const saveGoals=()=>saveDoc('goals',S.goals),saveFoods=()=>saveDoc('foods',S.foods),saveNotif=()=>saveDoc('notif',S.notif);
 function saveBody(dt){saveDoc('b_'+dt,S.body[dt]);mirror(dt)}
 function loadV2(v){if(v.kind==='day'){S.days[v.date]={...day(v.date),...v};return true}if(v.kind==='body'){S.body[v.date]=v;return true}if(v.kind==='foods'){S.foods={...S.foods,...v};return true}if(v.kind==='goals'){S.goals={...GDEF,...v};return true}if(v.kind==='gym'){S.gym[v.id]=v;return true}if(v.kind==='rem'){S.rem=v;S.remLoaded=true;return true}if(v.kind==='notif'){S.notif={...JSON.parse(JSON.stringify(NDEF)),...v};return true}return false}
@@ -1598,7 +1616,7 @@ function glance(){const t=today(),{T,tot,rem}=mealPlan(t),d=S.days[t]||{},ad=ada
   ${ad.length?`<ul class="notes" style="margin-top:10px">${ad.slice(0,2).map(a=>`<li>${esc(a.msg)}</li>`).join('')}</ul>`:''}</div>`}
 /* ---- subnav ---- */
 const SUBS={train:[['week','Week plan'],['library','Exercise library']],progress:[['history','Workouts'],['gym','Gym log'],['body','Body'],['reports','Reports']],goals:[['goals','Goals'],['reminders','Reminders'],['health','Apple Health']]};
-const TAB_OF={today:'today',log:'today',food:'food',fuel:'food',week:'train',library:'train',history:'progress',body:'progress',reports:'progress',result:'progress',gym:'progress',gymedit:'progress',gymrep:'progress',goals:'goals',reminders:'goals',health:'goals'};
+const TAB_OF={today:'today',log:'today',food:'food',fuel:'food',week:'train',library:'train',history:'progress',journal:'journal',body:'progress',reports:'progress',result:'progress',gym:'progress',gymedit:'progress',gymrep:'progress',goals:'goals',reminders:'goals',health:'goals'};
 function subnav(r){const g=TAB_OF[r],s=SUBS[g];return s?`<nav class="subnav" aria-label="Section">${s.map(([k,l])=>`<a href="#${k}" class="${k===r?'on':''}">${l}</a>`).join('')}</nav>`:''}
 /* ---- v2 events ---- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v,t=today();
@@ -1689,7 +1707,7 @@ async function exportAll(btn){const old=btn&&btn.textContent;if(btn)btn.textCont
 let impData=null;
 async function importFile(f){try{const d=JSON.parse(await f.text());if(d.app!=='HIND FIT AI'||!d.p)throw 0;impData=d;
   openSheet(`<h2 style="margin-top:4px">Import backup</h2><p>Backup from ${esc(new Date(d.exported).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}:</p><ul><li><b>${(d.sess||[]).length}</b> workouts</li><li><b>${Object.values(d.days||{}).filter(dayHasFood).length}</b> days of food logs</li><li><b>${Object.keys(d.body||{}).length}</b> body check-ins</li><li><b>${Object.keys(d.gym||{}).length}</b> gym reports</li><li><b>${Object.keys(d.photos||{}).length}</b> photos</li><li>Profile, goals, custom foods, saved meals and reminder schedule</li></ul><p class="note">This replaces what is currently in HIND FIT ${window.HF_PWA?'on this iPhone':'in your Claude account'}.</p><button class="btn big" data-act="impgo">REPLACE WITH THIS BACKUP</button>`)}catch(e){toast('This is not a HIND FIT backup file')}}
-async function saveAllDocs(){if(store.mode!=='db'){localWrite();return}const w=(n,o)=>store.db.doc(store.base+'/'+n).set(clean(o));
+async function saveAllDocs(){if(store.mode!=='db'){await localReplaceAll();return}const w=(n,o)=>store.db.doc(store.base+'/'+n).set(clean(o));
   await w('profile',S.p);for(const s of S.sess)await w('s_'+s.id,{...s,kind:'sess'});for(const d of Object.values(S.days))await w('d_'+d.date,d);for(const b of Object.values(S.body))await w('b_'+b.date,{...b,kind:'body'});
   for(const g of Object.values(S.gym))await w('g_'+g.id,{...g,kind:'gym'});await w('foods',S.foods);await w('goals',S.goals);await w('notif',S.notif);if(S.rem)await w('rem',S.rem)}
 async function importGo(){const d=impData;if(!d)return;$('#sb').innerHTML='<h2 style="margin-top:4px">Importing…</h2><p class="muted" id="impst">Copying photos</p>';
@@ -1702,7 +1720,7 @@ async function importGo(){const d=impData;if(!d)return;$('#sb').innerHTML='<h2 s
   const st=$('#impst');if(st)st.textContent='Saving…';try{await saveAllDocs()}catch(e){toast('Some items could not be saved — check your connection')}
   impData=null;closeSheet();render();toast('Backup imported')}
 function dataSection(){const k=(()=>{try{return localStorage.getItem('hindfit-ai-key')||''}catch(e){return ''}})();
-  return `<h3 style="margin-top:22px">Your data</h3><p class="small muted">${window.HF_PWA?'Everything is saved on this iPhone and stays when you close the app. Export a backup now and then (photos included) and keep it in Files or iCloud Drive.':'Everything is saved in your Claude account. Export a backup file to move your data into the installed iPhone app.'}</p>
+  return `<h3 style="margin-top:22px">Your data</h3><div id="storinfo"></div><p class="small muted">${window.HF_PWA?'Everything is saved on this iPhone and stays when you close the app. Export a backup now and then (photos included) and keep it in Files or iCloud Drive.':'Everything is saved in your Claude account. Export a backup file to move your data into the installed iPhone app.'}</p>
   <div class="row"><button class="btn" type="button" data-act="export">Export all my data</button><button class="btn ghost" type="button" data-act="import">Import a backup</button></div>
   ${window.HF_PWA?`<h3 style="margin-top:22px">AI features (optional)</h3><p class="small muted">Meal-photo analysis, label reading and coaching notes use Claude through an Anthropic API key, billed by Anthropic per use (separate from a Claude subscription). Get one at console.anthropic.com → API keys. It is stored only on this iPhone.</p>
   <label class="fld">Anthropic API key<input id="aikey" type="password" autocomplete="off" value="${esc(k)}" placeholder="sk-ant-…"></label><button class="btn sm ghost" type="button" data-act="aikeysave">${k?'Update key':'Save key'}</button>${k?' <button class="btn sm ghost" type="button" data-act="aikeydel">Remove key</button>':''}`:''}`}
@@ -1839,8 +1857,8 @@ function newGym(date,fromSess){const g={kind:'gym',id:gid(),date:date||today(),s
     g.muscles=[...mus]}
   if(!g.ex.length)g.ex.push(gEx());return g}
 function gMusOf(ex){if(!ex)return '';if(ex.id==='calf-raise')return 'Calves';if(ex.slot==='arms')return ex.pat==='curl'?'Biceps':'Triceps';return {Legs:'Legs',Glutes:'Glutes',Back:'Back',Chest:'Chest',Shoulders:'Shoulders',Abs:'Abs'}[ex.cat]||''}
-const saveGymT={};function saveGym(g,now){g.updated=new Date().toISOString();S.gym[g.id]=g;clearTimeout(saveGymT[g.id]);const go=()=>{saveDoc('g_'+g.id,g);mirror(g.date)};if(now)go();else saveGymT[g.id]=setTimeout(go,500)}
-async function delGym(id){const g=S.gym[id];delete S.gym[id];if(store.mode==='db'){try{await store.db.doc(store.base+'/g_'+id).delete()}catch(e){toast('Could not delete')}}else localWrite();if(g)mirror(g.date)}
+const saveGymT={};function saveGym(g,now){g.updated=new Date().toISOString();S.gym[g.id]=g;clearTimeout(saveGymT[g.id]);const go=()=>{saveDoc('g_'+g.id,g);mirror(g.date)};if(now||store.mode!=='db')go();else debounce('gym'+g.id,go,500)}
+async function delGym(id){const g=S.gym[id];delete S.gym[id];if(store.mode==='db'){try{await store.db.doc(store.base+'/g_'+id).delete()}catch(e){toast('Could not delete')}}else qDel('g_'+id);if(g)mirror(g.date)}
 const gDone=g=>g.status==='completed'||g.status==='partial';
 const gList=()=>Object.values(S.gym).sort((a,b)=>a.date===b.date?(a.created<b.created?1:-1):(a.date<b.date?1:-1));
 /* --- calculations --- */
@@ -1965,6 +1983,187 @@ document.addEventListener('input',e=>{const el=e.target,g=S.gym[UI.gid];if(!g||r
     saveGym(g);gRefreshSum()}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='gchSel'){UI.gch=el.value;drawCharts();return}const g=S.gym[UI.gid];if(!g||route!=='gymedit')return;if(el.dataset.gk==='muscle'){const ex=g.ex[+el.dataset.ge];if(ex){ex.muscle=el.value;saveGym(g)}}if(el.dataset.gf==='date'&&el.value){g.date=el.value>today()?today():el.value;saveGym(g)}});
 
+/* ================= v7: durable storage (IndexedDB, per-record, safe init) ================= */
+const LDB={name:'hindfit-data',ver:1,db:null,ok:false,persisted:null};
+function ldbOpen(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open(LDB.name,LDB.ver)}catch(e){return rej(e)}
+  r.onupgradeneeded=()=>{const db=r.result;for(const s of ['docs','meta','snaps'])if(!db.objectStoreNames.contains(s))db.createObjectStore(s)}; // only ever ADDS stores, never deletes
+  r.onsuccess=()=>{LDB.db=r.result;LDB.db.onversionchange=()=>{try{LDB.db.close()}catch(e){}};res(LDB.db)};r.onerror=()=>rej(r.error||new Error('open failed'));r.onblocked=()=>rej(new Error('Storage is busy in another window'))})}
+function ltx(store,mode,fn){return new Promise((res,rej)=>{let t;try{t=LDB.db.transaction(store,mode)}catch(e){return rej(e)}let out;try{fn(t.objectStore(store),v=>{out=v})}catch(e){try{t.abort()}catch(_){}return rej(e)}t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error||new Error('write failed'));t.onabort=()=>rej(t.error||new Error('write aborted'))})}
+const ldbAll=(store='docs')=>ltx(store,'readonly',(st,set)=>{const out=[];const c=st.openCursor();c.onsuccess=()=>{const cu=c.result;if(cu){out.push([cu.key,cu.value]);cu.continue()}else set(out)}});
+const metaGet=k=>ltx('meta','readonly',(st,set)=>{const q=st.get(k);q.onsuccess=()=>set(q.result)});
+const metaSet=(k,v)=>ltx('meta','readwrite',st=>{st.put(v,k)});
+async function snapshot(reason){if(!LDB.ok)return;const all=await ldbAll();if(!all.length)return;const key=new Date().toISOString();
+  await ltx('snaps','readwrite',st=>{st.put({at:key,reason,n:all.length,docs:all},key)});
+  const keys=(await ldbAll('snaps')).map(x=>x[0]).sort();const old=keys.slice(0,Math.max(0,keys.length-12));if(old.length)await ltx('snaps','readwrite',st=>{old.forEach(k=>st.delete(k))})}
+function legacyPairs(d){const out=[];if(d.p)out.push(['profile',{...d.p,kind:'profile'}]);for(const s of d.sess||[])if(s&&s.id)out.push(['s_'+s.id,{...s,kind:'sess'}]);
+  for(const v of Object.values(d.days||{}))if(v&&v.date)out.push(['d_'+v.date,{...v,kind:'day'}]);for(const v of Object.values(d.body||{}))if(v&&v.date)out.push(['b_'+v.date,{...v,kind:'body'}]);
+  for(const v of Object.values(d.gym||{}))if(v&&v.id)out.push(['g_'+v.id,{...v,kind:'gym'}]);for(const k of ['foods','goals','notif','rem'])if(d[k])out.push([k,{...d[k],kind:k}]);return out}
+function applyDocs(pairs){const ss=[];let bad=0;for(const [k,v] of pairs){try{if(!v||typeof v!=='object'){bad++;continue}if(k==='profile')S.p={...DEF,...v};else if(v.kind==='sess'||String(k).startsWith('s_'))ss.push(v);else if(!loadV2(v))bad++}catch(e){bad++}}
+  S.sess=ss.filter(s=>s&&s.items).sort((a,b)=>a.id-b.id);LDB.count=pairs.length;LDB.bad=bad}
+async function localLoad(){
+  let idb=false;try{await ldbOpen();idb=true}catch(e){LDB.openErr=String(e&&e.message||e)}
+  if(!idb){ // IndexedDB unavailable (rare): fall back to the old browser storage, read-safe
+    const raw=localStorage.getItem('hindfit-v1');if(raw){const d=JSON.parse(raw);applyDocs(legacyPairs(d))}store={mode:'local',idb:false};return}
+  LDB.ok=true;let all=await ldbAll();const info=(await metaGet('info'))||{};
+  if(!all.length){let raw=null;try{raw=localStorage.getItem('hindfit-v1')}catch(e){}
+    if(raw){let d;try{d=JSON.parse(raw)}catch(e){throw new Error('Your earlier saved data could not be read, so it was left exactly as it is.')}
+      const pairs=legacyPairs(d);await ltx('snaps','readwrite',st=>{st.put({at:new Date().toISOString(),reason:'Copy of data from the previous app version',n:pairs.length,docs:pairs},'legacy-'+new Date().toISOString())});
+      await ltx('docs','readwrite',st=>{for(const [k,v] of pairs)st.put(v,k)});all=await ldbAll();if(all.length<pairs.length)throw new Error('The upgrade check failed — your earlier data was left untouched.');
+      info.migratedAt=new Date().toISOString();info.migratedCount=pairs.length}}  // the old copy in browser storage is kept as an extra backup
+  const now=new Date().toISOString();Object.assign(info,{schema:2,lastOpen:now,opens:(info.opens||0)+1});if(!info.created)info.created=now;await metaSet('info',info);LDB.info=info;
+  applyDocs(all);store={mode:'local',idb:true};
+  try{const dr=await metaGet('draft');if(dr&&!draft)draft=dr}catch(e){}
+  if(all.length){try{const last=await metaGet('lastSnap');if(!last||Date.now()-Date.parse(last)>20*3600e3){await snapshot('Daily automatic backup');await metaSet('lastSnap',now)}}catch(e){}}
+  try{if(navigator.storage&&navigator.storage.persist){LDB.persisted=(await navigator.storage.persisted())||(await navigator.storage.persist())}}catch(e){}}
+/* --- write queue: every change is written as its own record, right away --- */
+const WQ=new Map();let wqT=null,wqBusy=false,saveState='saved',saveErr='',lastSaved=null;
+function qPut(k,v){WQ.set(k,{v:clean(v)});schedFlush()}
+function qDel(k){WQ.set(k,{del:true});schedFlush()}
+function schedFlush(){setSave('saving');clearTimeout(wqT);if(!wqBusy&&store.mode!=='pending'&&store.mode!=='safe')flushQ();else wqT=setTimeout(flushQ,40)}
+async function flushQ(){if(store.mode==='pending'){wqT=setTimeout(flushQ,200);return}if(store.mode==='safe'){setSave('blocked');return}
+  if(wqBusy){clearTimeout(wqT);wqT=setTimeout(flushQ,80);return}if(!WQ.size){setSave('saved');return}
+  wqBusy=true;const batch=[...WQ.entries()];WQ.clear();
+  try{if(LDB.ok)await ltx('docs','readwrite',st=>{for(const [k,o] of batch)o.del?st.delete(k):st.put(o.v,k)});else if(!localWrite())throw new Error('Phone storage is full or unavailable');
+    lastSaved=new Date();setSave(WQ.size?'saving':'saved')}
+  catch(e){for(const [k,o] of batch)if(!WQ.has(k))WQ.set(k,o);saveErr=String(e&&e.message||e);setSave('error');clearTimeout(wqT);wqT=setTimeout(flushQ,4000)}
+  finally{wqBusy=false}}
+const DEB={};function debounce(key,fn,ms){if(DEB[key])clearTimeout(DEB[key].t);DEB[key]={fn,t:setTimeout(()=>{delete DEB[key];fn()},ms)}}
+function flushDeb(){for(const k of Object.keys(DEB)){const d=DEB[k];clearTimeout(d.t);delete DEB[k];try{d.fn()}catch(e){}}}
+window.HF_flush=async()=>{flushDeb();clearTimeout(wqT);await flushQ()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')window.HF_flush()});
+addEventListener('pagehide',()=>window.HF_flush());
+addEventListener('beforeunload',e=>{flushDeb();if(WQ.size&&store.mode!=='safe'){flushQ()}});
+/* --- save indicator --- */
+function setSave(s){saveState=s;setSync()}
+setSync=function(){const el=$('#sync');if(!el)return;el.classList.remove('sv-err','sv-ok');
+  if(store.mode==='pending'){el.textContent='Opening your data…';return}
+  if(store.mode==='safe'){el.textContent='Safe mode — nothing is being changed';el.classList.add('sv-err');return}
+  if(store.mode==='db'){el.textContent=saveState==='saving'?'Saving…':`Saved to your Claude account ✓ · ${S.sess.length} workouts`;return}
+  const where=window.HF_PWA?(LDB.ok?'on this iPhone':'in browser storage'):'in this browser';
+  const sep=window.HF_PWA&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?' · Safari copy (separate from your Home Screen app)':'';
+  if(saveState==='saving'){el.textContent='Saving…';return}
+  if(saveState==='error'){el.textContent='Not saved yet — retrying ('+saveErr+')';el.classList.add('sv-err');return}
+  el.textContent=`All changes saved ${where} ✓${lastSaved?' '+lastSaved.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):''}${sep}`;el.classList.add('sv-ok')};
+/* --- safe mode screen --- */
+function safeHtml(){return `<div class="wrap"><div class="card" style="margin-top:18px;border-color:var(--danger)"><h3>Your data couldn’t be opened</h3><p>${esc(store.err||'Unknown storage error')}</p><p class="small muted">To protect it, HIND FIT is in <b>safe mode</b>: nothing will be saved, reset or overwritten. Your records are still stored on the phone.</p>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button><button class="btn ghost" data-act="rawexport">Export stored data</button></div>
+  <p class="small muted" style="margin-top:10px">If this keeps happening, export the stored data and send it to Claude for help.</p></div></div>`}
+async function rawExport(){const out={app:'HIND FIT AI',format:1,raw:true,exported:new Date().toISOString(),idb:null,legacy:null};
+  try{if(!LDB.db)await ldbOpen();out.idb=await ldbAll();out.snaps=(await ldbAll('snaps')).map(([k,v])=>({k,at:v.at,reason:v.reason,docs:v.docs}))}catch(e){out.idbErr=String(e)}
+  try{out.legacy=localStorage.getItem('hindfit-v1')}catch(e){}
+  try{const dl=window.claude&&await claude.use('downloads');await dl.save({filename:`HIND-FIT-raw-${today()}.json`,data:new Blob([JSON.stringify(out)],{type:'application/json'})})}catch(e){toast('Export was not completed')}}
+/* --- backup restore points --- */
+async function snapList(){if(!LDB.ok)return [];try{return (await ldbAll('snaps')).map(([k,v])=>({k,at:v.at,reason:v.reason,n:v.n})).sort((a,b)=>a.at<b.at?1:-1)}catch(e){return []}}
+async function restoreSnap(k){const all=await ldbAll('snaps'),s=all.find(x=>x[0]===k);if(!s)return toast('Backup not found');await window.HF_flush();await snapshot('Before restoring a backup');
+  await ltx('docs','readwrite',st=>{st.clear();for(const [kk,v] of s[1].docs)st.put(v,kk)});toast('Backup restored');setTimeout(()=>location.reload(),600)}
+async function localReplaceAll(){await window.HF_flush();await snapshot('Before importing a backup file');const pairs=[['profile',S.p],...S.sess.map(s=>['s_'+s.id,{...s,kind:'sess'}]),...Object.values(S.days).map(d=>['d_'+d.date,d]),...Object.values(S.body).map(b=>['b_'+b.date,{...b,kind:'body'}]),...Object.values(S.gym).map(g=>['g_'+g.id,{...g,kind:'gym'}]),['foods',S.foods],['goals',S.goals],['notif',S.notif]].concat(S.rem?[['rem',S.rem]]:[]);
+  if(LDB.ok)await ltx('docs','readwrite',st=>{st.clear();for(const [k,v] of pairs)st.put(clean(v),k)});else if(!localWrite())throw new Error('Storage full')}
+async function storageInfo(){let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`${(e.usage/1048576).toFixed(1)} MB used`}}catch(e){}
+  const sn=await snapList();return `<div class="card" style="margin-top:12px"><p class="small"><b>Storage:</b> ${LDB.ok?'phone database (IndexedDB)':'browser storage'}${LDB.persisted===true?' · protected from automatic clean-up ✓':LDB.persisted===false?' · iOS may clean it up if the phone runs out of space — keep backups':''}${est?' · '+est:''}</p>
+   <p class="small"><b>Records:</b> ${LDB.count??'—'}${LDB.info&&LDB.info.migratedAt?` · upgraded from the previous version on ${fmtDate(LDB.info.migratedAt.slice(0,10),{day:'numeric',month:'short'})} (old copy kept)`:''}${LDB.bad?` · ${LDB.bad} record(s) could not be read and were left untouched`:''}</p>
+   ${sn.length?`<p class="small" style="margin-top:8px"><b>Automatic restore points</b> (kept on this phone)</p>${sn.slice(0,6).map(s=>`<div class="nr"><span class="small">${esc(new Date(s.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(s.reason)} · ${s.n} records</span><button class="btn sm ghost" data-act="snaprestore" data-v="${esc(s.k)}">Restore</button></div>`).join('')}`:''}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;switch(b.dataset.act){
+  case 'rawexport':rawExport();break;
+  case 'snaprestore':if(b.dataset.arm){restoreSnap(b.dataset.v)}else{b.dataset.arm=1;b.textContent='Tap to confirm'}break;
+  case 'profile':setTimeout(async()=>{const box=$('#storinfo');if(box)box.innerHTML=await storageInfo()},50);break}});
+
+/* ================= MY JOURNAL ================= */
+const JC=[['all','All'],['food','Food'],['water','Water'],['gym','Gym'],['workout','Workouts'],['body','Weight & body'],['goals','Goals'],['rem','Reminders']];
+Object.assign(UI,{jdate:null,jcat:'all',jq:'',jcal:null,jpend:null});
+const tm=t=>t?new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'';
+function jRecords(d){const out=[],day=S.days[d];
+  if(day){for(const [m,l] of MEALS)for(const e of day.meals[m]||[])out.push({cat:'food',k:`food|${d}|${m}|${e.id}`,t:e.t,title:e.n,sub:`${l} · ${e.g} g · ${e.kcal} kcal`,ic:'food',col:'var(--amber)'});
+    (day.water||[]).forEach((w,i)=>out.push({cat:'water',k:`water|${d}|${i}`,t:w.t,title:`Water · ${w.ml} ml`,sub:tm(w.t),ic:'drop',col:'var(--water)'}));
+    if(day.steps!=null)out.push({cat:'body',k:`steps|${d}`,t:0,title:`${nf(day.steps)} steps`,sub:day.stepsSrc||'Steps',ic:'walk',col:'var(--home)'})}
+  for(const s of S.sess)if(s.date===d)out.push({cat:'workout',k:`sess|${s.id}`,t:s.id,title:heading(s),sub:`Workout log${s.an&&s.an.pct!=null?' · '+s.an.pct+'% completed':''}${s.dur?' · '+s.dur+' min':''}`,ic:'dumb',col:TCOL[s.type]||'var(--berry)'});
+  for(const g of Object.values(S.gym))if(g.date===d){const t=gTot(g);out.push({cat:'gym',k:`gym|${g.id}`,t:Date.parse(g.created)||1,title:`Gym report · ${GST[g.status][0]}`,sub:`${g.dur?g.dur+' min · ':''}${t.exN} exercise${t.exN===1?'':'s'} · ${t.sets} set${t.sets===1?'':'s'}${t.vol?' · '+nf(t.vol)+' kg':''}`,q:g.ex.map(e=>e.name+' '+e.muscle+' '+e.notes).join(' ')+' '+g.notes,ic:'dumb',col:'var(--berry)'})}
+  const b=S.body[d];if(b&&['weight','waist','hips','chest','arms','thighs','sleepH','energy','hunger','sleepQ'].some(k=>b[k]!=null&&b[k]!=='')||(b&&(b.photos||[]).length))out.push({cat:'body',k:`body|${d}`,t:0,title:b.weight?`Weight · ${b.weight} kg`:'Body check-in',sub:[b.waist&&`waist ${b.waist} cm`,b.hips&&`hips ${b.hips} cm`,b.sleepH&&`sleep ${b.sleepH} h`,(b.photos||[]).length&&`${b.photos.length} photo${b.photos.length>1?'s':''}`].filter(Boolean).join(' · ')||'Measurements & feelings',ic:'scale',col:'var(--home)'});
+  return out.sort((a,b)=>(b.t||0)-(a.t||0))}
+function jDates(){const s=new Set();for(const [d,v] of Object.entries(S.days))if(dayHasFood(v)||(v.water||[]).length||v.steps!=null)s.add(d);S.sess.forEach(x=>s.add(x.date));Object.values(S.gym).forEach(g=>s.add(g.date));Object.keys(S.body).forEach(d=>{if(jRecords(d).some(r=>r.cat==='body'))s.add(d)});return [...s].sort().reverse()}
+function jRow(r,showDate){return `<div class="jr"><span class="jic" style="--c:${r.col}">${svgI(r.ic)}</span><div class="jm"><b>${esc(r.title)}</b><span class="small muted">${showDate?fmtDate(showDate,{day:'numeric',month:'short'})+' · ':''}${esc(r.sub)}</span>
+  <div class="ja"><button data-act="jv" data-k="${esc(r.k)}">View</button><button data-act="je" data-k="${esc(r.k)}">Edit</button><button data-act="jd" data-k="${esc(r.k)}" class="del">Delete</button></div></div></div>`}
+function vJournal(){const t=today(),d=UI.jdate||t,cat=UI.jcat,q=UI.jq.trim().toLowerCase(),dates=new Set(jDates());
+  const m=monday(d),wk=DAYS.map((dn,i)=>addD(m,i));
+  let body='';
+  if(cat==='goals'){const G=S.goals,T=fuel(t);body=`<div class="card"><h3>Your targets</h3><div class="jt">${[['Target weight',S.p.goal+' kg'],['Daily calories',T.kcal+' kcal'+(G.kcal?'':' (auto)')],['Daily protein',T.protein_g+' g'],['Daily water',(T.water_ml/1000).toFixed(1)+' L'],['Daily steps',nf(G.steps)],['Gym / week',G.gymWk],['Home / week',G.homeWk],['Walking / week',G.walkWk+' min'],['Sleep',G.sleepH+' h'],['Monthly loss',G.monthlyLoss+' kg'],['Deadline',G.deadline?fmtDate(G.deadline,{day:'numeric',month:'short',year:'numeric'}):'—']].map(([a,b])=>`<span>${a}</span><b>${esc(String(b))}</b>`).join('')}</div><a class="btn" href="#goals" style="margin-top:12px">Edit goals</a></div>
+    <div class="card"><h3>Achievements</h3><p>${(G.unlocked||[]).length} of ${ACH.length} unlocked</p><div class="chips" style="margin-top:8px">${ACH.filter(a=>(G.unlocked||[]).includes(a[0])).map(a=>`<span class="tag">★ ${a[1]}</span>`).join('')||'<span class="muted small">None yet — they unlock as you log.</span>'}</div></div>`}
+  else if(cat==='rem'){const R=remR();body=`<div class="card">${R.paused?'<p class="note">All notifications are paused.</p>':''}${R.items.filter(it=>!q||it.title.toLowerCase().includes(q)).map(it=>jRow({k:'rem|'+it.id,title:`${it.time} · ${it.title}`,sub:`${it.on?'On':'Off'} · ${freqText(it,{sched:S.p.sched})}`,ic:'moon',col:'var(--amber)'})).join('')}<div class="row" style="margin-top:12px"><button class="btn" data-act="jaddrem">+ New reminder</button><a class="btn ghost" href="#reminders">Full schedule</a></div></div>`}
+  else if(q){const res=[];for(const dd of [...dates]){for(const r of jRecords(dd))if((cat==='all'||r.cat===cat)&&(r.title+' '+r.sub+' '+(r.q||'')).toLowerCase().includes(q))res.push([dd,r]);if(res.length>=80)break}
+    body=`<p class="small muted">${res.length} result${res.length===1?'':'s'} for “${esc(UI.jq)}”</p>${res.length?`<div class="card">${res.map(([dd,r])=>jRow(r,dd)).join('')}</div>`:''}`}
+  else{const recs=jRecords(d).filter(r=>cat==='all'||r.cat===cat),tot=totals(d),T=fuel(d);
+    body=`<div class="jday"><div><b>${d===t?'Today':fmtDate(d,{weekday:'long'})}</b><span class="small muted"> · ${fmtDate(d,{day:'numeric',month:'long',year:'numeric'})}</span></div><span class="small muted">${nf(tot.kcal)} kcal · ${(tot.water/1000).toFixed(1)} L</span></div>
+    ${recs.length?`<div class="card">${recs.map(r=>jRow(r)).join('')}</div>`:`<div class="card jempty"><p>Nothing recorded${cat!=='all'?' in this category':''} for this day.</p><button class="btn" data-act="jadd">+ Add record</button></div>`}
+    <h2>Earlier</h2>${[...dates].filter(x=>x!==d).slice(0,40).map(x=>{const rs=jRecords(x).filter(r=>cat==='all'||r.cat===cat);if(!rs.length)return '';const c={};rs.forEach(r=>c[r.cat]=(c[r.cat]||0)+1);return `<button class="fe" data-act="jpick" data-v="${x}"><span><b>${fmtDate(x,{weekday:'short',day:'numeric',month:'short'})}</b><br><span class="small muted">${Object.entries(c).map(([k,n])=>`${n} ${JC.find(j=>j[0]===k)[1].toLowerCase()}`).join(' · ')}</span></span><span class="small">›</span></button>`}).join('')||'<p class="muted small">No earlier records yet.</p>'}`}
+  return `<div class="wrap"><div class="row" style="justify-content:space-between;margin-top:16px"><h2 style="margin:0">My Journal</h2><button class="btn sm" data-act="jadd">+ Add record</button></div>
+  <input id="jq" class="search" type="search" placeholder="Search all records: food, exercises, notes…" value="${esc(UI.jq)}" style="margin-top:12px" aria-label="Search journal">
+  <div class="chips" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${JC.map(([k,l])=>`<button class="chip ${cat===k?'on':''}" style="flex:none" data-act="jcat" data-v="${k}">${l}</button>`).join('')}</div>
+  ${cat!=='goals'&&cat!=='rem'&&!q?`<div class="jweek"><button class="chip" data-act="jwk" data-v="-7" aria-label="Previous week">‹</button>${wk.map(x=>`<button class="jdd ${x===d?'on':''} ${x===t?'now':''}" data-act="jpick" data-v="${x}" ${x>t?'disabled':''}><span>${DAYS[dow(x)][0]}</span><b>${+x.slice(8)}</b><i class="${dates.has(x)?'has':''}"></i></button>`).join('')}<button class="chip" data-act="jwk" data-v="7" aria-label="Next week" ${addD(m,7)>t?'disabled':''}>›</button></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="btn sm ghost" data-act="jcalopen">Calendar</button>${d!==t?'<button class="btn sm ghost" data-act="jpick" data-v="'+t+'">Back to today</button>':''}</div>`:''}
+  ${body}</div>`}
+function jCal(){const t=today(),ms=UI.jcal||(UI.jdate||t).slice(0,8)+'01',md=parse(ms),first=dow(ms),dim=new Date(md.getFullYear(),md.getMonth()+1,0).getDate(),dates=new Set(jDates());
+  return `<h2 style="margin-top:4px">Choose a day</h2><div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="chip" data-act="jcalm" data-v="-1">‹</button><b>${md.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><button class="chip" data-act="jcalm" data-v="1" ${ms>=t.slice(0,8)+'01'?'disabled':''}>›</button></div>
+  <div class="gcal">${DAYS.map(x=>`<b>${x[0]}</b>`).join('')}${Array(first).fill('<span></span>').join('')}${Array.from({length:dim},(_,i)=>{const x=ms.slice(0,8)+pad(i+1);return `<button class="gc ${x===t?'now':''} ${dates.has(x)?'has':''}" data-act="jpick" data-v="${x}" ${x>t?'disabled':''}><span>${i+1}</span>${dates.has(x)?'<i style="background:var(--berry)"></i>':''}</button>`}).join('')}</div>`}
+function jParse(k){const p=k.split('|');return {type:p[0],a:p[1],b:p[2],c:p[3]}}
+function jFood(k){const {a:d,b:m,c:id}=jParse(k);const e=((S.days[d]||{}).meals||{})[m];return {d,m,e:e&&e.find(x=>x.id===id)}}
+function jView(k){const {type,a,b}=jParse(k);
+  if(type==='food'){const {d,m,e}=jFood(k);if(!e)return;openSheet(`<h2 style="margin-top:4px">${esc(e.n)}</h2><p class="muted">${ML[m]} · ${fmtDate(d,{weekday:'long',day:'numeric',month:'long'})}${e.t?' · '+tm(e.t):''}</p><div class="kpis" style="margin-top:12px"><div class="kpi"><b>${e.g} g</b><span>quantity</span></div><div class="kpi"><b>${e.kcal}</b><span>kcal</span></div><div class="kpi"><b>${e.p} g</b><span>protein</span></div><div class="kpi"><b>${e.c} g</b><span>carbs</span></div><div class="kpi"><b>${e.f} g</b><span>fat</span></div>${e.fib!=null?`<div class="kpi"><b>${e.fib} g</b><span>fibre</span></div>`:''}</div><p class="small muted">${e.src==='ai'?'AI estimate':'From the food list'}</p>${jBtns(k)}`)}
+  else if(type==='water'){const w=(S.days[a]||{water:[]}).water[+b];if(!w)return;openSheet(`<h2 style="margin-top:4px">Water · ${w.ml} ml</h2><p class="muted">${fmtDate(a,{weekday:'long',day:'numeric',month:'long'})} at ${tm(w.t)}</p>${jBtns(k)}`)}
+  else if(type==='steps'){const dd=S.days[a];openSheet(`<h2 style="margin-top:4px">${nf(dd.steps)} steps</h2><p class="muted">${fmtDate(a,{weekday:'long',day:'numeric',month:'long'})} · ${esc(dd.stepsSrc||'')}</p>${jBtns(k)}`)}
+  else if(type==='sess'){lastRes=+a;location.hash='#result'}
+  else if(type==='gym')gOpenRep(a);
+  else if(type==='body'){const x=S.body[a];if(!x)return;const L5=['','Very low','Low','OK','Good','Great'];openSheet(`<h2 style="margin-top:4px">Body check-in</h2><p class="muted">${fmtDate(a,{weekday:'long',day:'numeric',month:'long'})}</p><div class="jt" style="margin-top:10px">${[['Weight',x.weight&&x.weight+' kg'],['Waist',x.waist&&x.waist+' cm'],['Hips',x.hips&&x.hips+' cm'],['Chest',x.chest&&x.chest+' cm'],['Arms',x.arms&&x.arms+' cm'],['Thighs',x.thighs&&x.thighs+' cm'],['Sleep',x.sleepH&&x.sleepH+' h'],['Energy',L5[x.energy]],['Hunger',x.hunger&&x.hunger+'/5'],['Sleep quality',L5[x.sleepQ]]].filter(r=>r[1]).map(([p,q])=>`<span>${p}</span><b>${esc(String(q))}</b>`).join('')}</div>${(x.photos||[]).length?`<div class="gal" style="margin-top:12px">${x.photos.map(id=>`<img ${imgAttr(id)} alt="Progress photo">`).join('')}</div>`:''}${jBtns(k)}`);hydrateImgs()}
+  else if(type==='rem'){const it=remR().items.find(x=>x.id===a);if(!it)return;openSheet(`<h2 style="margin-top:4px">${esc(it.title)}</h2><p>${esc(it.time)} · ${esc(freqText(it,{sched:S.p.sched}))}${esc(rangeText(it))}</p><p class="muted">${RCAT[it.cat]||'Custom'} · ${it.on?'Active':'Off'}</p>${jBtns(k)}`)}}
+const jBtns=k=>`<div class="row" style="margin-top:16px"><button class="btn" data-act="je" data-k="${esc(k)}">Edit</button><button class="btn ghost" data-act="jd" data-k="${esc(k)}" style="color:var(--danger)">Delete</button></div>`;
+function jEdit(k){const {type,a,b}=jParse(k);
+  if(type==='food'){const {d,m,e}=jFood(k);if(!e)return;const f=e.fid&&foodById(e.fid)||{id:e.fid||'tmp',n:e.n,per:e.per||{kcal:e.kcal/e.g*100,p:e.p/e.g*100,c:e.c/e.g*100,f:e.f/e.g*100,fib:null,sug:null},src:e.src};UI.qs={food:f,meal:m,g:String(e.g),editId:e.id,date:d};openSheet(qtySheet())}
+  else if(type==='water'){const w=S.days[a].water[+b];openSheet(`<h2 style="margin-top:4px">Edit water</h2><form id="jwf" data-k="${esc(k)}"><div class="g2"><label class="fld">Amount (ml)<input name="ml" inputmode="numeric" value="${w.ml}" required></label><label class="fld">Time<input name="tm" type="time" value="${tm(w.t).slice(0,5)}"></label></div><button class="btn big" type="submit">SAVE</button></form>`)}
+  else if(type==='steps')openSheet(`<h2 style="margin-top:4px">Edit steps</h2><form id="jsf" data-d="${a}"><label class="fld">Steps<input name="steps" inputmode="numeric" value="${S.days[a].steps??''}"></label><button class="btn big" type="submit">SAVE</button></form>`);
+  else if(type==='sess'){const s=S.sess.find(x=>x.id===+a);if(!s)return;openSheet(`<h2 style="margin-top:4px">Edit workout log</h2><p class="muted">${esc(heading(s))} · ${fmtDate(s.date)}</p><form id="jxf" data-id="${s.id}"><label class="fld">Duration (min)<input name="dur" inputmode="numeric" value="${esc(s.dur||'')}"></label><label class="fld">How hard was it?<select name="diff">${['','Easy','Moderate','Hard','Very hard','Too much'].map((l,i)=>i?`<option value="${i}" ${num(s.diff)===i?'selected':''}>${l}</option>`:'').join('')}</select></label><label class="fld">Notes<textarea name="notes">${esc(s.notes||'')}</textarea></label><button class="btn big" type="submit">SAVE</button></form><p class="small muted" style="margin-top:10px">To log exercises, sets and weights in detail, use a Gym report.</p>`)}
+  else if(type==='gym')gOpenEdit(a);
+  else if(type==='body'){UI.bdate=a;closeSheet();location.hash='#body'}
+  else if(type==='rem'){location.hash='#reminders';setTimeout(()=>openSheet(remEditSheet(a)),120);toast('Edit, then tap Save changes')}}
+function jDelAsk(k){const {type}=jParse(k);const what={food:'this food entry',water:'this water entry',steps:'the steps for this day',sess:'this workout log',gym:'this gym report',body:'this body check-in (weight, measurements and photos)',rem:'this reminder'}[type];UI.jpend=k;
+  openSheet(`<h2 style="margin-top:4px">Delete ${what}?</h2><p class="muted">This can’t be undone from here. A daily restore point is kept in Profile › Your data.</p><div class="row" style="margin-top:16px"><button class="btn" data-act="jdelgo" style="background:var(--danger)">Delete</button><button class="btn ghost" data-act="close">Cancel</button></div>`)}
+async function jDelGo(){const k=UI.jpend;UI.jpend=null;if(!k)return;const {type,a,b}=jParse(k);
+  if(type==='food'){const {d,m}=jFood(k);const day0=S.days[d];day0.meals[m]=day0.meals[m].filter(x=>x.id!==jParse(k).c);saveDay(d)}
+  else if(type==='water'){S.days[a].water.splice(+b,1);saveDay(a)}
+  else if(type==='steps'){S.days[a].steps=null;S.days[a].stepsSrc=null;saveDay(a)}
+  else if(type==='sess'){await delSess(+a)}
+  else if(type==='gym'){await delGym(a)}
+  else if(type==='body'){delete S.body[a];await delDoc('b_'+a);mirror(a)}
+  else if(type==='rem'){const R=remR();R.items=R.items.filter(x=>x.id!==a);R.updated=new Date().toISOString();await saveDoc('rem',R)}
+  closeSheet();render();toast('Deleted')}
+async function delDoc(name){if(store.mode==='db'){try{await store.db.doc(store.base+'/'+name).delete()}catch(e){toast('Could not delete')}}else qDel(name)}
+function jAddSheet(){const d=UI.jdate||today();return `<h2 style="margin-top:4px">Add a record</h2><p class="muted">For ${d===today()?'today':fmtDate(d,{weekday:'long',day:'numeric',month:'long'})}</p>
+  <p style="font-weight:700;margin-top:14px">Food</p><div class="chips">${MEALS.map(([m,l])=>`<button class="chip" data-act="jaddfood" data-v="${m}">${l}</button>`).join('')}</div>
+  <p style="font-weight:700;margin-top:14px">Water</p><form id="jwadd" class="row"><input name="ml" inputmode="numeric" placeholder="ml" style="width:90px;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);padding:0 10px"><input name="tm" type="time" value="${d===today()?toHM(nowMin()):'12:00'}" style="min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);padding:0 8px"><button class="btn sm" type="submit">Add</button></form><div class="chips">${[150,250,500].map(v=>`<button class="chip" data-act="jwq" data-v="${v}">+${v} ml</button>`).join('')}</div>
+  <div class="jgrid" style="margin-top:16px"><button class="qa" data-act="jaddgym"><i>${svgI('dumb')}</i>Gym report</button><button class="qa" data-act="jaddbody" style="--qc:rgba(47,209,197,.16);--qs:var(--home)"><i>${svgI('scale')}</i>Weight & body</button><button class="qa" data-act="jaddsteps" style="--qc:rgba(47,209,197,.16);--qs:var(--home)"><i>${svgI('walk')}</i>Steps</button><button class="qa" data-act="jaddrem" style="--qc:rgba(255,179,31,.16);--qs:var(--amber)"><i>${svgI('moon')}</i>Reminder</button><a class="qa" href="#goals" style="--qc:rgba(255,255,255,.08);--qs:var(--ink)"><i>${svgI('spark')}</i>Goals</a></div>`}
+function jWaterAdd(ml,hhmm){const d=UI.jdate||today();ml=Math.round(num(ml));if(!(ml>0&&ml<=3000))return toast('Enter 1–3000 ml');const [h,mi]=(hhmm||toHM(nowMin())).split(':').map(Number);const dt=parse(d);dt.setHours(h||0,mi||0,0,0);day(d).water.push({ml,t:dt.getTime()});day(d).water.sort((x,y)=>x.t-y.t);saveDay(d);closeSheet();render();toast(`+${ml} ml saved`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;switch(a){
+  case 'jcat':UI.jcat=v;render();break;
+  case 'jpick':UI.jdate=v===today()?null:v;UI.fdate=UI.jdate;closeSheet();if(route!=='journal')location.hash='#journal';else{render();scrollTo({top:0,behavior:RMo?'auto':'smooth'})}break;
+  case 'jwk':{const n=addD(UI.jdate||today(),+v);UI.jdate=n>=today()?null:n;UI.fdate=UI.jdate;render();break}
+  case 'jcalopen':UI.jcal=null;openSheet(jCal());break;
+  case 'jcalm':{const x=parse(UI.jcal||(UI.jdate||today()).slice(0,8)+'01');x.setMonth(x.getMonth()+(+v));const m=iso(x).slice(0,8)+'01';if(m<=today().slice(0,8)+'01'){UI.jcal=m;$('#sb').innerHTML=jCal()}break}
+  case 'jv':jView(b.dataset.k);break;
+  case 'je':jEdit(b.dataset.k);break;
+  case 'jd':jDelAsk(b.dataset.k);break;
+  case 'jdelgo':jDelGo();break;
+  case 'jadd':openSheet(jAddSheet());break;
+  case 'jaddfood':UI.fdate=UI.jdate;UI.fmeal=v;UI.fq='';UI.ftab='search';openSheet(searchSheet());break;
+  case 'jwq':jWaterAdd(v,null);break;
+  case 'jaddgym':{const n=newGym(UI.jdate||today());saveGym(n,true);closeSheet();gOpenEdit(n.id);break}
+  case 'jaddbody':UI.bdate=UI.jdate||today();closeSheet();location.hash='#body';break;
+  case 'jaddsteps':{const d=UI.jdate||today();openSheet(`<h2 style="margin-top:4px">Steps</h2><form id="jsf" data-d="${d}"><label class="fld">Steps on ${fmtDate(d,{day:'numeric',month:'short'})}<input name="steps" inputmode="numeric" value="${(S.days[d]||{}).steps??''}"></label><button class="btn big" type="submit">SAVE</button></form>`);break}
+  case 'jaddrem':location.hash='#reminders';setTimeout(()=>openSheet(remEditSheet(null)),120);break;
+  }});
+document.addEventListener('input',e=>{if(e.target.id==='jq'){UI.jq=e.target.value;clearTimeout(UI.jqT);UI.jqT=setTimeout(()=>{const pos=e.target.selectionStart;render();const el=$('#jq');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}},250)}});
+document.addEventListener('submit',e=>{const f=e.target;
+  if(f.id==='jwadd'){e.preventDefault();jWaterAdd(f.ml.value,f.tm.value);return}
+  if(f.id==='jwf'){e.preventDefault();const {a,b}=jParse(f.dataset.k),w=S.days[a].water[+b],ml=Math.round(num(f.ml.value));if(!(ml>0&&ml<=3000))return toast('Enter 1–3000 ml');w.ml=ml;if(f.tm.value){const [h,mi]=f.tm.value.split(':').map(Number);const dt=parse(a);dt.setHours(h,mi,0,0);w.t=dt.getTime()}S.days[a].water.sort((x,y)=>x.t-y.t);saveDay(a);closeSheet();render();toast('Water updated');return}
+  if(f.id==='jsf'){e.preventDefault();const d=f.dataset.d,v=f.steps.value.trim();const dd=day(d);dd.steps=v===''?null:Math.max(0,Math.round(num(v)));dd.stepsSrc=v===''?null:'entered manually';saveDay(d);closeSheet();render();toast('Steps saved');return}
+  if(f.id==='jxf'){e.preventDefault();const s=S.sess.find(x=>x.id===+f.dataset.id);if(!s)return;s.dur=num(f.dur.value)||s.dur;s.diff=num(f.diff.value)||s.diff;s.notes=f.notes.value;saveSess(s);closeSheet();render();toast('Workout log updated')}});
+
 /* ---------- render & events ---------- */
 function openSheet(html){$('#sb').innerHTML=html;$('#sheet').hidden=false;document.body.style.overflow='hidden';$('#sheet .panel').scrollTop=0}
 function closeSheet(){$('#sheet').hidden=true;$('#sb').innerHTML='';document.body.style.overflow=''}
@@ -1975,8 +2174,9 @@ function render(){
   if(route==='result'&&!lastRes)route='history';
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===TAB_OF[route]));
   if(store.mode!=='pending'&&!S.remInit){S.remInit=true;if(!S.remLoaded)S.rem=null}
+  if(store.mode==='safe'){$('#main').innerHTML=safeHtml();return}
   if(store.mode==='pending'){$('#main').innerHTML='<div class="wrap"><div class="sk"></div><div class="sk s2"></div><div class="sk"></div></div>';return}
-  const V={today:vToday,food:vFood,week:vWeek,library:vLibrary,history:vHistory,body:vBody,reports:vReports,goals:vGoals,reminders:vReminders,health:vHealth,log:vLog,result:vResult,gym:vGym,gymedit:vGymEdit,gymrep:vGymRep}[route];
+  const V={today:vToday,food:vFood,week:vWeek,library:vLibrary,history:vHistory,body:vBody,reports:vReports,goals:vGoals,reminders:vReminders,health:vHealth,log:vLog,result:vResult,journal:vJournal,gym:vGym,gymedit:vGymEdit,gymrep:vGymRep}[route];
   $('#main').innerHTML=subnav(route)+V();hydrateImgs();
   if(route==='history')drawStr();drawCharts();checkAch();fx();
   clearInterval(tick);if(route==='log'&&draft){const up=()=>{const e=$('#elapsed');if(!e)return;const s=Math.floor((Date.now()-draft.start)/1000);e.textContent=`${Math.floor(s/60)}:${pad(s%60)}`};up();tick=setInterval(up,1000)}
@@ -2049,7 +2249,7 @@ render();boot();
 </script>
 <div id="inst" hidden><b>Install HIND FIT AI:</b> tap the Share button <span aria-hidden="true">⎋</span> in Safari, then <b>Add to Home Screen</b>.<button aria-label="Close" onclick="this.parentNode.remove();try{localStorage.setItem('hf-inst','1')}catch(e){}">×</button></div>
 <script>
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;(window.HF_flush?window.HF_flush():Promise.resolve()).catch(()=>{}).then(()=>location.reload())}})}
 (function(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let seen=false;try{seen=localStorage.getItem('hf-inst')}catch(e){}if(!sa&&!seen&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('inst').hidden=false})();
 </script>
 </body></html>
