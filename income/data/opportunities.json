@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T11:39:52Z",
+ "updated": "2026-12-14T14:09:54Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -544,6 +544,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40866031",
+   "kind": "freelance",
+   "title": "Villa Renovation Technical CAD Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/revit/Villa-Renovation-Technical-CAD-Drawings",
+   "found": "2026-12-14T14:09:54Z",
+   "posted": "2026-12-14",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 52 bids so far.",
+   "desc": "Technical Interior & MEP CAD Draftsman – Villa Renovation Drawings Job Description: We are looking for an experienced Technical CAD / Interior Draftsman to produce full execution-ready technical drawings for a residential villa renovation project. We already have the existing villa drawing, our updated internal layout, and semi-3D design visuals. this role is strictly for translating the approved layout into accurat…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40865907",
+   "kind": "freelance",
+   "title": "Accurate 3D CAD Part Modeling",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Accurate-CAD-Part-Modeling",
+   "found": "2026-12-14T14:09:54Z",
+   "posted": "2026-12-14",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 39 bids so far.",
+   "desc": "I need a precise 3D CAD model of a part or machine based on a detailed written description with measurements. The model will primarily be used for assembly or fit-checking with other components, so dimensional accuracy and practical mechanical design considerations are essential. Please create the model in SolidWorks or AutoCAD and ensure it is clean, well-proportioned, and suitable for integration into an assembly.…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -594,6 +638,13 @@
    "t": "2026-12-14T11:39:52Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261214-1409",
+   "t": "2026-12-14T14:09:54Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
