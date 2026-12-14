@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:03:08Z",
+ "updated": "2026-12-14T17:50:26Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -610,6 +610,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40866283",
+   "kind": "freelance",
+   "title": "Automatic Cooking Robot Prototype Build",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/robotics/Automatic-Cooking-Robot-Prototype-Build",
+   "found": "2026-12-14T17:50:26Z",
+   "posted": "2026-12-14",
+   "salary": "250.0–1500.0 EUR (fixed price)",
+   "payment": 875,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–1500.0 EUR fixed price, 60 bids so far.",
+   "desc": "Build a working prototype of an automatic cooking robot We are looking for someone to design and build a working prototype of an automatic cooking robot and ship it to us in Germany. You choose the components and the construction. Simple, reliable and easy to maintain. What the machine must do: 1. Cooking pot with automatic heating: a pot of about 6 L (Ø 28 cm) on an induction hob. The robot switches the heat on/off…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -672,6 +694,13 @@
   {
    "id": "a-20261214-1603",
    "t": "2026-12-14T16:03:08Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261214-1750",
+   "t": "2026-12-14T17:50:26Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
