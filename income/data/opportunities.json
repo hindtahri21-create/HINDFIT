@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:42:03Z",
+ "updated": "2026-12-14T21:24:14Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -654,6 +654,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40866700",
+   "kind": "freelance",
+   "title": "Detailed Equipment Assembly CAD Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Detailed-Equipment-Assembly-CAD-Drawings",
+   "found": "2026-12-14T21:24:14Z",
+   "posted": "2026-12-14",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 61 bids so far.",
+   "desc": "I need detailed mechanical CAD assembly drawings for equipment approximately 24 x 36 x 18, including one electric motor, a belt drive, two gear reducer units, a supporting frame, external housing components, and one cooling fan. I will provide photos and overall measurements of the equipment, along with available part numbers or manufacturer specification sheets for the motor, belt drive, gear reducers, cooling fan,…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40866597",
+   "kind": "freelance",
+   "title": "Physical Product Prototype Development",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/prototyping/Physical-Product-Prototype-Development-40866597",
+   "found": "2026-12-14T21:24:14Z",
+   "posted": "2026-12-14",
+   "salary": "10000.0–20000.0 USD (fixed price)",
+   "payment": 15000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 60,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10000.0–20000.0 USD fixed price, 35 bids so far.",
+   "desc": "I'm looking for an experienced designer to create a physical product prototype of a medical device that can connect to a . The main purpose of this prototype is to test how the product looks and feels. Requirements: - The prototype should closely resemble the final product in material and finish, specifically using plastic or rubber. We should be able to connect it to computers and smart phones for data transmission…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -732,6 +776,13 @@
    "t": "2026-12-14T19:42:03Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261214-2124",
+   "t": "2026-12-14T21:24:14Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
