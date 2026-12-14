@@ -232,7 +232,9 @@ def freelancer():
         time.sleep(2)
 
 
-SOURCES = [("Remotive", remotive), ("Arbeitnow", arbeitnow), ("Jobicy", jobicy), ("RemoteOK", remoteok),
+# Remotive asks for at most 4 fetches a day: only every 6th hour. The others are fine hourly.
+REMOTIVE_NOW = NOW.hour % 6 == 0
+SOURCES = ([("Remotive", remotive)] if REMOTIVE_NOW else []) + [("Arbeitnow", arbeitnow), ("Jobicy", jobicy), ("RemoteOK", remoteok),
            ("Himalayas", himalayas), ("Freelancer.com", freelancer)]
 
 
