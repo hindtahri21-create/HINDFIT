@@ -1,4 +1,4 @@
-# HIND FIT AI
+# NAVY FIT AI
 
 Personal nutrition, workout and progress app — installable on iPhone (Safari → Share → Add to Home Screen).
 
