@@ -40,11 +40,13 @@ window.HIA_PWA=true;
     store['profile/main']={name:'Hind Tahri',email:'',phone:'',location:'Morocco',experience:'About 3 years in mechanical and automotive design',company:'MICLA',
       skills:['CATIA V5','Siemens NX','Automotive CAD Design','BIW','Plastic Trims','2D Technical Drawings','3D Modelling','Technical Documentation','Mechanical Design'],languages:'',summary:''};
     store['settings/main']={mode:'approve',threshold:85,followDays:5,maxFollow:1,dailyCap:10,minSalary:0,paused:false,remote:true,
-      regions:'Europe, Canada, USA, UAE, Saudi Arabia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
+      regions:'Worldwide — Europe, UK, Canada, USA, Gulf (UAE, Saudi Arabia, Qatar), Asia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
       agents:{job:true,client:true,freelance:true,content:true,translation:false,email:true,optimizer:true},
       workerId:'daily',workerSchedule:'Free GitHub search every 6 hours + Claude search daily at 11:23 (Casablanca). New finds arrive when you open the app'};
     try{persist()}catch(e){}
   }
+  /* one-time update: search the whole world, not only Morocco */
+  try{const st=store['settings/main'];if(st&&st.regions==='Europe, Canada, USA, UAE, Saudi Arabia, Morocco, Remote'){st.regions='Worldwide — Europe, UK, Canada, USA, Gulf (UAE, Saudi Arabia, Qatar), Asia, Morocco, Remote';persist()}}catch(e){}
   /* new opportunities found by the daily worker, published in data/opportunities.json */
   window.HIA_syncOpps=async()=>{
     const r=await fetch('data/opportunities.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('sync');
@@ -435,7 +437,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)};
 const S={profile:null,settings:null,opps:[],outbox:[],income:[],logs:[],docs:[],ready:{}};
 const DEF_SET={mode:'approve',threshold:85,followDays:5,maxFollow:1,dailyCap:10,minSalary:0,paused:false,remote:true,
-  regions:'Europe, Canada, USA, UAE, Saudi Arabia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
+  regions:'Worldwide — Europe, UK, Canada, USA, Gulf (UAE, Saudi Arabia, Qatar), Asia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
   agents:{job:true,client:true,freelance:true,content:true,translation:false,email:true,optimizer:true}};
 let db=null,sample=null,assets=null;
 const PWA=!!window.HIA_PWA;
@@ -826,7 +828,7 @@ $('#in-save').addEventListener('click',async()=>{
 
 /* ---------- AGENTS ---------- */
 const AGENTS=[
- ['job','Job hunter','Free job APIs (Remotive, Arbeitnow, Jobicy, RemoteOK, Himalayas) every 6 hours, plus Moroccan boards and career pages once a day. Each has its source link and a match score.','GitHub Actions (free, every 6 h) + Claude scheduled task (daily, on your plan)'],
+ ['job','Job hunter','Worldwide: free job APIs (Remotive, Arbeitnow EU/UK, Jobicy, RemoteOK, Himalayas) every 6 hours, plus job boards and company career pages in Europe, Canada, the USA, the Gulf, Asia and Morocco once a day. Roles offering visa or relocation support score higher. Each has its source link and a match score.','GitHub Actions (free, every 6 h) + Claude scheduled task (daily, on your plan)'],
  ['client','Client finder','Finds companies needing CAD services and their public business contact, drafts a personal intro.','Background worker (daily)'],
  ['freelance','AI freelance worker','Active Freelancer.com projects for CATIA, NX, CAD drawings and documentation (free public API), with budget and net after the 10% fee. You bid on the platform yourself.','GitHub Actions (free, every 6 h) + work studio'],
  ['content','AI content business','Finds blogs, stores and agencies that publish often and drafts a monthly content offer.','Background worker (daily)'],

@@ -52,6 +52,10 @@ FREELANCE_TITLE = re.compile(r"catia|\bnx\b|siemens|solidworks|creo|inventor|\bc
                              r"technical drawing|2d drawing|detailing|enclosure|prototype|part design|assembly|plastic|automotive|"
                              r"motorcycle|drawings?\b|documentation", re.I)
 MIN_SCORE = 35
+BONUS = [
+    (re.compile(r"visa sponsor|sponsorship|relocation (package|support|assistance)|we (will )?relocate|work permit (support|provided)", re.I), 10, "offers visa/relocation support"),
+    (re.compile(r"worldwide|anywhere|global remote|work from anywhere", re.I), 5, "open worldwide"),
+]
 PENALTY = [
     (re.compile(r"\bsenior\b|\blead\b|principal|staff engineer|1[0-9]\+?\s*years|[7-9]\+?\s*years", re.I), -12, "asks for a senior level"),
     (re.compile(r"us citizen|security clearance|green card|must be (located|based) in the (us|united states)|eu work permit|eu citizen", re.I), -25, "has residency/clearance limits"),
@@ -81,6 +85,10 @@ def score(title, body, remote):
     text = f"{title} {body}"
     s, hits, gaps = 20, [], []
     for rx, pts, label in POINTS:
+        if rx.search(text):
+            s += pts
+            hits.append(label)
+    for rx, pts, label in BONUS:
         if rx.search(text):
             s += pts
             hits.append(label)
@@ -140,8 +148,8 @@ def remotive():
 
 
 def arbeitnow():
-    for page in (1, 2, 3):
-        j = get(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
+    for base, page in [("https://www.arbeitnow.com", p) for p in (1, 2, 3, 4)] + [("https://www.arbeitnow.co.uk", p) for p in (1, 2)]:
+        j = get(f"{base}/api/job-board-api?page={page}")
         for x in j.get("data", []):
             body = f"{' '.join(x.get('tags') or [])} {x.get('description', '')}"
             yield job("Arbeitnow", x.get("slug"), x.get("title"), x.get("company_name"), x.get("location"), x.get("remote"),
@@ -150,7 +158,7 @@ def arbeitnow():
 
 
 def jobicy():
-    for tag in ("cad", "mechanical", "engineering"):
+    for tag in ("cad", "mechanical", "engineering", "design", "automotive"):
         j = get(f"https://jobicy.com/api/v2/remote-jobs?count=50&tag={tag}")
         for x in j.get("jobs", []):
             sal = f"{x.get('annualSalaryMin', '')}-{x.get('annualSalaryMax', '')} {x.get('salaryCurrency', '')}".strip(" -")
@@ -177,7 +185,8 @@ def himalayas():
                   ", ".join(x.get("locationRestrictions") or []) or "Remote", True, url, x.get("pubDate"), body, "", " ".join(x.get("categories") or []))
 
 
-FREELANCE_QUERIES = ["catia", "siemens nx", "cad drawing", "solidworks drawing", "3d cad model", "step file", "technical drawing", "technical documentation"]
+FREELANCE_QUERIES = ["catia", "siemens nx", "cad drawing", "solidworks drawing", "3d cad model", "step file", "technical drawing",
+                    "technical documentation", "sheet metal design", "plastic part design", "automotive design", "2d drafting"]
 
 
 def freelancer():
