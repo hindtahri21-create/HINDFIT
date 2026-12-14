@@ -41,6 +41,11 @@ POINTS = [
     (re.compile(r"mechanical design|design engineer|designer|concepteur|dessinateur", re.I), 10, "mechanical design"),
     (re.compile(r"documentation|technical writ", re.I), 5, "technical documentation"),
 ]
+# titles that are never a fit (software, media, civil/building, chips...)
+EXCLUDE = re.compile(r"software|developer|firmware|c\+\+|cloud|devops|front.?end|back.?end|full.?stack|roblox|wordpress|video|youtube|"
+                     r"fashion|garment|marketing|sales|data scien|physical design|optical|architect\b|kalkulator|coach|civil|\bmep\b|"
+                     r"blueprint|interior design|home design|game|website|web design|logo|animation|render", re.I)
+MIN_SCORE = 35
 PENALTY = [
     (re.compile(r"\bsenior\b|\blead\b|principal|staff engineer|1[0-9]\+?\s*years|[7-9]\+?\s*years", re.I), -12, "asks for a senior level"),
     (re.compile(r"us citizen|security clearance|green card|must be (located|based) in the (us|united states)|eu work permit|eu citizen", re.I), -25, "has residency/clearance limits"),
@@ -101,15 +106,17 @@ def parse_date(v):
         return None
 
 
-def job(source, sid, title, org, location, remote, url, posted, body, salary=""):
+def job(source, sid, title, org, location, remote, url, posted, body, salary="", tags=""):
     if not url or not str(url).startswith("https://"):
         return None
-    if not MUST.search(f"{title} {body[:600]}"):
+    if EXCLUDE.search(str(title)) or not MUST.search(f"{title} {tags}"):
         return None
     d = parse_date(posted)
     if d and (NOW - d).days > 30:
         return None
     sc, hits, gaps = score(title, body, remote)
+    if sc < MIN_SCORE:
+        return None
     return {
         "id": f"{source[:3].lower()}-{re.sub(r'[^A-Za-z0-9]', '', str(sid))[:40]}",
         "kind": "job", "title": clean(title, 140), "org": clean(org, 80), "location": clean(location, 80) or ("Remote" if remote else ""),
@@ -123,7 +130,7 @@ def remotive():
     j = get("https://remotive.com/api/remote-jobs?search=cad&limit=50")
     for x in j.get("jobs", []):
         yield job("Remotive", x.get("id"), x.get("title"), x.get("company_name"), x.get("candidate_required_location"), True,
-                  x.get("url"), x.get("publication_date"), x.get("description", ""), x.get("salary", ""))
+                  x.get("url"), x.get("publication_date"), x.get("description", ""), x.get("salary", ""), " ".join(x.get("tags") or []))
 
 
 def arbeitnow():
@@ -132,7 +139,7 @@ def arbeitnow():
         for x in j.get("data", []):
             body = f"{' '.join(x.get('tags') or [])} {x.get('description', '')}"
             yield job("Arbeitnow", x.get("slug"), x.get("title"), x.get("company_name"), x.get("location"), x.get("remote"),
-                      x.get("url"), x.get("created_at"), body)
+                      x.get("url"), x.get("created_at"), body, "", " ".join(x.get("tags") or []))
         time.sleep(2)
 
 
@@ -142,7 +149,7 @@ def jobicy():
         for x in j.get("jobs", []):
             sal = f"{x.get('annualSalaryMin', '')}-{x.get('annualSalaryMax', '')} {x.get('salaryCurrency', '')}".strip(" -")
             yield job("Jobicy", x.get("id"), x.get("jobTitle"), x.get("companyName"), x.get("jobGeo"), True,
-                      x.get("url"), x.get("pubDate"), f"{x.get('jobExcerpt', '')} {x.get('jobDescription', '')}", sal)
+                      x.get("url"), x.get("pubDate"), f"{x.get('jobExcerpt', '')} {x.get('jobDescription', '')}", sal, " ".join(x.get("jobIndustry") or []) if isinstance(x.get("jobIndustry"), list) else str(x.get("jobIndustry") or ""))
         time.sleep(2)
 
 
@@ -152,7 +159,7 @@ def remoteok():
         body = f"{' '.join(x.get('tags') or [])} {x.get('description', '')}"
         sal = f"{x.get('salary_min') or ''}-{x.get('salary_max') or ''} USD".strip(" -") if x.get("salary_min") else ""
         yield job("RemoteOK", x.get("id"), x.get("position"), x.get("company"), x.get("location"), True,
-                  x.get("url"), x.get("epoch") or x.get("date"), body, sal)
+                  x.get("url"), x.get("epoch") or x.get("date"), body, sal, " ".join(x.get("tags") or []))
 
 
 def himalayas():
@@ -161,7 +168,7 @@ def himalayas():
         body = f"{' '.join(x.get('categories') or [])} {x.get('excerpt', '')} {x.get('description', '')}"
         url = x.get("applicationLink") or x.get("guid") or ""
         yield job("Himalayas", x.get("guid") or x.get("title"), x.get("title"), x.get("companyName"),
-                  ", ".join(x.get("locationRestrictions") or []) or "Remote", True, url, x.get("pubDate"), body)
+                  ", ".join(x.get("locationRestrictions") or []) or "Remote", True, url, x.get("pubDate"), body, "", " ".join(x.get("categories") or []))
 
 
 FREELANCE_QUERIES = ["catia", "siemens nx", "cad drawing", "solidworks drawing", "3d cad model", "step file", "technical drawing", "technical documentation"]
@@ -170,7 +177,7 @@ FREELANCE_QUERIES = ["catia", "siemens nx", "cad drawing", "solidworks drawing",
 def freelancer():
     seen = set()
     for q in FREELANCE_QUERIES:
-        qs = urllib.parse.urlencode({"query": q, "limit": 20, "full_description": "true", "job_details": "true", "compact": "true"})
+        qs = urllib.parse.urlencode({"query": q, "limit": 20, "full_description": "true", "job_details": "true", "compact": "true", "jobs": "true"})
         j = get(f"https://www.freelancer.com/api/projects/0.1/projects/active/?{qs}")
         for p in (j.get("result") or {}).get("projects", []):
             pid = p.get("id")
@@ -181,14 +188,17 @@ def freelancer():
             if d and (NOW - d).days > 14:
                 continue
             title, body = p.get("title", ""), p.get("description") or p.get("preview_description") or ""
-            if not MUST.search(f"{title} {body[:800]}"):
+            skills = " ".join(j.get("name", "") for j in (p.get("jobs") or []) if isinstance(j, dict))
+            if EXCLUDE.search(title) or not MUST.search(f"{title} {skills}"):
                 continue
             b = p.get("budget") or {}
             cur = ((p.get("currency") or {}).get("code")) or "USD"
             lo, hi = b.get("minimum") or 0, b.get("maximum") or b.get("minimum") or 0
             pay = round((lo + hi) / 2) if hi else lo
             bids = ((p.get("bid_stats") or {}).get("bid_count"))
-            sc, hits, gaps = score(title, body, True)
+            sc, hits, gaps = score(f"{title} {skills}", body, True)
+            if sc < MIN_SCORE:
+                continue
             typ = "hourly" if p.get("type") == "hourly" else "fixed price"
             yield {
                 "id": f"fl-{pid}", "kind": "freelance", "title": clean(title, 140), "org": "Freelancer.com client",
@@ -230,6 +240,9 @@ def main(path):
             errors.append(f"{name}: {type(e).__name__}")
         counts[name] = n
         added += n
+    # re-check automatic entries against the current rules
+    opps = [o for o in opps if not str(o.get("source", "")).startswith("auto:") or
+            (not EXCLUDE.search(o.get("title", "")) and o.get("score", 0) >= MIN_SCORE)]
     # keep the file small: drop entries older than MAX_AGE_DAYS
     keep = []
     for o in opps:
