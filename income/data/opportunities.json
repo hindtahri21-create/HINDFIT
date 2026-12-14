@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:50:26Z",
+ "updated": "2026-12-14T19:42:03Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -632,6 +632,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40866551",
+   "kind": "freelance",
+   "title": "Convert DWG Drawings to SolidWorks",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Convert-DWG-Drawings-SolidWorks",
+   "found": "2026-12-14T19:42:03Z",
+   "posted": "2026-12-14",
+   "salary": "12500.0–15000.0 INR (fixed price)",
+   "payment": 13750,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–15000.0 INR fixed price, 11 bids so far.",
+   "desc": "I need my AutoCAD DWG/DXF drawings of mechanical parts or machine components converted into accurate 3D SolidWorks part models. The work must be completed within 30 days. I only need the 3D SolidWorks part files for each drawing, with dimensions and features matching the supplied 2D drawings. Please contact me if you are based in India and can handle the conversion accurately.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -701,6 +723,13 @@
   {
    "id": "a-20261214-1750",
    "t": "2026-12-14T17:50:26Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261214-1942",
+   "t": "2026-12-14T19:42:03Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
