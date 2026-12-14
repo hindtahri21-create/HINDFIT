@@ -142,6 +142,21 @@ window.HIA_PWA=true;
     }
     return out;
   };
+  /* LinkedIn job alerts that LinkedIn emails to you (read-only, from your own Gmail) */
+  const dec=b=>{try{const bin=atob(String(b).replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}catch(e){return''}};
+  const bodyOf=pl=>{let plain='',html='';(function walk(x){if(!x)return;if(x.mimeType==='text/plain'&&x.body&&x.body.data)plain+=dec(x.body.data);else if(x.mimeType==='text/html'&&x.body&&x.body.data)html+=dec(x.body.data);(x.parts||[]).forEach(walk)})(pl);
+    if(plain)return plain;return html.replace(/<(br|\/p|\/td|\/tr|\/div|\/a|\/h\d)[^>]*>/gi,'\n').replace(/<a [^>]*href="([^"]+)"[^>]*>/gi,' $1 ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&#39;/g,"'").replace(/&quot;/g,'"')};
+  window.HIA_linkedinAlerts=async(days)=>{
+    const q=new URLSearchParams({q:`from:(jobalerts-noreply@linkedin.com OR jobs-noreply@linkedin.com OR jobs-listings@linkedin.com) newer_than:${days||30}d`,maxResults:'25'});
+    const list=(await g('messages?'+q)).messages||[],seen=new Set(),out=[];
+    for(const m of list){
+      const mm=await g('messages/'+m.id+'?format=full');const txt=bodyOf(mm.payload);const rx=/linkedin\.com\/(?:comm\/)?jobs\/view\/(\d{6,})/g;let r;
+      while((r=rx.exec(txt))){const id=r[1];if(seen.has(id))continue;seen.add(id);
+        const before=txt.slice(Math.max(0,r.index-400),r.index).split('\n').map(x=>x.replace(/https?:\S+/g,'').replace(/^[\s:·•-]+|[\s:·•-]+$/g,'').trim()).filter(x=>x&&!/^(view job|voir l.offre|apply|postuler|easy apply|candidature simplifi|actively recruiting|recrute activement|\d+ (connections?|relations?)|promoted|sponsoris)/i.test(x)&&x.length<120);
+        const L=before.slice(-3);out.push({jobId:id,title:L[0]||'LinkedIn job',company:L[1]||'',location:L[2]||'',url:'https://www.linkedin.com/jobs/view/'+id+'/',date:new Date(+mm.internalDate).toISOString()})}
+    }
+    return out;
+  };
   const TOOLS=[{name:'create_draft',description:''},{name:'send_message',description:''},{name:'search_threads',description:''}];
   const mcp={
     async listTools(){return{servers:get('hia-gclient')?[{server:'Gmail',authStatus:live()?'connected':'unknown',tools:TOOLS}]:[],fileArgs:true}},
@@ -285,6 +300,8 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
   <div class="seg" data-group="find"></div>
   <h2 class="title">Jobs</h2>
   <p class="sub">Real openings with their source link and date found. Score = match with your CV.</p>
+  <div class="card" id="li-card" hidden><div class="row" style="justify-content:space-between"><b>LinkedIn job alerts</b><button class="btn sm" id="li-imp" type="button">Import from Gmail</button></div>
+    <p class="note" style="margin:6px 0 0">LinkedIn emails you new jobs every day. The app reads those emails and adds the jobs here. Set them up once in the LinkedIn app: Jobs → search “CATIA” → Set alert (do the same for “Siemens NX”, “Concepteur CAO”, “CAD Designer”).</p></div>
   <div class="chips" id="jobf"></div>
   <div id="jobl" style="margin-top:12px"></div>
   <button class="btn ghost" type="button" data-add="job">+ Add a job I found</button>
@@ -308,9 +325,8 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 </section>
 
 <section class="view" id="v-contacts">
-  <div class="seg" data-group="find"></div>
-  <h2 class="title">Emails found</h2>
-  <p class="sub">Every company email the search found, with its source. You decide: send your CV, or don't.</p>
+  <h2 class="title">Company emails</h2>
+  <p class="sub">Only company recruitment emails — each with the page where the company published it. You decide for each one: send your CV, or not.</p>
   <div class="grid mini" id="ctk"></div><p class="note" id="ctk2" style="margin:8px 2px 0"></p>
   <div class="chips" id="ctf" style="margin-top:14px"></div>
   <div id="ctl" style="margin-top:12px"></div>
@@ -356,6 +372,7 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 </section>
 
 <section class="view" id="v-income">
+  <div class="seg" data-group="me"></div>
   <h2 class="title">Money</h2>
   <p class="sub">Received money, pending invoices and expenses you record. Estimates are kept apart.</p>
   <div class="grid" id="ikpi"></div>
@@ -460,9 +477,9 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 
 <nav id="nav">
   <a href="#dashboard" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
-  <a href="#contacts" data-n="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find<span class="bdg" id="b-find" hidden></span></a>
+  <a href="#contacts" data-n="emails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg>Emails<span class="bdg" id="b-find" hidden></span></a>
+  <a href="#jobs" data-n="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Jobs</a>
   <a href="#email" data-n="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send<span class="bdg" id="b-send" hidden></span></a>
-  <a href="#income" data-n="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v.01M18 15v.01"/></svg>Money</a>
   <a href="#profile" data-n="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</a>
 </nav>
 <div class="sheet" id="addsheet"><div>
@@ -505,9 +522,9 @@ const noAI=()=>PWA?'Add your Anthropic API key in Settings to use AI':'AI is not
 
 /* ---------- routing ---------- */
 const VIEWS=['dashboard','contacts','jobs','freelance','clients','email','income','profile','studio','agents','prefs'];
-const GROUP={find:[['contacts','Emails'],['jobs','Jobs'],['freelance','Freelance'],['clients','Clients']],me:[['profile','Profile'],['studio','Write'],['agents','Agents'],['prefs','Settings']]};
-const navOf=v=>v==='dashboard'?'home':GROUP.find.some(g=>g[0]===v)?'find':v==='email'?'send':v==='income'?'money':'me';
-const lastIn={find:'contacts',me:'profile'};
+const GROUP={find:[['jobs','Jobs'],['freelance','Freelance'],['clients','Clients']],me:[['profile','Profile'],['income','Money'],['studio','Write'],['agents','Agents'],['prefs','Settings']]};
+const navOf=v=>v==='dashboard'?'home':v==='contacts'?'emails':GROUP.find.some(g=>g[0]===v)?'find':v==='email'?'send':'me';
+const lastIn={find:'jobs',me:'profile'};
 let curView='dashboard';
 function route(){
   let v=location.hash.slice(1);if(!VIEWS.includes(v))v='dashboard';
@@ -568,7 +585,7 @@ function renderDash(){
   $('#wk-n').textContent=sentW;$('#wk-goal').textContent=`applications sent this week · goal ${goal}`;
   const repW=S.outbox.filter(o=>o.status==='replied'&&Date.parse(o.repliedAt||o.sentAt||0)>=wk).length;
   $('#wk-rep').textContent=repW?`${repW} compan${repW>1?'ies':'y'} replied this week`:'Replies show here as soon as a company answers';
-  const contacts=S.opps.filter(o=>/@/.test(o.contact||''));
+  const contacts=S.opps.filter(o=>(o.kind==='company'||o.kind==='job')&&/@/.test(o.contact||''));
   const toDecide=contacts.filter(o=>ctStatus(o).st==='new').length;
   const drafts=S.outbox.filter(o=>o.status==='draft').length,ready=S.outbox.filter(o=>o.status==='approved'&&o.to).length;
   const replies=S.outbox.filter(o=>o.status==='replied'&&!o.seen).length;
@@ -581,7 +598,7 @@ function renderDash(){
   if(replies)T.push(['c-ok','chat',`${replies} repl${replies>1?'ies':'y'} from companies`,'Read and answer them in Gmail','#email','replied']);
   if(ready)T.push(['c-ok','send',`${ready} message${ready>1?'s':''} ready to send`,'Approved — one tap to send with your CV','#email','approved']);
   if(drafts)T.push(['c-maj','mail',`${drafts} message${drafts>1?'s':''} to read and approve`,'Check the text before it goes out','#email','draft']);
-  if(toDecide)T.push(['c-sky','mail',`${toDecide} company email${toDecide>1?'s':''} found`,'Decide: send your CV or not','#contacts']);
+  if(toDecide)T.push(['c-sky','mail',`${toDecide} company email${toDecide>1?'s':''} waiting`,'Emails tab: send your CV or not','#contacts']);
   if(strong)T.push(['c-saf','star',`${strong} strong job match${strong>1?'es':''}`,'Score 70% or more','#jobs']);
   if(!T.length)T.push(['c-ok','ok','All done for now','New emails and jobs arrive every day','#contacts']);
   $('#todo').innerHTML=T.map(([c,i,t,d,h,em])=>`<a class="todo" href="${h}" ${em?`data-em="${em}"`:''}><span class="ic ${c}">${ICON[i]}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go">›</span></a>`).join('');
@@ -632,10 +649,11 @@ function oppCard(o){
     </div></div>`;
 }
 function renderOpps(){
-  const jf=[['new','New'],['companies','Companies'],['all','All'],['applied','Applied'],['dismissed','Dismissed']];
+  const jf=[['new','New'],['linkedin','LinkedIn'],['companies','Companies'],['all','All'],['applied','Applied'],['dismissed','Dismissed']];
   $('#jobf').innerHTML=jf.map(([k,l])=>`<button type="button" class="chip ${fState.job===k?'on':''}" data-f="job" data-k="${k}">${l}</button>`).join('');
   let jobs=S.opps.filter(o=>fState.job==='companies'?o.kind==='company':o.kind==='job');
   if(fState.job==='companies')jobs=jobs.filter(o=>o.status!=='dismissed');
+  else if(fState.job==='linkedin')jobs=jobs.filter(o=>o.source==='linkedin-alert'&&o.status!=='dismissed');
   else if(fState.job==='new')jobs=jobs.filter(o=>!o.status||o.status==='new');
   else if(fState.job!=='all')jobs=jobs.filter(o=>o.status===fState.job);
   jobs.sort((a,b)=>(b.score||0)-(a.score||0));
@@ -692,7 +710,7 @@ function ctStatus(o){
 }
 const CT_LABEL={new:['wait','Not contacted'],draft:['wait','Prepared — review in Email'],approved:['ok','Approved — ready to send'],sent:['ok','Sent with CV'],replied:['ok','They replied'],skipped:['','Skipped'],no:['no','You chose not to send']};
 function renderContacts(){
-  const rows=S.opps.filter(o=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.contact||''));
+  const rows=S.opps.filter(o=>(o.kind==='company'||o.kind==='job')&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.contact||''));
   const withSt=rows.map(o=>Object.assign({o},ctStatus(o)));
   const cnt=k=>withSt.filter(r=>k==='all'?true:k==='todo'?r.st==='new':k==='done'?['sent','replied'].includes(r.st):r.st===k).length;
   const countries=new Set(rows.map(o=>String(o.location||'').split(',').pop().trim()).filter(Boolean));
@@ -1143,12 +1161,23 @@ async function importGmail(btn){
     toast(added||upd?`Imported ${added} from Gmail${upd?` · ${upd} new replies`:''}`:'Gmail sync: nothing new');
   }catch(e){toast(e.message||'Gmail sync failed')}finally{if(btn)btn.disabled=false}
 }
+const KW=[[/catia/i,30],[/siemens\s*nx|\bnx\b|unigraphics/i,25],[/\bbiw\b|body.in.white|caisse/i,20],[/plasti|trim|garniture|injection/i,15],[/automo|vehic|v[eé]hic/i,10],[/\bcad\b|cao|3d|2d|drawing|dessin|drafting|solidworks/i,10],[/design|concep|konstrukt|dise[nñ]|projet/i,10]];
+const jsScore=t=>{let s=20;for(const[rx,p]of KW)if(rx.test(t))s+=p;if(/senior|lead|principal|10\+|8\+/i.test(t))s-=12;return Math.max(5,Math.min(85,s))};
+async function importLinkedIn(btn){
+  if(!PWA||!window.HIA_linkedinAlerts)return;if(btn)btn.disabled=true;
+  try{const jobs=await window.HIA_linkedinAlerts(30);let n=0;
+    for(const j of jobs){const id='li-'+j.jobId;if(S.opps.some(o=>o.id===id||o.url===j.url))continue;
+      await write('opps/'+id,{id,kind:'job',title:j.title,org:j.company,location:j.location,remote:/remote|télétravail|à distance/i.test(j.location),url:j.url,found:new Date().toISOString(),posted:j.date.slice(0,10),contact:'',score:jsScore(j.title+' '+j.company),
+        reasons:`From your LinkedIn job alert of ${fmtD(j.date)}. Score is a keyword match on the title. Apply on LinkedIn (open the link).`,desc:'',risk:'low',status:'new',source:'linkedin-alert'},false);n++}
+    log('Job hunter',`LinkedIn alerts: ${jobs.length} jobs read from Gmail, ${n} new`);toast(jobs.length?`LinkedIn: ${n} new job${n===1?'':'s'}`:'No LinkedIn job alert emails found in the last 30 days');
+  }catch(e){toast(e.message||'LinkedIn import failed')}finally{if(btn)btn.disabled=false}
+}
 async function gConnect(){
-  try{await window.HIA_gmailConnect();S.gmail='ok';render();toast('Google connected for 1 hour');log('Email manager','Gmail connected');importGmail()}
+  try{await window.HIA_gmailConnect();S.gmail='ok';render();toast('Google connected for 1 hour');log('Email manager','Gmail connected');await importGmail();importLinkedIn()}
   catch(e){toast(e.message||'Gmail sign-in failed')}
 }
 if(PWA){
-  $('#pwa').hidden=false;
+  $('#pwa').hidden=false;$('#li-card').hidden=false;$('#li-imp').addEventListener('click',e=>importLinkedIn(e.currentTarget));
   try{$('#k-g').value=window.HIA_keys().g||''}catch{}
   $('#k-save').addEventListener('click',()=>{window.HIA_setKeys('',$('#k-g').value.trim());toast('Saved on this iPhone')});
   $('#d-up').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{
