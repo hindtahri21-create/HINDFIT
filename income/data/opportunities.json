@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:09:54Z",
+ "updated": "2026-12-14T16:03:08Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -588,6 +588,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40866169",
+   "kind": "freelance",
+   "title": "SolidWorks Gym Equipment Design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/solidworks/SolidWorks-Gym-Equipment-Design",
+   "found": "2026-12-14T16:03:08Z",
+   "posted": "2026-12-14",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 14 bids so far.",
+   "desc": "I need a complete strength machine designed in SolidWorks, ready for manufacturing. Essential requirements include: - A detailed and manufacturable design of a strength machine (weights or cables). - Use of SolidWorks for 3D modeling and assembly. - Consideration of ergonomics, safety, and durability in the design. - Providing technical drawings and specifications for production. Ideal skills and experience: - Profi…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -645,6 +667,13 @@
    "t": "2026-12-14T14:09:54Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261214-1603",
+   "t": "2026-12-14T16:03:08Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
