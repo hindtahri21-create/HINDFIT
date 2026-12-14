@@ -397,6 +397,24 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "co-akkodis-maroc",
+   "kind": "company",
+   "title": "Akkodis Morocco — spontaneous application (engineering)",
+   "org": "Akkodis Morocco",
+   "location": "Casablanca / Tanger, Morocco",
+   "remote": false,
+   "url": "https://www.dreamjob.ma/emploi/akkodis-ouvre-de-nombreux-postes-techniques-au-maroc/",
+   "found": "2026-12-14T11:30:00Z",
+   "posted": "",
+   "contact": "akkodismoroccorecruitment@akkodis.com",
+   "score": 70,
+   "reasons": "Engineering consultancy with automotive CATIA/NX projects in Tanger and Casablanca. This general recruitment address was published in an Akkodis posting about 10 months ago — it may have changed. Spontaneous application, not a specific opening.",
+   "desc": "Akkodis (Modis + Akka Technologies) recruits engineering and IT profiles in Morocco. Published application address: akkodismoroccorecruitment@akkodis.com. Only profiles matching current needs are contacted.",
+   "risk": "medium — address from an older posting",
+   "status": "new",
+   "source": "worker"
   }
  ],
  "logs": [
