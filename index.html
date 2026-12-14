@@ -432,7 +432,10 @@ nav.tabs a{font-size:10.5px}nav.tabs a::before{width:48px;margin-left:-24px}
 .jempty{text-align:center}.jempty .btn{margin-top:10px}
 .jt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}.jt span{color:var(--mute)}.jt b{text-align:right}
 .jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stp .stn{font-family:var(--num);font-size:40px;font-weight:800;line-height:1}
+.stpf{display:flex;gap:8px;margin-top:12px}.stpf input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);padding:0 12px;font-size:16px}
 </style>
+
 
 
 <script>
@@ -1763,13 +1766,13 @@ function dash(){
   const plannedW=wk.filter(x=>x.ty==='gym'||x.ty==='home').length,doneW=S.sess.filter(s=>s.date>=m&&(s.type==='gym'||s.type==='home')).length;
   const wIcon=wtype==='rest'?'moon':wtype==='cardio'?'walk':'dumb',mins=Math.round(pl.items.reduce((a,b)=>a+(b.unit==='min'?b.lo:b.sets*(b.rest+40)/60),0)+(wtype==='rest'?0:10));
   const wstate=ss.length?`<span class="stt">${svgI('check','style="width:14px;height:14px;stroke:var(--ok);stroke-width:3;fill:none"')} Completed${ss[0].an&&ss[0].an.pct!=null?' · '+ss[0].an.pct+'%':''}</span>`:draft?'<span class="stt" style="color:var(--amber)">● In progress</span>':'';
-  const meal=curMeal();
+  const meal=curMeal(),stepsT=num((S.days[t]||{}).steps);
   return `<div class="dash-head"><p class="dt">${fmtDate(t,{weekday:'long',day:'numeric',month:'long'})}</p><p class="hi">${greet()}, ${esc(S.p.name||'Hind')}</p></div>
   <div class="motiv">${svgI('spark')}<span>${esc(motive(t,pl))}</span></div>
   <div class="dgrid">
    <div class="dcard span2"><div class="cal"><div class="ringw">${ring(kp,150,14,over?'var(--danger)':'url(#calg)')}<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="calg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4f7b"/><stop offset="1" stop-color="#ffb31f"/></linearGradient></defs></svg><div class="ringc"><b data-num="${Math.abs(Math.round(left))}">${nf(Math.abs(left))}</b><span>kcal ${over?'over':'left'}</span></div></div>
     <div class="macro">${[['Protein',tot.p,T.protein_g,'var(--berry)'],['Carbs',tot.c,T.carbs_g,'var(--amber)'],['Fat',tot.f,T.fat_g,'var(--home)']].map(([l,v,mx,c])=>`<div><span class="lb">${l}<span><b style="color:var(--ink)" data-num="${Math.round(v)}">${Math.round(v)}</b> / ${mx} g</span></span>${bar(v,mx,c)}</div>`).join('')}</div></div>
-    <div class="calfoot"><span>Eaten<b data-num="${Math.round(tot.kcal)}">${nf(tot.kcal)}</b></span><span>Target<b>${nf(T.kcal)}</b></span><span>Workout<b style="color:${ss.length?'var(--ok)':'var(--ink)'}">${ss.length?'Done':'—'}</b></span></div></div>
+    <div class="calfoot"><span>Eaten<b data-num="${Math.round(tot.kcal)}">${nf(tot.kcal)}</b></span><span>Target<b>${nf(T.kcal)}</b></span><span>Steps<b data-num="${stepsT}">${nf(stepsT)}</b></span><span>Workout<b style="color:${ss.length?'var(--ok)':'var(--ink)'}">${ss.length?'Done':'—'}</b></span></div></div>
    <div class="dcard dw" id="wcard"><h4>Water</h4>
     <svg class="bottle" viewBox="0 0 90 130" aria-label="Water ${Math.round(wpct*100)} percent of goal"><defs><clipPath id="bclip"><path d="M33 6h24v12c0 6 15 10 15 26v72c0 6-4 10-10 10H28c-6 0-10-4-10-10V44c0-16 15-20 15-26z"/></clipPath><linearGradient id="wgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ff"/><stop offset="1" stop-color="#2f7fe0"/></linearGradient></defs>
      <g clip-path="url(#bclip)"><rect width="90" height="130" fill="rgba(74,168,255,.08)"/><g class="wfill" data-ty="${lvl}" style="transform:translateY(${lvl}px)"><path class="wave2" d="M0 6Q11.25 0 22.5 6T45 6T67.5 6T90 6T112.5 6T135 6T157.5 6T180 6V140H0Z" fill="#4aa8ff"/><path class="wave" d="M0 8Q11.25 2 22.5 8T45 8T67.5 8T90 8T112.5 8T135 8T157.5 8T180 8V140H0Z" fill="url(#wgr)"/></g></g>
@@ -1778,6 +1781,11 @@ function dash(){
     <div class="wbtns"><button data-act="water" data-v="250">+250</button><button data-act="water" data-v="500">+500</button></div></div>
    <div class="dcard"><div class="wo"><span class="ic" style="background:${wcol};box-shadow:0 10px 22px -10px ${wcol}">${svgI(wIcon)}</span><h4>Today's workout</h4>${wstate}<p class="tt">${esc(wtype==='rest'?'Rest & recover':wtype==='cardio'?'Walk & cardio':FOCUS[pl.focus].n)}</p><p class="mm">${wtype==='rest'?'Optional mobility':`${pl.items.length} exercises · ~${mins} min`}${wtype==='gym'?' · Gym':wtype==='home'?' · Home':''}</p>
     ${ss.length?`<button class="btn ghost" data-act="showres" data-id="${ss[ss.length-1].id}">See results</button>`:`<button class="btn" data-act="start">${draft?'Continue':wtype==='rest'?'Mobility':'Start'}</button>`}<button class="btn ghost" style="margin-top:8px;min-height:38px" data-act="toplan">View plan</button>${wtype==='gym'?`<button class="btn ghost" style="margin-top:8px;min-height:38px" data-act="gtoday">${Object.values(S.gym).some(g=>g.date===t)?'Gym report':'+ Gym report'}</button>`:''}</div></div>
+   <div class="dcard span2 stp" id="stepcard"><div class="row" style="justify-content:space-between;align-items:baseline"><h4>Steps today</h4><span class="small muted">Goal ${nf(S.goals.steps)}</span></div>
+    <div class="row" style="align-items:baseline;gap:8px;margin:6px 0 8px"><b class="stn" data-num="${stepsT}">${nf(stepsT)}</b><span class="small muted">${stepsT>=S.goals.steps?'goal reached ✓':nf(Math.max(0,S.goals.steps-stepsT))+' to go'}</span></div>${bar(stepsT,S.goals.steps,'var(--home)')}
+    <form id="stepsF" class="stpf"><input name="steps" inputmode="numeric" placeholder="Total steps today" value="${(S.days[t]||{}).steps??''}" aria-label="Total steps today"><button class="btn sm" type="submit">Save</button></form>
+    <div class="row" style="margin-top:8px">${[500,1000,2000].map(v=>`<button class="chip" data-act="stepsadd" data-v="${v}">+${nf(v)}</button>`).join('')}<a class="small" href="#health" style="margin-left:auto;font-weight:700;text-decoration:none">From Apple Health ›</a></div>
+    <p class="small muted" style="margin-top:6px">${(S.days[t]||{}).stepsSrc?'Source: '+esc(S.days[t].stepsSrc):'Type the total from your iPhone Health app, or tap + to add.'}</p></div>
    <div class="dcard span2"><div class="row" style="justify-content:space-between"><h4>This week</h4><span class="small"><b>${doneW}</b> <span class="muted">of ${plannedW} workouts</span></span></div>
     <div class="wstrip">${wk.map(x=>`<div class="wd ${x.d===t?'now':''} ${x.d>t?'fut':''}"><span class="wl">${x.dn[0]}</span><span class="wdot ${x.done?'done':''} ${x.ty==='rest'&&!x.done?'rest':''}" style="--c:${x.col}">${x.done?svgI('check'):''}</span><span class="wmini">${x.food?'<i class="f"></i>':''}${x.wat?'<i class="w"></i>':''}</span></div>`).join('')}</div>
     <div class="wsum"><span><i style="background:var(--berry)"></i>Gym</span><span><i style="background:var(--home)"></i>Home</span><span><i style="background:var(--amber)"></i>Food logged</span><span><i style="background:var(--water)"></i>Water goal</span></div></div>
@@ -2164,6 +2172,10 @@ document.addEventListener('submit',e=>{const f=e.target;
   if(f.id==='jsf'){e.preventDefault();const d=f.dataset.d,v=f.steps.value.trim();const dd=day(d);dd.steps=v===''?null:Math.max(0,Math.round(num(v)));dd.stepsSrc=v===''?null:'entered manually';saveDay(d);closeSheet();render();toast('Steps saved');return}
   if(f.id==='jxf'){e.preventDefault();const s=S.sess.find(x=>x.id===+f.dataset.id);if(!s)return;s.dur=num(f.dur.value)||s.dur;s.diff=num(f.diff.value)||s.diff;s.notes=f.notes.value;saveSess(s);closeSheet();render();toast('Workout log updated')}});
 
+
+/* ---- steps on Today ---- */
+document.addEventListener('submit',e=>{if(e.target.id!=='stepsF')return;e.preventDefault();const v=e.target.steps.value.trim(),d=day(today());if(v!==''&&!(num(v)>=0&&num(v)<=150000)){toast('Enter a number of steps');return}d.steps=v===''?null:Math.round(num(v));d.stepsSrc=v===''?null:'entered manually';saveDay(today());checkAch();render();toast(v===''?'Steps cleared':`${nf(d.steps)} steps saved`)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act=stepsadd]');if(!b)return;const d=day(today());d.steps=num(d.steps)+(+b.dataset.v);d.stepsSrc='entered manually';saveDay(today());checkAch();render();toast(`${nf(d.steps)} steps saved`)});
 /* ---------- render & events ---------- */
 function openSheet(html){$('#sb').innerHTML=html;$('#sheet').hidden=false;document.body.style.overflow='hidden';$('#sheet .panel').scrollTop=0}
 function closeSheet(){$('#sheet').hidden=true;$('#sb').innerHTML='';document.body.style.overflow=''}
