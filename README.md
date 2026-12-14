@@ -1,4 +1,4 @@
-# NAVY FIT AI
+# NAVY L21 FIT
 
 Personal nutrition, workout and progress app — installable on iPhone (Safari → Share → Add to Home Screen).
 

@@ -2,13 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>NAVY FIT AI</title>
+<title>NAVY L21 FIT</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NAVY FIT AI">
+<meta name="apple-mobile-web-app-title" content="NAVY L21 FIT">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0a10">
 <meta name="format-detection" content="telephone=no">
@@ -78,7 +78,7 @@ pre,.scroll{overflow-x:auto}
 .pbtn{background:#ffffff22;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:0 16px;min-height:40px;font-weight:600}
 .sync{font-size:13px;opacity:.85;margin-top:2px}
 </style>
-<header class="top"><div class="wrap"><div class="brand">NAVY FIT <span>AI</span></div><button class="pbtn" data-act="profile">Profile</button></div><div class="wrap sync" id="sync">Loading your data…</div></header>
+<header class="top"><div class="wrap"><div class="brand">NAVY L21 <span>FIT</span></div><button class="pbtn" data-act="profile">Profile</button></div><div class="wrap sync" id="sync">Loading your data…</div></header>
 
 <style>
 .hero{background:var(--band);color:#fff;padding:6px 0 26px}
@@ -218,7 +218,7 @@ details.card summary{cursor:pointer;min-height:44px;display:flex;align-items:cen
 <button id="rt" hidden data-act="rtstop"></button>
 
 <style id="theme">
-/* ===== NAVY FIT AI · premium dark theme (overrides the base styles above) ===== */
+/* ===== NAVY L21 FIT · premium dark theme (overrides the base styles above) ===== */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
  --bg:#0b0a10;--bg2:#121019;--card:#17151f;--card2:#201d2a;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
  --ink:#f6f3f8;--mute:#9e98aa;--soft:rgba(255,255,255,.07);
@@ -1436,7 +1436,7 @@ const asc=s=>String(s).replace(/[–—]/g,'-').replace(/[·•]/g,'-').replace(
 async function exportPDF(){const r=UI.rstats;if(!r)return;const dl=await claude.use('downloads');if(!dl){toast('PDF download is not available in this view');return}
   try{const J=await loadJsPDF(),doc=new J({unit:'pt',format:'a4'});let y=56;const L=48,W=500;
     const line=(t,sz=11,b=false,col=[37,18,29])=>{if(y>780){doc.addPage();y=56}doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz);doc.setTextColor(...col);for(const ln of doc.splitTextToSize(asc(t),W)){doc.text(ln,L,y);y+=sz*1.35}};
-    doc.setFillColor(181,23,63);doc.rect(0,0,595,36,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('NAVY FIT AI',L,24);
+    doc.setFillColor(181,23,63);doc.rect(0,0,595,36,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text('NAVY L21 FIT',L,24);
     line(`${UI.rp==='weekly'?'Weekly':'Monthly'} report: ${fmtDate(r.a,{day:'numeric',month:'long',year:'numeric'})} - ${fmtDate(r.b,{day:'numeric',month:'long',year:'numeric'})}`,16,true);y+=4;
     line(`Overall goal completion: ${r.score==null?'-':r.score+'%'}`,13,true,[181,23,63]);y+=6;
     [['Weight change',r.wChange==null?'-':`${r.wChange>0?'+':''}${r.wChange} kg`],['Average calories',r.avgK==null?'-':`${r.avgK} kcal (${r.fd} days logged)`],['Average protein',r.avgP==null?'-':r.avgP+' g'],['Average water',r.avgW==null?'-':(r.avgW/1000).toFixed(1)+' L'],['Strength workouts',`${r.doneW} done of ${r.planned} planned`],['Cardio / walks',String(r.cardio)],['Training minutes',String(r.mins)],['Average steps',r.avgSteps==null?'not recorded':String(r.avgSteps)],['Calories on target',r.kHit==null?'-':r.kHit+'% of logged days'],['Protein goal met',r.pHit==null?'-':r.pHit+'% of logged days'],['Water goal met',r.wHit==null?'-':r.wHit+'% of days'],['Workout consistency',r.cons==null?'-':r.cons+'%']].forEach(([a,b])=>line(`${a}: ${b}`));
@@ -1444,7 +1444,7 @@ async function exportPDF(){const r=UI.rstats;if(!r)return;const dl=await claude.
     r.days.forEach(x=>line(`${fmtDate(x.d,{weekday:'short',day:'numeric',month:'short'})}: ${x.kcal??'-'} / ${x.tk} kcal, protein ${x.p??'-'} g, water ${x.water?(x.water/1000).toFixed(1)+' L':'-'}, training: ${S.sess.filter(s=>s.date===x.d).map(s=>TYPES[s.type]+(s.an&&s.an.pct!=null?' '+s.an.pct+'%':'')).join(', ')||(x.ty==='rest'?'rest day':'-')}`,10));
     if(r.wts.length){y+=8;line('Weight entries',13,true);r.wts.forEach(w=>line(`${fmtDate(w.d,{day:'numeric',month:'short'})}: ${w.v} kg`,10))}
     y+=10;line('Generated from recorded data only. Not medical advice.',9,false,[120,96,108]);
-    const blob=doc.output('blob');await dl.save({filename:`NAVY-FIT-${UI.rp}-report-${r.a}.pdf`,data:blob});toast('PDF ready')}catch(e){toast(e&&e.message==='jspdf'?'Could not load the PDF tool — check your connection':'Download was not completed')}}
+    const blob=doc.output('blob');await dl.save({filename:`NAVY-L21-FIT-${UI.rp}-report-${r.a}.pdf`,data:blob});toast('PDF ready')}catch(e){toast(e&&e.message==='jspdf'?'Could not load the PDF tool — check your connection':'Download was not completed')}}
 /* ---- reminders & schedule manager (v3) ---- */
 const RCAT={water:'Water',meal:'Meal',gym:'Gym',home:'Home workout',walk:'Walk',weigh:'Weight check-in',report:'Daily report',sleep:'Sleep',custom:'Custom'};
 const FREQ={daily:'Every day',weekly:'Selected days',biweekly:'Selected days, every 2 weeks',once:'Once'};
@@ -1512,7 +1512,7 @@ function vReminders(){const R=viewR(),dirty=!!UI.rd,nx=nextOcc(6,R),W=R.water,wt
    <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="rtest">Test notification</button><button class="btn sm ghost" data-act="rdefaults">Restore defaults</button></div><p id="rtestmsg" class="small muted"></p></div>
 
   <div class="card"><h3>Phone notifications (when the app is closed)</h3>
-   <p class="small">${stale?'<b style="color:var(--berry)">Your iPhone reminders are older than your latest changes.</b> ':''}Tap below, then run the <b>HIND FIT Sync</b> shortcut. It deletes every old “NAVY FIT” reminder (including the 17 Claude created) and adds your current schedule for the next 14 days — no duplicates, no messages to Claude.</p>
+   <p class="small">${stale?'<b style="color:var(--berry)">Your iPhone reminders are older than your latest changes.</b> ':''}Tap below, then run the <b>HIND FIT Sync</b> shortcut. It deletes every old “NAVY L21 FIT” reminder (including the 17 Claude created) and adds your current schedule for the next 14 days — no duplicates, no messages to Claude.</p>
    <div class="row"><button class="btn" data-act="rcopy">Update iPhone reminders</button><button class="btn sm ghost" data-act="rcopytest">Copy with a test in 2 min</button></div>
    <p class="small muted" style="margin-top:6px">${ph.n} reminders for the next 14 days${ph.cut?' (capped at 400 — use a longer water interval)':''}${R.copiedAt?` · last copied ${new Date(R.copiedAt).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`:''}</p>
    <details style="margin-top:8px"><summary><b>Set up the HIND FIT Sync shortcut (once, 3 minutes)</b></summary><ol class="small">
@@ -1522,7 +1522,7 @@ function vReminders(){const R=viewR(),dirty=!!UI.rd,nx=nextOcc(6,R),W=R.water,wt
     <li>Add <b>Find Reminders</b> → Add Filter → <i>Title begins with</i> <code>HIND FIT</code>. Then add <b>Remove Reminders</b> (input: Reminders). Turn off “Confirm” if offered.</li>
     <li>Add <b>Get Dictionary Value</b>: Get <i>Value</i> for <code>items</code> in <i>Dictionary</i>.</li>
     <li>Add <b>Repeat with Each</b> (Dictionary Value). Inside it: <b>Get Dictionary Value</b> <code>title</code> from <i>Repeat Item</i>; <b>Get Dictionary Value</b> <code>alert</code> from <i>Repeat Item</i>; <b>Get Dates from Input</b>; <b>Add New Reminder</b>: title = the title value, list = HIND FIT, tap “Remind Me” → <i>At Time</i> → Dates.</li>
-    <li>After <b>End Repeat</b>, add <b>Show Notification</b> “NAVY FIT reminders updated”.</li>
+    <li>After <b>End Repeat</b>, add <b>Show Notification</b> “NAVY L21 FIT reminders updated”.</li>
     <li>Optional: Shortcuts → Automation → <i>Time of Day</i>, every Sunday 21:00, <i>Run Immediately</i> → HIND FIT Sync (re-adds the next 14 days from the last copy).</li></ol>
     <p class="small muted">Apple’s Shortcuts can’t create repeating reminders, so the shortcut adds individual dated reminders for 14 days; the last one reminds you to refresh. Make sure Reminders is allowed to send notifications.</p></details>
    <p class="small muted">Prefer true repeating reminders? Tap <button class="tag" data-act="copyreq">copy a request for Claude</button> and send it in chat — Claude reads this saved schedule and replaces the phone reminders.</p></div>
@@ -1546,7 +1546,7 @@ function vReminders(){const R=viewR(),dirty=!!UI.rd,nx=nextOcc(6,R),W=R.water,wt
    <div class="nr"><span><b>${W.on?'On':'Off'} · Water every ${num(W.every)>=60?r1(num(W.every)/60)+' h':num(W.every)+' min'}</b><br><span class="small muted">${W.from}–${W.to}, every day</span></span><span class="small muted">edit above</span></div>
    <p style="margin-top:12px"><button class="btn" data-act="rnew">+ New reminder</button></p></div>
   ${dirty?'<p><button class="btn big" data-act="rsave">SAVE CHANGES</button></p>':'<p class="small muted">All changes saved.</p>'}
-  <p class="small muted">While NAVY FIT is open, due reminders also pop up here. Changes save to your account and appear on your other devices.</p></div>`}
+  <p class="small muted">While NAVY L21 FIT is open, due reminders also pop up here. Changes save to your account and appear on your other devices.</p></div>`}
 function shortT(it){return ({meal:{breakfast:'Breakfast',lunch:'Lunch',snack:'Snack',dinner:'Dinner'}[it.key]})[it.cat]||it.title.split(/[—,]/)[0].trim().slice(0,18)}
 function remEditSheet(id){const R=draftR(),it=id?rItem(R,id):{id:null,title:'',cat:'custom',time:'10:00',freq:'daily',days:ALLD.slice(),on:true,start:today(),end:null,link:null};UI.redit=id;
   return `<h2 style="margin-top:4px">${id?'Edit reminder':'New reminder'}</h2><form id="ref">
@@ -1559,8 +1559,8 @@ function remEditSheet(id){const R=draftR(),it=id?rItem(R,id):{id:null,title:'',c
   <label class="sw"><input type="checkbox" name="on" ${it.on?'checked':''}><b>Active</b></label>
   <p class="small muted">“Once” uses the start date. Changes apply after you tap Save changes on the Reminders page.</p>
   <button class="btn big" type="submit">${id?'UPDATE':'ADD'} REMINDER</button></form>`}
-function reqText(){const R=remR();return `Please update my NAVY FIT AI phone reminders from the schedule saved in my app (artifact e9fd1d94-c14b-46f5-9d2a-d3d42b6d7319, database document hind/reminders). Delete every existing reminder whose title starts with "HIND FIT" and create repeating ones instead. Summary:\n`+(R.paused?'ALL PAUSED — just delete them.\n':'')+R.items.filter(i=>i.on).map(i=>`- ${i.time} ${freqText(i,{sched:S.p.sched})}: ${i.title}${rangeText(i)}`).join('\n')+(R.water.on?`\n- Water every ${R.water.every} min from ${R.water.from} to ${R.water.to}`:'')+`\nQuiet hours ${R.quiet.sleep}–${R.quiet.wake}.`}
-let shown=new Set();function inAppReminders(){if(store.mode==='pending')return;const R=remR();if(R.paused)return;const n=new Date(),hhmm=pad(n.getHours())+':'+pad(n.getMinutes());for(const x of occOn(today(),R)){const k=today()+x.id+x.t;if(x.t===hhmm&&!shown.has(k)){shown.add(k);notifyNow('NAVY FIT',x.title)}}}
+function reqText(){const R=remR();return `Please update my NAVY L21 FIT phone reminders from the schedule saved in my app (artifact e9fd1d94-c14b-46f5-9d2a-d3d42b6d7319, database document hind/reminders). Delete every existing reminder whose title starts with "HIND FIT" and create repeating ones instead. Summary:\n`+(R.paused?'ALL PAUSED — just delete them.\n':'')+R.items.filter(i=>i.on).map(i=>`- ${i.time} ${freqText(i,{sched:S.p.sched})}: ${i.title}${rangeText(i)}`).join('\n')+(R.water.on?`\n- Water every ${R.water.every} min from ${R.water.from} to ${R.water.to}`:'')+`\nQuiet hours ${R.quiet.sleep}–${R.quiet.wake}.`}
+let shown=new Set();function inAppReminders(){if(store.mode==='pending')return;const R=remR();if(R.paused)return;const n=new Date(),hhmm=pad(n.getHours())+':'+pad(n.getMinutes());for(const x of occOn(today(),R)){const k=today()+x.id+x.t;if(x.t===hhmm&&!shown.has(k)){shown.add(k);notifyNow('NAVY L21 FIT',x.title)}}}
 function notifyNow(title,body){toast(body);try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body})}catch(e){}}
 setInterval(inAppReminders,30000);
 /* reminder events */
@@ -1577,7 +1577,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   case 'redit':openSheet(remEditSheet(b.dataset.id));break;
   case 'rnew':openSheet(remEditSheet(null));break;
   case 'rdel':{if(b.dataset.arm){const R=draftR();R.items=R.items.filter(x=>x.id!==b.dataset.id);rDirty()}else{b.dataset.arm=1;b.textContent='Tap to confirm'}break}
-  case 'rtest':{const m=$('#rtestmsg');notifyNow('NAVY FIT','Test notification — reminders are working in the app.');
+  case 'rtest':{const m=$('#rtestmsg');notifyNow('NAVY L21 FIT','Test notification — reminders are working in the app.');
     if(!('Notification' in window)){m.textContent='In-app alert shown. This browser has no system notifications here — use “Copy with a test in 2 min” to test your iPhone.';break}
     try{Notification.requestPermission().then(p=>{m.textContent=p==='granted'?'In-app alert shown, and a system notification was sent.':'In-app alert shown. System notifications aren’t allowed for pages inside Claude — phone delivery goes through your iPhone Reminders (test below).'},()=>{m.textContent='In-app alert shown. System notifications aren’t available here — use “Copy with a test in 2 min”.'})}catch(err){m.textContent='In-app alert shown. System notifications aren’t available here — use “Copy with a test in 2 min”.'}break}
   case 'rcopy':case 'rcopytest':{if(UI.rd){toast('Save your changes first');break}const p=payload(a==='rcopytest');navigator.clipboard.writeText(p.text).then(()=>{S.rem.copiedAt=new Date().toISOString();saveDoc('rem',S.rem);render();toast(`Copied ${p.n} reminders — now run “HIND FIT Sync” in Shortcuts`);if(window.HF_PWA)setTimeout(()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent('HIND FIT Sync')},500)},()=>toast('Copy not allowed here'));break}
@@ -1602,7 +1602,7 @@ function vHealth(){return `<div class="wrap"><h2>Apple Health</h2>
   <div class="card"><h3>What works, honestly</h3><p class="small">Apple Health (HealthKit) data can only be read by a <b>native iOS app</b> that the user grants permission to. A web app — including this one, which runs inside Claude — cannot read Health directly, and nothing here pretends to.</p>
   <p class="small"><b>Working today:</b> an Apple Shortcut on your iPhone reads steps, weight and sleep from Health (you approve access once), copies them as text, and you paste them below. You can also enter steps by hand on the Today screen.</p>
   <p class="small"><b>For automatic background sync</b> a small native iOS companion app is required: Xcode project with the HealthKit entitlement, read permissions for steps, body mass, sleep and active energy, HKObserverQuery with background delivery, and a sync step that writes daily totals to this app’s storage in the same format the import below accepts (date, steps, weight, sleepHours, activeEnergy). That needs an Apple Developer account ($99/year) and App Store or TestFlight distribution.</p></div>
-  <div class="card"><h3>Set up the Shortcut (one time)</h3><ol class="small"><li>Open <b>Shortcuts</b> → + → name it “NAVY FIT sync”.</li><li>Add <b>Find Health Samples</b>: Type <i>Steps</i>, Start Date <i>is today</i>. Add <b>Calculate Statistics</b>: <i>Sum</i>.</li><li>Add <b>Find Health Samples</b>: Type <i>Weight</i>, Sort by <i>Start Date, latest first</i>, Limit <i>1</i>.</li><li>Add <b>Find Health Samples</b>: Type <i>Sleep</i>, Start Date <i>in the last 1 day</i>, then <b>Calculate Statistics</b> on Duration: <i>Sum</i> (in hours).</li><li>Add a <b>Text</b> action: <code>{"date":"[Current Date, format yyyy-MM-dd]","steps":[Sum],"weight":[Weight value],"sleepHours":[Sleep sum]}</code></li><li>Add <b>Copy to Clipboard</b>. Run it, allow Health access, then paste here.</li></ol></div>
+  <div class="card"><h3>Set up the Shortcut (one time)</h3><ol class="small"><li>Open <b>Shortcuts</b> → + → name it “NAVY L21 FIT sync”.</li><li>Add <b>Find Health Samples</b>: Type <i>Steps</i>, Start Date <i>is today</i>. Add <b>Calculate Statistics</b>: <i>Sum</i>.</li><li>Add <b>Find Health Samples</b>: Type <i>Weight</i>, Sort by <i>Start Date, latest first</i>, Limit <i>1</i>.</li><li>Add <b>Find Health Samples</b>: Type <i>Sleep</i>, Start Date <i>in the last 1 day</i>, then <b>Calculate Statistics</b> on Duration: <i>Sum</i> (in hours).</li><li>Add a <b>Text</b> action: <code>{"date":"[Current Date, format yyyy-MM-dd]","steps":[Sum],"weight":[Weight value],"sleepHours":[Sleep sum]}</code></li><li>Add <b>Copy to Clipboard</b>. Run it, allow Health access, then paste here.</li></ol></div>
   <div class="card"><h3>Paste Health data</h3><label class="fld">One JSON object, or a list of them<textarea id="hjson" placeholder='{"date":"2026-12-12","steps":8450,"weight":74.2,"sleepHours":7.1}'></textarea></label><button class="btn" data-act="himport">Import</button><p class="small muted">Imported values are labelled “Apple Health” in reports.</p></div></div>`}
 function healthImport(){let arr;try{arr=JSON.parse($('#hjson').value);if(!Array.isArray(arr))arr=[arr]}catch(e){toast('That is not valid JSON — copy the Shortcut output again');return}let n=0;
   for(const x of arr){const d=String(x.date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d>today())continue;
@@ -1703,13 +1703,13 @@ const toDataURL=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=(
 function fromDataURL(u){const [h,d]=String(u).split(',');const mt=(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg';const bin=atob(d||'');const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:mt})}
 async function exportAll(btn){const old=btn&&btn.textContent;if(btn)btn.textContent='Preparing…';
   const photos={};for(const id of photoIds()){try{photos[id]=await toDataURL(await photoBlob(id))}catch(e){}}
-  const data={app:'NAVY FIT AI',format:1,exported:new Date().toISOString(),p:S.p,sess:S.sess,days:S.days,foods:S.foods,goals:S.goals,body:S.body,notif:S.notif,rem:S.rem||remR(),gym:S.gym,photos};
+  const data={app:'NAVY L21 FIT',format:1,exported:new Date().toISOString(),p:S.p,sess:S.sess,days:S.days,foods:S.foods,goals:S.goals,body:S.body,notif:S.notif,rem:S.rem||remR(),gym:S.gym,photos};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-  try{const dl=window.claude&&await claude.use('downloads');if(!dl)throw new Error('none');await dl.save({filename:`NAVY-FIT-backup-${today()}.json`,data:blob});toast('Backup ready')}catch(e){toast(e&&e.name==='AbortError'?'Cancelled':'The backup was not saved')}
+  try{const dl=window.claude&&await claude.use('downloads');if(!dl)throw new Error('none');await dl.save({filename:`NAVY-L21-FIT-backup-${today()}.json`,data:blob});toast('Backup ready')}catch(e){toast(e&&e.name==='AbortError'?'Cancelled':'The backup was not saved')}
   if(btn)btn.textContent=old}
 let impData=null;
-async function importFile(f){try{const d=JSON.parse(await f.text());if(!/^(HIND|NAVY) FIT AI$/.test(d.app)||!d.p)throw 0;impData=d;
-  openSheet(`<h2 style="margin-top:4px">Import backup</h2><p>Backup from ${esc(new Date(d.exported).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}:</p><ul><li><b>${(d.sess||[]).length}</b> workouts</li><li><b>${Object.values(d.days||{}).filter(dayHasFood).length}</b> days of food logs</li><li><b>${Object.keys(d.body||{}).length}</b> body check-ins</li><li><b>${Object.keys(d.gym||{}).length}</b> gym reports</li><li><b>${Object.keys(d.photos||{}).length}</b> photos</li><li>Profile, goals, custom foods, saved meals and reminder schedule</li></ul><p class="note">This replaces what is currently in NAVY FIT ${window.HF_PWA?'on this iPhone':'in your Claude account'}.</p><button class="btn big" data-act="impgo">REPLACE WITH THIS BACKUP</button>`)}catch(e){toast('This is not a NAVY FIT backup file')}}
+async function importFile(f){try{const d=JSON.parse(await f.text());if(!/^(HIND FIT AI|NAVY FIT AI|NAVY L21 FIT)$/.test(d.app)||!d.p)throw 0;impData=d;
+  openSheet(`<h2 style="margin-top:4px">Import backup</h2><p>Backup from ${esc(new Date(d.exported).toLocaleString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}:</p><ul><li><b>${(d.sess||[]).length}</b> workouts</li><li><b>${Object.values(d.days||{}).filter(dayHasFood).length}</b> days of food logs</li><li><b>${Object.keys(d.body||{}).length}</b> body check-ins</li><li><b>${Object.keys(d.gym||{}).length}</b> gym reports</li><li><b>${Object.keys(d.photos||{}).length}</b> photos</li><li>Profile, goals, custom foods, saved meals and reminder schedule</li></ul><p class="note">This replaces what is currently in NAVY L21 FIT ${window.HF_PWA?'on this iPhone':'in your Claude account'}.</p><button class="btn big" data-act="impgo">REPLACE WITH THIS BACKUP</button>`)}catch(e){toast('This is not a NAVY L21 FIT backup file')}}
 async function saveAllDocs(){if(store.mode!=='db'){await localReplaceAll();return}const w=(n,o)=>store.db.doc(store.base+'/'+n).set(clean(o));
   await w('profile',S.p);for(const s of S.sess)await w('s_'+s.id,{...s,kind:'sess'});for(const d of Object.values(S.days))await w('d_'+d.date,d);for(const b of Object.values(S.body))await w('b_'+b.date,{...b,kind:'body'});
   for(const g of Object.values(S.gym))await w('g_'+g.id,{...g,kind:'gym'});await w('foods',S.foods);await w('goals',S.goals);await w('notif',S.notif);if(S.rem)await w('rem',S.rem)}
@@ -2053,13 +2053,13 @@ setSync=function(){const el=$('#sync');if(!el)return;el.classList.remove('sv-err
   if(saveState==='error'){el.textContent='Not saved yet — retrying ('+saveErr+')';el.classList.add('sv-err');return}
   el.textContent=`All changes saved ${where} ✓${lastSaved?' '+lastSaved.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):''}${sep}`;el.classList.add('sv-ok')};
 /* --- safe mode screen --- */
-function safeHtml(){return `<div class="wrap"><div class="card" style="margin-top:18px;border-color:var(--danger)"><h3>Your data couldn’t be opened</h3><p>${esc(store.err||'Unknown storage error')}</p><p class="small muted">To protect it, NAVY FIT is in <b>safe mode</b>: nothing will be saved, reset or overwritten. Your records are still stored on the phone.</p>
+function safeHtml(){return `<div class="wrap"><div class="card" style="margin-top:18px;border-color:var(--danger)"><h3>Your data couldn’t be opened</h3><p>${esc(store.err||'Unknown storage error')}</p><p class="small muted">To protect it, NAVY L21 FIT is in <b>safe mode</b>: nothing will be saved, reset or overwritten. Your records are still stored on the phone.</p>
   <div class="row" style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button><button class="btn ghost" data-act="rawexport">Export stored data</button></div>
   <p class="small muted" style="margin-top:10px">If this keeps happening, export the stored data and send it to Claude for help.</p></div></div>`}
-async function rawExport(){const out={app:'NAVY FIT AI',format:1,raw:true,exported:new Date().toISOString(),idb:null,legacy:null};
+async function rawExport(){const out={app:'NAVY L21 FIT',format:1,raw:true,exported:new Date().toISOString(),idb:null,legacy:null};
   try{if(!LDB.db)await ldbOpen();out.idb=await ldbAll();out.snaps=(await ldbAll('snaps')).map(([k,v])=>({k,at:v.at,reason:v.reason,docs:v.docs}))}catch(e){out.idbErr=String(e)}
   try{out.legacy=localStorage.getItem('hindfit-v1')}catch(e){}
-  try{const dl=window.claude&&await claude.use('downloads');await dl.save({filename:`NAVY-FIT-raw-${today()}.json`,data:new Blob([JSON.stringify(out)],{type:'application/json'})})}catch(e){toast('Export was not completed')}}
+  try{const dl=window.claude&&await claude.use('downloads');await dl.save({filename:`NAVY-L21-FIT-raw-${today()}.json`,data:new Blob([JSON.stringify(out)],{type:'application/json'})})}catch(e){toast('Export was not completed')}}
 /* --- backup restore points --- */
 async function snapList(){if(!LDB.ok)return [];try{return (await ldbAll('snaps')).map(([k,v])=>({k,at:v.at,reason:v.reason,n:v.n})).sort((a,b)=>a.at<b.at?1:-1)}catch(e){return []}}
 async function restoreSnap(k){const all=await ldbAll('snaps'),s=all.find(x=>x[0]===k);if(!s)return toast('Backup not found');await window.HF_flush();await snapshot('Before restoring a backup');
@@ -2259,7 +2259,7 @@ addEventListener('hashchange',()=>{closeSheet();render();scrollTo(0,0)});
 render();boot();
 }
 </script>
-<div id="inst" hidden><b>Install NAVY FIT AI:</b> tap the Share button <span aria-hidden="true">⎋</span> in Safari, then <b>Add to Home Screen</b>.<button aria-label="Close" onclick="this.parentNode.remove();try{localStorage.setItem('hf-inst','1')}catch(e){}">×</button></div>
+<div id="inst" hidden><b>Install NAVY L21 FIT:</b> tap the Share button <span aria-hidden="true">⎋</span> in Safari, then <b>Add to Home Screen</b>.<button aria-label="Close" onclick="this.parentNode.remove();try{localStorage.setItem('hf-inst','1')}catch(e){}">×</button></div>
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;(window.HF_flush?window.HF_flush():Promise.resolve()).catch(()=>{}).then(()=>location.reload())}})}
 (function(){const sa=navigator.standalone||matchMedia('(display-mode: standalone)').matches;let seen=false;try{seen=localStorage.getItem('hf-inst')}catch(e){}if(!sa&&!seen&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('inst').hidden=false})();
