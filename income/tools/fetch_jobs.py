@@ -42,9 +42,15 @@ POINTS = [
     (re.compile(r"documentation|technical writ", re.I), 5, "technical documentation"),
 ]
 # titles that are never a fit (software, media, civil/building, chips...)
-EXCLUDE = re.compile(r"software|developer|firmware|c\+\+|cloud|devops|front.?end|back.?end|full.?stack|roblox|wordpress|video|youtube|"
-                     r"fashion|garment|marketing|sales|data scien|physical design|optical|architect\b|kalkulator|coach|civil|\bmep\b|"
-                     r"blueprint|interior design|home design|game|website|web design|logo|animation|render", re.I)
+EXCLUDE = re.compile(
+    r"software|developer|firmware|c\+\+|cloud|devops|front.?end|back.?end|full.?stack|roblox|wordpress|video|youtube|fashion|garment|"
+    r"tech pack|\bbra\b|marketing|sales|data scien|physical design|optical|architect\b|kalkulator|coach|civil|\bmep\b|blueprint|"
+    r"interior design|home design|house|barn|revit|tekla|steel detailing|timber|sketch|portrait|pencil|game|website|web design|logo|"
+    r"animation|render|quote generator|\bai\b|training", re.I)
+# Freelancer tags almost every drawing job as CAD, so its title must name real mechanical/CAD work
+FREELANCE_TITLE = re.compile(r"catia|\bnx\b|siemens|solidworks|creo|inventor|\bcad\b|3d model|mechanical|sheet metal|step|"
+                             r"technical drawing|2d drawing|detailing|enclosure|prototype|part design|assembly|plastic|automotive|"
+                             r"motorcycle|drawings?\b|documentation", re.I)
 MIN_SCORE = 35
 PENALTY = [
     (re.compile(r"\bsenior\b|\blead\b|principal|staff engineer|1[0-9]\+?\s*years|[7-9]\+?\s*years", re.I), -12, "asks for a senior level"),
@@ -189,7 +195,7 @@ def freelancer():
                 continue
             title, body = p.get("title", ""), p.get("description") or p.get("preview_description") or ""
             skills = " ".join(j.get("name", "") for j in (p.get("jobs") or []) if isinstance(j, dict))
-            if EXCLUDE.search(title) or not MUST.search(f"{title} {skills}"):
+            if EXCLUDE.search(title) or not FREELANCE_TITLE.search(title) or not MUST.search(f"{title} {skills}"):
                 continue
             b = p.get("budget") or {}
             cur = ((p.get("currency") or {}).get("code")) or "USD"
@@ -242,7 +248,8 @@ def main(path):
         added += n
     # re-check automatic entries against the current rules
     opps = [o for o in opps if not str(o.get("source", "")).startswith("auto:") or
-            (not EXCLUDE.search(o.get("title", "")) and o.get("score", 0) >= MIN_SCORE)]
+            (not EXCLUDE.search(o.get("title", "")) and o.get("score", 0) >= MIN_SCORE and
+             (o.get("kind") != "freelance" or FREELANCE_TITLE.search(o.get("title", ""))))]
     # keep the file small: drop entries older than MAX_AGE_DAYS
     keep = []
     for o in opps:
