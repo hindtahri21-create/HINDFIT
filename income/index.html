@@ -278,6 +278,14 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
   <button class="btn ghost" type="button" data-add="freelance">+ Add a project</button>
 </section>
 
+<section class="view" id="v-contacts">
+  <h2 class="title">Emails found</h2>
+  <p class="sub">Every company email the search found, with its source. You decide: send your CV, or don't.</p>
+  <div class="grid" id="ctk"></div>
+  <div class="row" id="ctf" style="margin-top:12px"></div>
+  <div id="ctl" style="margin-top:12px"></div>
+</section>
+
 <section class="view" id="v-studio">
   <h2 class="title">AI work studio</h2>
   <p class="sub">Write cover letters, proposals, articles, descriptions and translations from your real profile. You check it, then deliver.</p>
@@ -421,7 +429,7 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 </nav>
 <div class="sheet" id="sheet"><div>
   <div class="menu">
-    <a href="#clients">Potential clients</a><a href="#freelance">Freelance projects</a><a href="#studio">AI work studio</a>
+    <a href="#contacts">Emails found</a><a href="#clients">Potential clients</a><a href="#freelance">Freelance projects</a><a href="#studio">AI work studio</a>
     <a href="#agents">Agents control</a><a href="#profile">My profile</a><a href="#prefs">Settings</a>
   </div>
 </div></div>
@@ -464,7 +472,7 @@ function hydrate(){if(!PWA)return;for(const el of document.querySelectorAll('[da
 const noAI=()=>PWA?'Add your Anthropic API key in Settings to use AI':'AI is not available in this view';
 
 /* ---------- routing ---------- */
-const VIEWS=['dashboard','jobs','clients','freelance','studio','email','income','agents','profile','prefs'];
+const VIEWS=['contacts','dashboard','jobs','clients','freelance','studio','email','income','agents','profile','prefs'];
 function route(){
   let v=location.hash.slice(1);
   if(v==='more'){$('#sheet').classList.add('on');return}
@@ -507,6 +515,7 @@ function renderDash(){
   const sent=S.outbox.filter(o=>['sent','replied'].includes(o.status));
   const K=[
     ['Opportunities found',S.opps.length],
+    ['Company emails found',S.opps.filter(o=>/@/.test(o.contact||'')).length],
     ['Jobs applied',sent.filter(o=>o.kind==='job').length+S.opps.filter(o=>o.kind==='job'&&o.status==='applied'&&!S.outbox.some(x=>x.oppId===o.id&&['sent','replied'].includes(x.status))).length],
     ['Clients contacted',sent.filter(o=>o.kind!=='job').length],
     ['Replies received',S.outbox.filter(o=>o.status==='replied').length],
@@ -580,6 +589,9 @@ document.addEventListener('click',async e=>{
   if(['applied','completed','dismissed'].includes(act)){
     await write('opps/'+id,{status:act,updated:new Date().toISOString()});
     log('Pipeline',`Marked "${(S.opps.find(o=>o.id===id)||{}).title||id}" as ${act}`);return}
+  if(act==='lang'){const o=S.opps.find(x=>x.id===id);if(o)await write('opps/'+id,{lang:langFor(o)==='fr'?'en':'fr'});return}
+  if(act==='undo'){await write('opps/'+id,{status:'new'});return}
+  if(act==='ctsend'){b.disabled=true;b.textContent='Preparing…';try{await aiDraft(id,true);fState.em='draft'}finally{b.disabled=false}return}
   if(act==='draft'){b.disabled=true;b.textContent='Writing…';try{await aiDraft(id)}finally{b.disabled=false}return}
   if(act==='approve'||act==='skip'){
     const o=S.outbox.find(x=>x.id===id);if(!o)return;
@@ -594,13 +606,52 @@ document.addEventListener('click',async e=>{
   if(act==='rmincome'){if(db)await db.doc('income/'+id).delete().catch(()=>toast('Delete failed'));return}
 });
 
+/* ---------- EMAILS FOUND ---------- */
+const CT_ORDER=['replied','sent','approved','draft','skipped'];
+function ctStatus(o){
+  const to=String(o.contact||'').toLowerCase();
+  const msgs=S.outbox.filter(x=>x.oppId===o.id||(to&&String(x.to||'').toLowerCase()===to));
+  for(const st of CT_ORDER){const m=msgs.find(x=>x.status===st);if(m)return{st,m}}
+  if(o.status==='dismissed')return{st:'no'};
+  return{st:'new'};
+}
+const CT_LABEL={new:['wait','Not contacted'],draft:['wait','Prepared — review in Email'],approved:['ok','Approved — ready to send'],sent:['ok','Sent with CV'],replied:['ok','They replied'],skipped:['','Skipped'],no:['no','You chose not to send']};
+function renderContacts(){
+  const rows=S.opps.filter(o=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.contact||''));
+  const withSt=rows.map(o=>Object.assign({o},ctStatus(o)));
+  const cnt=k=>withSt.filter(r=>k==='all'?true:k==='todo'?r.st==='new':k==='done'?['sent','replied'].includes(r.st):r.st===k).length;
+  const countries=new Set(rows.map(o=>String(o.location||'').split(',').pop().trim()).filter(Boolean));
+  $('#ctk').innerHTML=[['Emails found',rows.length],['Not contacted yet',cnt('todo')],['Sent with CV',cnt('done')],['Replies',cnt('replied')],['Countries',countries.size]].map(([l,v])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
+  const f=[['todo','To decide'],['draft','Prepared'],['done','Sent'],['replied','Replies'],['no','Not sending'],['all','All']];
+  fState.ct=fState.ct||'todo';
+  $('#ctf').innerHTML=f.map(([k,l])=>`<button type="button" class="chip ${fState.ct===k?'on':''}" data-f="ct" data-k="${k}">${l} (${cnt(k)})</button>`).join('');
+  const list=withSt.filter(r=>fState.ct==='all'?true:fState.ct==='todo'?r.st==='new':fState.ct==='done'?['sent','replied'].includes(r.st):r.st===fState.ct).sort((a,b)=>(b.o.score||0)-(a.o.score||0));
+  $('#ctl').innerHTML=list.length?list.map(({o,st,m})=>{const L=langFor(o),[pc,pt]=CT_LABEL[st]||['',''],url=safeUrl(o.url);
+    const prev=S.outbox.find(x=>x.to&&o.contact&&x.to.split('@')[1]===o.contact.split('@')[1]&&['sent','replied'].includes(x.status)&&x.oppId!==o.id);
+    return `<div class="card" data-id="${esc(o.id)}">
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1"><b>${esc(o.org||o.title)}</b><div class="meta">${esc(o.location||'')}</div></div>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
+      <div style="margin:8px 0;font-weight:600;overflow-wrap:anywhere">${esc(o.contact)}</div>
+      <div class="meta">${esc(o.kind==='company'?'Spontaneous application':o.kind==='job'?'Job: '+o.title:o.title)}</div>
+      <div class="meta">Found ${esc(fmtD(o.found))}${o.posted?' · posted '+esc(fmtD(o.posted)):''} · ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">where this email was published</a>`:'no source'}</div>
+      ${o.reasons?`<p class="note" style="margin:6px 0">${esc(o.reasons)}</p>`:''}
+      ${prev?`<div class="warn">You already emailed this company (${esc(prev.to)}, ${esc(fmtD(prev.sentAt))}). Your choice whether to write again.</div>`:''}
+      <div class="row" style="margin-top:8px"><span class="pill ${pc}">${esc(pt)}</span>
+        <button type="button" class="chip" data-act="lang" title="Language of the message">${L==='fr'?'Français':'English'} ⇄</button></div>
+      <div class="row" style="margin-top:10px">
+        ${st==='new'?`<button class="btn sm saf" data-act="ctsend" type="button">Send my CV</button><button class="btn sm ghost" data-act="dismissed" type="button">Don't send</button>`:''}
+        ${st==='no'?`<button class="btn sm ghost" data-act="undo" type="button">Undo</button>`:''}
+        ${['draft','approved'].includes(st)?`<a class="btn sm" href="#email">Review &amp; send</a>`:''}
+        ${m&&safeUrl(m.viewUrl)?`<a class="btn sm ghost" href="${esc(safeUrl(m.viewUrl))}" target="_blank" rel="noopener">Open in Gmail</a>`:''}
+      </div></div>`}).join(''):'<div class="empty">Nothing here. New emails come from the daily search.</div>';
+}
+
 /* ---------- AI ---------- */
 function profileFacts(){
   const p=S.profile||{};
   return {name:p.name,email:p.email,phone:p.phone,location:p.location,experience:p.experience,company:p.company,skills:p.skills,languages:p.languages||'not provided',summary:p.summary||'',cvText:(p.cvText||'').slice(0,7000)};
 }
 const RULES=`Rules: Use ONLY facts in PROFILE (and CV text). Never invent degrees, employers, years, languages, certifications, tools or results. If a requirement is not covered by the profile, do not claim it. Never call her a certified translator. Plain professional tone, no hype, no emojis. Write in the language of the job ad / client (French or English usually).`;
-async function aiDraft(id){
+async function aiDraft(id,stay){
   const o=S.opps.find(x=>x.id===id);if(!o)return;
   if(!S.profile||!S.profile.email){toast('Add your email in My profile first');location.hash='#profile';return}
   if(!sample){
@@ -608,15 +659,15 @@ async function aiDraft(id){
     const m=templateMessage(o,kind),mid=uid();
     await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:m.subject,body:m.body,status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job'||o.kind==='company',writer:'template'},false);
     log('Email manager',`Drafted message for "${o.title}" with the built-in writer — waiting for approval`);
-    toast('Draft ready — edit it in Email center');location.hash='#email';return;
+    toast(stay?'Prepared — review it, then send':'Draft ready — edit it in Email center');if(!stay)location.hash='#email';return;
   }
   const kindTxt=o.kind==='company'?'a short spontaneous job application (candidature spontanée) for a CAD / mechanical design role at this company, with the CV attached':o.kind==='job'?'a job application email (cover letter) for this opening':o.kind==='freelance'||o.kind==='translation'?'a freelance proposal for this project':'a short personalised introduction email offering her services to this company';
   try{
-    const r=await sample.json(`Write ${kindTxt}.\n${RULES}\nKeep the body under 190 words, sign with her name, email and phone. Mention her CV is attached only for job applications.\nReturn JSON {"subject":string,"body":string}.\n\nPROFILE:${JSON.stringify(profileFacts())}\n\nOPPORTUNITY:${JSON.stringify({title:o.title,org:o.org,location:o.location,description:(o.desc||'').slice(0,4000),url:o.url})}`,{modelTier:'default'});
+    const r=await sample.json(`Write ${kindTxt}.\n${RULES}\nWrite it in ${langFor(o)==='fr'?'French':'English'}. Keep the body under 190 words, sign with her name, email and phone. Mention her CV is attached only for job applications.\nReturn JSON {"subject":string,"body":string}.\n\nPROFILE:${JSON.stringify(profileFacts())}\n\nOPPORTUNITY:${JSON.stringify({title:o.title,org:o.org,location:o.location,description:(o.desc||'').slice(0,4000),url:o.url})}`,{modelTier:'default'});
     const mid=uid();
     await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:String(r.subject||''),body:String(r.body||''),status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job'||o.kind==='company'},false);
     log('Email manager',`Drafted message for "${o.title}" — waiting for approval`);
-    toast('Draft ready in Email center');location.hash='#email';
+    toast(stay?'Prepared — review it, then send':'Draft ready in Email center');if(!stay)location.hash='#email';
   }catch(e){toast(e.code==='not_granted'?'AI permission was declined':e.code==='rate_limited'?'AI busy — try again in a minute':'AI error: '+(e.message||e.code))}
 }
 
@@ -628,7 +679,12 @@ function skillHits(o,p){
   for(const s of p.skills||[]){const k=Object.keys(SKILL_RX).find(k=>s.toLowerCase().includes(k));const rx=k?SKILL_RX[k]:new RegExp(s.split(/\s+/)[0].replace(/[^\w]/g,''),'i');if(rx.test(t))out.push(s)}
   return out.length?out:(p.skills||[]).slice(0,4);
 }
-function isFr(o){return /\b(le|la|les|des|pour|poste|vous|ma[iî]trise|exp[eé]rience|ing[eé]nieur|concepteur|chez|pilote|[eé]tudes)\b/i.test([o.title,o.desc].join(' '))}
+const FR_COUNTRY=/maroc|morocco|france|belgi|suisse|switzerland|tunis|alg[eé]r|qu[eé]bec|montr[eé]al|luxembourg|s[eé]n[eé]gal|c[oô]te d.ivoire|monaco|casablanca|tanger|rabat|k[eé]nitra|agadir|f[eè]s|marrakech|paris|lyon/i;
+function langFor(o){if(o.lang==='fr'||o.lang==='en')return o.lang;
+  if(/\b(le|la|les|des|pour|poste|vous|ma[iî]trise|exp[eé]rience|ing[eé]nieur|concepteur|chez|pilote|[eé]tudes|candidature)\b/i.test([o.title,o.desc].join(' ')))return'fr';
+  if(/\b(the|and|with|for|you|we are|experience|engineer)\b/i.test([o.title,o.desc].join(' '))&&!FR_COUNTRY.test(o.location||''))return'en';
+  return FR_COUNTRY.test([o.location,o.org,o.contact].join(' '))||/\.(ma|fr|be|ch|tn|dz)$/i.test(String(o.contact||'').split('@')[1]||'')?'fr':'en'}
+function isFr(o){return langFor(o)==='fr'}
 const years=p=>{const m=String(p.experience||'').match(/(\d+)/);return m?m[1]:''};
 const sigOf=p=>[p.name,p.email,p.phone].filter(Boolean).join('\n');
 function templateMessage(o,kind,follow){
@@ -1016,7 +1072,7 @@ if(PWA){
 }
 
 /* ---------- RENDER + BOOT ---------- */
-function render(){renderDash();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
+function render(){renderContacts();renderDash();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
 route();render();
 (async()=>{
   const timer=setTimeout(()=>{$('#dbtxt').textContent='Database is slow to answer…'},10000);
