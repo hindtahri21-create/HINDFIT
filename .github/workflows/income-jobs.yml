@@ -1,0 +1,37 @@
+name: Income Agent - free job search
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours (UTC). GitHub may start it a few minutes late.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "income/tools/fetch_jobs.py"
+      - ".github/workflows/income-jobs.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: income-jobs
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search free public sources
+        run: python3 income/tools/fetch_jobs.py income/data/opportunities.json
+      - name: Save new opportunities
+        run: |
+          python3 -m json.tool income/data/opportunities.json > /dev/null
+          git config user.name "income-agent-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add income/data/opportunities.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Free job sources $(date -u '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin main && exit 0; sleep 5; done
+          exit 1

@@ -42,7 +42,7 @@ window.HIA_PWA=true;
     store['settings/main']={mode:'approve',threshold:85,followDays:5,maxFollow:1,dailyCap:10,minSalary:0,paused:false,remote:true,
       regions:'Europe, Canada, USA, UAE, Saudi Arabia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
       agents:{job:true,client:true,freelance:true,content:true,translation:false,email:true,optimizer:true},
-      workerId:'daily',workerSchedule:'Every day at 11:23 (Casablanca time) — new finds arrive when you open the app'};
+      workerId:'daily',workerSchedule:'Free GitHub search every 6 hours + Claude search daily at 11:23 (Casablanca). New finds arrive when you open the app'};
     try{persist()}catch(e){}
   }
   /* new opportunities found by the daily worker, published in data/opportunities.json */
@@ -62,29 +62,16 @@ window.HIA_PWA=true;
   const idb=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('hia-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
   const tx=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
   window.HIA_getFile=id=>tx('readonly',s=>s.get(id));
+  window.HIA_putFile=(id,blob)=>tx('readwrite',s=>s.put(blob,id));
   const assets={async upload(blob){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await tx('readwrite',s=>s.put(blob,id));return{id,url:'',sizeBytes:blob.size,contentType:blob.type}}};
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 
   /* ---- keys ---- */
   const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
-  window.HIA_keys=()=>({ai:get('hia-ai-key')||get('hindfit-ai-key'),g:get('hia-gclient')});
-  window.HIA_setKeys=(ai,g)=>{try{if(ai)localStorage.setItem('hia-ai-key',ai);localStorage.setItem('hia-gclient',g||'');if(g)loadGIS().catch(()=>{})}catch(e){}};
+  window.HIA_keys=()=>({g:get('hia-gclient')});
+  window.HIA_setKeys=(ai,g)=>{try{localStorage.setItem('hia-gclient',g||'');if(g)loadGIS().catch(()=>{})}catch(e){}};
 
-  /* ---- AI through the Anthropic API (same as NAVY L21 FIT) ---- */
-  async function sample(input,opts={}){
-    const k=window.HIA_keys().ai;if(!k)throw{code:'not_granted',message:'Add your Anthropic API key in Settings.'};
-    const text=typeof input==='string'?input:input.map(m=>m.content).join('\n');
-    let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:get('hia-ai-model')||get('hindfit-ai-model')||'claude-sonnet-5-5',max_tokens:3000,messages:[{role:'user',content:text}]})})}
-    catch(e){throw{code:'offline',message:'No internet connection — AI needs to be online.'}}
-    if(r.status===429)throw{code:'rate_limited',message:'AI is busy — try again in a minute.'};
-    if(!r.ok){let m='AI request failed ('+r.status+')';try{const j=await r.json();if(j.error&&j.error.message)m=j.error.message}catch(e){}throw{code:'error',message:m}}
-    const j=await r.json(),out=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
-    if(opts.onText)opts.onText({text:out,delta:out});return{text:out,truncated:j.stop_reason==='max_tokens'};
-  }
-  sample.json=async(input,opts)=>{const r=await sample(String(input)+'\n\nAnswer with the JSON only, no other text.',opts);const t=r.text;const a=t.indexOf('{'),b=t.lastIndexOf('}');
-    if(a<0||b<a)throw{code:'error',message:'AI answer was not in the expected format'};return JSON.parse(t.slice(a,b+1))};
-  sample.limits=async()=>({images:false});
+  /* No paid AI here: the app uses its built-in writer and hands off to your own Claude app. */
 
   /* ---- Gmail through Google sign-in (OAuth) ---- */
   let tok='',exp=0;try{const s=JSON.parse(sessionStorage.getItem('hia-gtok')||'null');if(s&&s.exp>Date.now()){tok=s.tok;exp=s.exp}}catch(e){}
@@ -93,12 +80,30 @@ window.HIA_PWA=true;
   window.HIA_gmailConnect=()=>new Promise((ok,no)=>{
     const id=get('hia-gclient');if(!id)return no(new Error('Add your Google OAuth Client ID in Settings first'));
     if(!(window.google&&google.accounts&&google.accounts.oauth2)){loadGIS().catch(()=>{});return no(new Error('Google sign-in is still loading — tap again in a second'))}
-    const c=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.readonly',
+    const c=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/drive.file',
       callback:r=>{if(r.error)return no(new Error('Google: '+r.error));tok=r.access_token;exp=Date.now()+((+r.expires_in||3600)-60)*1000;try{sessionStorage.setItem('hia-gtok',JSON.stringify({tok,exp}))}catch(e){}ok()},
       error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'Google sign-in was closed':'Google sign-in failed'))});
     c.requestAccessToken();
   });
   const live=()=>tok&&Date.now()<exp;
+  /* ---- free Google Drive backup (drive.file: the app sees only files it created) ---- */
+  async function drv(url,opt={}){
+    if(!live())throw new Error('Tap "Connect Google" first (sign-in lasts 1 hour)');
+    const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tok},opt.headers||{})}));
+    if(r.status===401){tok='';throw new Error('Google sign-in expired — tap "Connect Google" again')}
+    if(r.status===403)throw new Error('Turn on the Google Drive API in your Google Cloud project');
+    if(!r.ok)throw new Error('Drive error '+r.status);return r;
+  }
+  const NAME='hind-income-agent-backup.json';
+  async function findBackup(){const q=encodeURIComponent("name='"+NAME+"' and trashed=false");const j=await(await drv('https://www.googleapis.com/drive/v3/files?spaces=drive&fields=files(id,modifiedTime)&orderBy=modifiedTime%20desc&q='+q)).json();return(j.files||[])[0]}
+  window.HIA_driveBackup=async text=>{
+    const f=await findBackup();
+    if(f){await drv('https://www.googleapis.com/upload/drive/v3/files/'+f.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:text})}
+    else{const B='hia'+Date.now();const body='--'+B+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:NAME,mimeType:'application/json'})+'\r\n--'+B+'\r\nContent-Type: application/json\r\n\r\n'+text+'\r\n--'+B+'--';
+      await drv('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+B},body})}
+    return Date.now();
+  };
+  window.HIA_driveRestore=async()=>{const f=await findBackup();if(!f)throw new Error('No backup found in your Google Drive yet');return(await drv('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media')).text()};
   async function g(path,opt={}){
     if(!live())throw{code:'needs_reauth',message:'Tap "Connect Gmail" first (sign-in lasts 1 hour)'};
     let r;try{r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/'+path,Object.assign({},opt,{headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'}}))}catch(e){throw{code:'server_unavailable',message:'No connection to Gmail'}}
@@ -133,7 +138,7 @@ window.HIA_PWA=true;
       throw{code:'bad_request',message:'Unknown Gmail action'};
     }
   };
-  window.claude={use:async n=>n==='db'?db:n==='sample'?(window.HIA_keys().ai?sample:null):n==='assets'?assets:n==='mcp'?mcp:null};
+  window.claude={use:async n=>n==='db'?db:n==='assets'?assets:n==='mcp'?mcp:null};
 })();
 </script>
 <meta name="claude:search" content="A dark, mobile-first personal income command center for a mechanical and automotive CAD designer. It tracks real job openings, client leads and freelance projects with source links, drafts applications and outreach with AI for approval, sends drafts to Gmail, and records real income, expenses and hours. Similar to a job-search CRM, freelancer pipeline and earnings tracker in one app.">
@@ -272,6 +277,7 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
       <button class="btn" id="st-go" type="button">Generate</button>
       <button class="btn ghost" id="st-qc" type="button">Quality check</button>
       <button class="btn ghost" id="st-copy" type="button">Copy</button>
+      <button class="btn saf" id="st-claude" type="button" hidden>Write with Claude</button>
     </div>
     <p class="note" id="st-ai"></p>
     <label for="st-out">Result (editable)</label>
@@ -377,10 +383,10 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
   </div>
   <div class="card"><h3>Background worker</h3><div id="wk"></div></div>
   <div class="card" id="pwa" hidden><h3>Connections on this iPhone</h3>
-    <p class="note">Keys are stored only on this iPhone.</p>
-    <label for="k-ai">Anthropic API key — AI writing (console.anthropic.com → API keys, pay per use)</label><input id="k-ai" type="password" autocomplete="off" placeholder="sk-ant-…">
-    <label for="k-g">Google OAuth Client ID — sending from Gmail</label><input id="k-g" autocomplete="off" placeholder="….apps.googleusercontent.com">
-    <div class="row" style="margin-top:12px"><button class="btn" id="k-save" type="button">Save keys</button><button class="btn ghost" id="g-conn" type="button">Connect Gmail</button><button class="btn ghost" id="o-sync" type="button">Get new opportunities</button></div>
+    <p class="note">Everything here is free. No paid API key is needed.</p>
+    <label for="k-g">Google OAuth Client ID — Gmail sending and Drive backup (free)</label><input id="k-g" autocomplete="off" placeholder="….apps.googleusercontent.com">
+    <div class="row" style="margin-top:12px"><button class="btn" id="k-save" type="button">Save</button><button class="btn ghost" id="g-conn" type="button">Connect Google</button><button class="btn ghost" id="o-sync" type="button">Get new opportunities</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn ghost" id="d-up" type="button">Back up to Google Drive</button><button class="btn ghost" id="d-down" type="button">Restore from Drive</button></div>
     <p class="note" id="pwa-st"></p>
   </div>
   <div class="card"><h3>Your data</h3><p class="note">Copy everything as JSON for a backup. Uploaded files are not included.</p><button class="btn ghost" id="exp" type="button">Copy backup</button>
@@ -578,8 +584,14 @@ function profileFacts(){
 const RULES=`Rules: Use ONLY facts in PROFILE (and CV text). Never invent degrees, employers, years, languages, certifications, tools or results. If a requirement is not covered by the profile, do not claim it. Never call her a certified translator. Plain professional tone, no hype, no emojis. Write in the language of the job ad / client (French or English usually).`;
 async function aiDraft(id){
   const o=S.opps.find(x=>x.id===id);if(!o)return;
-  if(!sample){toast(noAI());return}
   if(!S.profile||!S.profile.email){toast('Add your email in My profile first');location.hash='#profile';return}
+  if(!sample){
+    const kind=o.kind==='job'?'job':(o.kind==='freelance'||o.kind==='translation')?'freelance':'client';
+    const m=templateMessage(o,kind),mid=uid();
+    await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:m.subject,body:m.body,status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job',writer:'template'},false);
+    log('Email manager',`Drafted message for "${o.title}" with the built-in writer — waiting for approval`);
+    toast('Draft ready — edit it in Email center');location.hash='#email';return;
+  }
   const kindTxt=o.kind==='job'?'a job application email (cover letter) for this opening':o.kind==='freelance'||o.kind==='translation'?'a freelance proposal for this project':'a short personalised introduction email offering her services to this company';
   try{
     const r=await sample.json(`Write ${kindTxt}.\n${RULES}\nKeep the body under 190 words, sign with her name, email and phone. Mention her CV is attached only for job applications.\nReturn JSON {"subject":string,"body":string}.\n\nPROFILE:${JSON.stringify(profileFacts())}\n\nOPPORTUNITY:${JSON.stringify({title:o.title,org:o.org,location:o.location,description:(o.desc||'').slice(0,4000),url:o.url})}`,{modelTier:'default'});
@@ -590,11 +602,62 @@ async function aiDraft(id){
   }catch(e){toast(e.code==='not_granted'?'AI permission was declined':e.code==='rate_limited'?'AI busy — try again in a minute':'AI error: '+(e.message||e.code))}
 }
 
+/* ---------- FREE WRITER (no AI, no API): fills templates ONLY with profile facts ---------- */
+const SKILL_RX={'catia':/catia/i,'siemens nx':/siemens\s*nx|\bnx\b|unigraphics|ug-?nx/i,'biw':/\bbiw\b|body.in.white|caisse/i,'plastic':/plasti|trim|garniture|injection|habillage|panneaux? de porte/i,
+  '2d':/\b2d\b|drawing|plan[s]?\b|mise en plan|drafting/i,'3d':/\b3d\b|model/i,'documentation':/documentation|notice|manual/i,'mechanical':/m[eé]cani/i,'automotive':/automo|vehic|v[eé]hic/i};
+function skillHits(o,p){
+  const t=[o.title,o.desc,o.reasons].join(' ');const out=[];
+  for(const s of p.skills||[]){const k=Object.keys(SKILL_RX).find(k=>s.toLowerCase().includes(k));const rx=k?SKILL_RX[k]:new RegExp(s.split(/\s+/)[0].replace(/[^\w]/g,''),'i');if(rx.test(t))out.push(s)}
+  return out.length?out:(p.skills||[]).slice(0,4);
+}
+function isFr(o){return /\b(le|la|les|des|pour|poste|vous|ma[iî]trise|exp[eé]rience|ing[eé]nieur|concepteur|chez|pilote|[eé]tudes)\b/i.test([o.title,o.desc].join(' '))}
+const years=p=>{const m=String(p.experience||'').match(/(\d+)/);return m?m[1]:''};
+const sigOf=p=>[p.name,p.email,p.phone].filter(Boolean).join('\n');
+function templateMessage(o,kind,follow){
+  const p=S.profile||{},fr=isFr(o),hits=skillHits(o,p).slice(0,5),y=years(p),list=hits.join(', ');
+  const ref=(String(o.title||'').match(/\bREF\w+/)||[''])[0];
+  if(follow)return fr?{subject:'Relance – '+(o.title||'ma candidature'),body:`Madame, Monsieur,\n\nJe me permets de revenir vers vous concernant ma candidature pour « ${o.title} ». Je reste très intéressée et disponible pour un échange à votre convenance.\n\nCordialement,\n${sigOf(p)}`}
+    :{subject:'Follow-up – '+(o.title||'my application'),body:`Dear Hiring Team,\n\nI am following up on my application for "${o.title}". I remain very interested and available for a call at your convenience.\n\nKind regards,\n${sigOf(p)}`};
+  if(kind==='job')return fr?{subject:`Candidature – ${o.title}${ref&&!String(o.title).includes(ref)?' – '+ref:''}`,
+    body:`Madame, Monsieur,\n\nJe vous adresse ma candidature pour le poste « ${o.title} »${o.org?' chez '+o.org:''}${o.location?' ('+o.location+')':''}.\n\n${p.company?`Je travaille actuellement chez ${p.company} `:'Je travaille '}en conception mécanique et automobile${y?`, avec environ ${y} ans d'expérience`:''}. Mes compétences en lien avec votre besoin : ${list}.\n\nVous trouverez mon CV en pièce jointe. Je serais ravie d'échanger avec vous sur ce poste.\n\nCordialement,\n${sigOf(p)}`}
+    :{subject:`Application – ${o.title}`,body:`Dear Hiring Team,\n\nI am applying for the ${o.title} position${o.org?' at '+o.org:''}${o.location?' ('+o.location+')':''}.\n\n${p.company?`I currently work at ${p.company} `:'I work '}in mechanical and automotive design${y?`, with about ${y} years of experience`:''}. My skills relevant to this role: ${list}.\n\nPlease find my CV attached. I would welcome the chance to discuss the role.\n\nKind regards,\n${sigOf(p)}`};
+  if(kind==='freelance'||kind==='translation')return fr?{subject:'Proposition – '+o.title,body:`Bonjour,\n\nJ'ai lu votre projet « ${o.title} ». Je peux le réaliser avec : ${list}.\n\nPour vous donner un délai et un prix précis, pourriez-vous m'envoyer les fichiers ou plans existants et le format de livraison souhaité ?\n\nCordialement,\n${sigOf(p)}`}
+    :{subject:'Proposal – '+o.title,body:`Hello,\n\nI read your project "${o.title}". I can deliver it using: ${list}.\n\nTo give you an exact timeline and price, could you share the existing files or drawings and the delivery format you need?\n\nBest regards,\n${sigOf(p)}`};
+  return fr?{subject:'Services de conception CAO – '+(p.name||''),body:`Bonjour,\n\nJe suis conceptrice en mécanique et automobile${y?` (environ ${y} ans d'expérience)`:''}. Je propose mes services en : ${(p.skills||[]).slice(0,6).join(', ')}.\n\nSi ${o.org||'votre entreprise'} a des besoins ponctuels en modélisation 3D, plans 2D ou modifications CAO, je serais heureuse d'en discuter.\n\nCordialement,\n${sigOf(p)}`}
+    :{subject:'CAD design services – '+(p.name||''),body:`Hello,\n\nI am a mechanical and automotive designer${y?` with about ${y} years of experience`:''}. I offer: ${(p.skills||[]).slice(0,6).join(', ')}.\n\nIf ${o.org||'your company'} needs help with 3D modelling, 2D drawings or CAD changes, I would be glad to talk.\n\nBest regards,\n${sigOf(p)}`};
+}
+/* rule-based quality check: catches invented tools, degrees and missing details */
+const OTHER_TOOLS=['SolidWorks','CREO','AutoCAD','Inventor','Teamcenter','Enovia','ANSYS','Abaqus','3DEXPERIENCE','CATIA V6','Fusion 360','Rhino','HyperMesh'];
+function ruleQC(text,brief){
+  const p=S.profile||{},known=((p.skills||[]).join(' ')+' '+(p.cvText||'')).toLowerCase(),t=text.toLowerCase(),issues=[];
+  for(const tool of OTHER_TOOLS)if(t.includes(tool.toLowerCase())&&!known.includes(tool.toLowerCase()))issues.push(`Mentions ${tool}, which is not in your profile or CV.`);
+  for(const w of ['master','ingénieur d\'état','diplôme','degree','certified','certifié','phd','doctorat'])if(t.includes(w)&&!known.includes(w))issues.push(`Mentions “${w}” — make sure this is in your CV.`);
+  if(p.name&&!text.includes(p.name))issues.push('Your name is missing.');
+  if(p.email&&!text.includes(p.email))issues.push('Your email is missing.');
+  if(/[{}\[\]]|lorem|xxx|TODO/i.test(text))issues.push('Leftover placeholder text.');
+  const n=text.split(/\s+/).filter(Boolean).length;if(n<40)issues.push(`Very short (${n} words).`);if(n>1500)issues.push(`Very long (${n} words).`);
+  const m=String(brief||'').match(/(\d{2,4})\s*(words|mots)/i);if(m&&Math.abs(n-+m[1])>+m[1]*0.2)issues.push(`Brief asks for about ${m[1]} words; this has ${n}.`);
+  return{verdict:issues.length?'fix':'ready',issues};
+}
+/* hand-off to your own Claude app (uses your plan, no API key) */
+function claudePrompt(task,brief,o){return `Task: ${task}.\n${RULES}\nOutput only the deliverable.\n\nMY PROFILE:\n${JSON.stringify(profileFacts(),null,1)}\n\nOPPORTUNITY:\n${o?JSON.stringify({title:o.title,org:o.org,location:o.location,desc:o.desc,url:o.url},null,1):'none'}\n\nBRIEF / SOURCE TEXT:\n${brief||''}`}
+async function openClaude(text){
+  let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch{}
+  const short=text.length<6000?'?q='+encodeURIComponent(text):'';
+  window.open('https://claude.ai/new'+short,'_blank','noopener');
+  toast(copied?'Prompt copied — paste it in Claude if it is not already there, then paste the answer back here':'Open Claude and paste the prompt (copy was blocked)');
+}
+
 /* ---------- STUDIO ---------- */
 $('#st-go').addEventListener('click',async()=>{
-  if(!sample){toast(noAI());return}
   const task=$('#st-task').value,brief=$('#st-brief').value.trim(),oid=$('#st-opp').value,o=S.opps.find(x=>x.id===oid);
   if(!brief&&!o){toast('Add a brief or pick an opportunity');return}
+  if(!sample){
+    const tk={'Cover letter / job application':'job','Client introduction email':'client','Freelance proposal':'freelance'}[task];
+    if(!tk){$('#st-ai').textContent='This task needs AI. Tap “Write with Claude” — it opens your Claude app with everything filled in (free on your plan). Paste the answer below.';return}
+    const m=templateMessage(o||{title:brief.split('\n')[0].slice(0,80),desc:brief},tk);
+    $('#st-out').value='Subject: '+m.subject+'\n\n'+m.body;$('#st-ai').textContent='Written by the built-in writer from your profile. Edit it, then run the quality check.';return;
+  }
   const b=$('#st-go');b.disabled=true;$('#st-ai').textContent='Writing…';
   try{
     await sample(`Task: ${task}.\n${RULES}\nIf the task is a translation, translate faithfully and flag any phrase you are unsure of in [brackets] at the end. For articles and descriptions, write original text, no plagiarism, include a title. Output only the deliverable text.\n\nPROFILE:${JSON.stringify(profileFacts())}\nOPPORTUNITY:${JSON.stringify(o?{title:o.title,org:o.org,desc:(o.desc||'').slice(0,3000)}:null)}\nBRIEF/SOURCE:\n${brief.slice(0,12000)}`,
@@ -603,12 +666,15 @@ $('#st-go').addEventListener('click',async()=>{
   }catch(e){$('#st-ai').textContent='AI error: '+(e.message||e.code)}finally{b.disabled=false}
 });
 $('#st-qc').addEventListener('click',async()=>{
-  if(!sample)return;const out=$('#st-out').value.trim();if(!out){toast('Nothing to check');return}
+  const out=$('#st-out').value.trim();if(!out){toast('Nothing to check');return}
+  if(!sample){const r=ruleQC(out,$('#st-brief').value);
+    $('#st-qcout').innerHTML=`<div class="warn ${r.verdict==='ready'?'':'err'}"><b>${r.verdict==='ready'?'No problems found by the rule check':'Needs fixes'}</b>${r.issues.length?'<ul>'+r.issues.map(i=>`<li>${esc(i)}</li>`).join('')+'</ul>':''}<div class="note">Rule check: tools, degrees, name, email, placeholders, length. Read it yourself too.</div></div>`;return}
   $('#st-qcout').innerHTML='<p class="note">Checking…</p>';
   try{const r=await sample.json(`Quality-check this deliverable against the brief. Check: meets every requirement, factual claims about the writer exist in PROFILE, grammar, tone, length, invented facts. Return JSON {"verdict":"ready"|"fix","issues":[string]}.\nPROFILE:${JSON.stringify(profileFacts())}\nBRIEF:${$('#st-brief').value.slice(0,6000)}\nDELIVERABLE:${out.slice(0,12000)}`);
     $('#st-qcout').innerHTML=`<div class="warn ${r.verdict==='ready'?'':'err'}"><b>${r.verdict==='ready'?'Ready to deliver':'Needs fixes'}</b>${(r.issues||[]).length?'<ul>'+r.issues.map(i=>`<li>${esc(i)}</li>`).join('')+'</ul>':''}</div>`;
   }catch(e){$('#st-qcout').innerHTML='<p class="note">Check failed: '+esc(e.message||e.code)+'</p>'}
 });
+$('#st-claude').addEventListener('click',()=>{const o=S.opps.find(x=>x.id===$('#st-opp').value);openClaude(claudePrompt($('#st-task').value,$('#st-brief').value.trim(),o))});
 $('#st-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#st-out').value);toast('Copied')}catch{toast('Copy blocked')}});
 $('#st-deliver').addEventListener('click',async()=>{
   const oid=$('#st-opp').value;if(!oid){toast('Link an opportunity first');return}
@@ -645,9 +711,9 @@ function renderEmail(){
       ${o.gmailDraft?'<span class="pill ok">Gmail draft created</span>':''}
     </div></div>`}).join(''):'<div class="empty">Nothing here.</div>';
   $('#gm').innerHTML=`<div class="row" style="justify-content:space-between"><b>Gmail</b><span class="pill ${S.gmail==='ok'?'ok':S.gmail==='no'?'no':'wait'}">${S.gmail==='ok'?'Connected':S.gmail==='no'?'Not connected':'Not checked'}</span></div>
-   <p class="note">${PWA?(S.gmail==='ok'?'Signed in with Google for this hour. Your password is never seen or stored.':'Tap Connect Gmail (Settings) to send with your CV attached, or use “Open in Gmail app”.'):S.gmail==='no'?'Connect the Gmail connector in Claude (Settings → Connectors), then reopen this app.':'Uses Google OAuth through Claude. Your Gmail password is never seen or stored.'} Sending mode: <b>${s.mode==='auto'?'auto-drafts in Gmail ≥ '+esc(s.threshold)+'%':'you approve each message'}</b> · cap ${esc(s.dailyCap)}/day · follow-up after ${esc(s.followDays)} days${s.paused?' · <b style="color:var(--bad)">PAUSED</b>':''}</p>
+   <p class="note">${PWA?(S.gmail==='ok'?'Signed in with Google for this hour. Your password is never seen or stored.':'Tap Connect Google (Settings) to send with your CV attached, or use “Open in Gmail app”.'):S.gmail==='no'?'Connect the Gmail connector in Claude (Settings → Connectors), then reopen this app.':'Uses Google OAuth through Claude. Your Gmail password is never seen or stored.'} Sending mode: <b>${s.mode==='auto'?'auto-drafts in Gmail ≥ '+esc(s.threshold)+'%':'you approve each message'}</b> · cap ${esc(s.dailyCap)}/day · follow-up after ${esc(s.followDays)} days${s.paused?' · <b style="color:var(--bad)">PAUSED</b>':''}</p>
    <div class="row"><button class="btn sm ghost" id="gmcheck" type="button">Check Gmail connection</button><button class="btn sm ghost" id="gmrep" type="button">Check for replies</button></div>`;
-  $('#gmcheck').onclick=PWA?gConnect:checkGmail;if(PWA)$('#gmcheck').textContent='Connect Gmail';$('#gmrep').onclick=e=>checkReplies(e.currentTarget);
+  $('#gmcheck').onclick=PWA?gConnect:checkGmail;if(PWA)$('#gmcheck').textContent='Connect Google';$('#gmrep').onclick=e=>checkReplies(e.currentTarget);
 }
 async function checkGmail(){
   const mcp=await claude.use('mcp');
@@ -731,9 +797,9 @@ $('#in-save').addEventListener('click',async()=>{
 
 /* ---------- AGENTS ---------- */
 const AGENTS=[
- ['job','Job hunter','Searches job boards and career pages for CAD / CATIA / NX / BIW roles worldwide, verifies each link, scores it against your CV, drafts applications.','Background worker (daily) + Draft with AI'],
+ ['job','Job hunter','Free job APIs (Remotive, Arbeitnow, Jobicy, RemoteOK, Himalayas) every 6 hours, plus Moroccan boards and career pages once a day. Each has its source link and a match score.','GitHub Actions (free, every 6 h) + Claude scheduled task (daily, on your plan)'],
  ['client','Client finder','Finds companies needing CAD services and their public business contact, drafts a personal intro.','Background worker (daily)'],
- ['freelance','AI freelance worker','Finds public freelance briefs you can really do, estimates hours and net pay; the studio prepares the work, you submit on the platform.','Background worker + AI studio'],
+ ['freelance','AI freelance worker','Active Freelancer.com projects for CATIA, NX, CAD drawings and documentation (free public API), with budget and net after the 10% fee. You bid on the platform yourself.','GitHub Actions (free, every 6 h) + work studio'],
  ['content','AI content business','Finds blogs, stores and agencies that publish often and drafts a monthly content offer.','Background worker (daily)'],
  ['translation','Translation agent','Finds translation jobs in your real language pairs. Off until languages are filled from your CV.','Background worker + AI studio'],
  ['email','Email & client manager','Approval queue, Gmail drafts, follow-ups after N days, stops when a reply arrives, no duplicates.','App + background worker (needs Gmail)'],
@@ -799,6 +865,16 @@ async function pdfText(file){
   for(let i=1;i<=Math.min(pdf.numPages,8);i++){const c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}
   return t.trim();
 }
+/* CV reading without AI: copies only what is literally in the PDF text */
+const CV_SKILLS=['CATIA V5','CATIA V6','Siemens NX','NX','SolidWorks','CREO','AutoCAD','Inventor','Teamcenter','Enovia','3DEXPERIENCE','BIW','GD&T','DFM','APQP','Plastic','Trim','Sheet metal','Tôlerie','2D','3D','Technical documentation','Mechanical design','Python','Excel','PLM'];
+const LANGS=[['Arabic',/arab/i],['French',/fran[cç]ais|french/i],['English',/anglais|english/i],['Spanish',/espagnol|spanish/i],['German',/allemand|german/i],['Amazigh',/amazigh|tamazight|berb/i]];
+function parseCV(t){
+  const email=(t.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[''])[0];
+  const phone=(t.match(/(?:\+212|00212|0)\s?[5-7](?:[\s.-]?\d{2}){4}/)||[''])[0];
+  const skills=CV_SKILLS.filter(s=>new RegExp('(^|[^\\w])'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^\\w]|$)','i').test(t));
+  const langs=LANGS.filter(([,rx])=>rx.test(t)).map(([n])=>{const i=t.search(LANGS.find(l=>l[0]===n)[1]);const near=t.slice(i,i+40);const lv=(near.match(/\b(natif|native|maternelle|courant|fluent|bilingue|[ABC][12]|interm[eé]diaire|interm?ediate|basic|notions)\b/i)||[''])[0];return n+(lv?' '+lv:'')});
+  return{email,phone,skills:skills.filter(s=>s!=='NX'||!skills.includes('Siemens NX')),languages:langs.join(', '),name:'',location:'',experience:'',company:'',summary:''};
+}
 $('#up-cv').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f)return;
   const box=$('#cvparse');box.innerHTML='<p class="note">Uploading and reading your CV…</p>';
@@ -806,12 +882,11 @@ $('#up-cv').addEventListener('change',async e=>{
   let text='';try{text=await pdfText(f)}catch{}
   if(!text){box.innerHTML='<div class="warn">The PDF text could not be read (it may be a scanned image). Paste your CV text into the Summary field instead.</div>';return}
   await write('profile/main',{cvText:text.slice(0,20000),cvFile:f.name});
-  if(!sample){box.innerHTML='<div class="warn">CV saved. AI extraction is not available in this view.</div>';return}
   box.innerHTML='<p class="note">Extracting facts from your CV…</p>';
   try{
-    const r=await sample.json(`Extract facts from this CV. Copy only what is written. Return JSON {"name":"","email":"","phone":"","location":"","experience":"","company":"","skills":[],"languages":"","summary":"2-3 sentences using only CV facts"}. Use "" when absent.\nCV:\n${text.slice(0,15000)}`);
-    box.innerHTML=`<div class="warn"><b>Found in your CV</b><pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r,null,2))}</pre><button class="btn sm" id="cvapply" type="button">Use these values</button></div>`;
-    $('#cvapply').onclick=async()=>{const d={};for(const k of['name','email','phone','location','experience','company','languages','summary'])if(r[k])d[k]=String(r[k]);if(Array.isArray(r.skills)&&r.skills.length)d.skills=r.skills.map(String);
+    const r=sample?await sample.json(`Extract facts from this CV. Copy only what is written. Return JSON {"name":"","email":"","phone":"","location":"","experience":"","company":"","skills":[],"languages":"","summary":"2-3 sentences using only CV facts"}. Use "" when absent.\nCV:\n${text.slice(0,15000)}`):parseCV(text);
+    box.innerHTML=`<div class="warn"><b>Found in your CV</b>${sample?'':'<div class="note">Read without AI: email, phone, tools and languages found in the text. Empty fields are left as they are.</div>'}<pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r,null,2))}</pre><button class="btn sm" id="cvapply" type="button">Use these values</button></div>`;
+    $('#cvapply').onclick=async()=>{const d={};for(const k of['name','email','phone','location','experience','company','languages','summary'])if(r[k])d[k]=String(r[k]);if(Array.isArray(r.skills)&&r.skills.length)d.skills=sample?r.skills.map(String):[...new Set([...((S.profile||{}).skills||[]),...r.skills.map(String)])];
       await write('profile/main',d);pDirty=false;box.innerHTML='';log('Profile','Profile updated from CV');toast('Profile updated from CV')};
   }catch(err){box.innerHTML='<div class="warn">CV saved, but extraction failed: '+esc(err.message||err.code)+'</div>'}
 });
@@ -827,7 +902,8 @@ $('#s-save').addEventListener('click',async()=>{
   await write('settings/main',{mode:$('#s-mode').value,threshold:th,followDays:+$('#s-fu').value||5,maxFollow:Math.min(3,+$('#s-max').value||0),dailyCap:Math.min(40,Math.max(1,+$('#s-cap').value||10)),minSalary:+$('#s-minsal').value||0,regions:$('#s-regions').value,roles:$('#s-roles').value,remote:$('#s-remote').checked});
   sDirty=false;log('Control center','Settings updated');toast('Settings saved');
 });
-$('#exp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify({profile:S.profile,settings:S.settings,opps:S.opps,outbox:S.outbox,income:S.income,docs:S.docs},null,1));toast('Backup copied')}catch{toast('Copy blocked')}});
+const backupObj=()=>({app:'hind-income-agent',exported:new Date().toISOString(),profile:S.profile,settings:S.settings,opps:S.opps,outbox:S.outbox,income:S.income,docs:S.docs,logs:S.logs.slice(0,200)});
+$('#exp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(backupObj(),null,1));toast('Backup copied')}catch{toast('Copy blocked')}});
 
 /* ---------- ADD SHEET ---------- */
 let addKind='job';
@@ -849,7 +925,7 @@ $('#rs-go').addEventListener('click',async()=>{
   try{
     if(d.profile)await write('profile/main',d.profile,false);
     if(d.settings)await write('settings/main',d.settings,false);
-    for(const [col,arr] of [['opps',d.opps],['outbox',d.outbox],['income',d.income],['docs',d.docs]])
+    for(const [col,arr] of [['opps',d.opps],['outbox',d.outbox],['income',d.income],['docs',d.docs],['logs',d.logs]])
       for(const x of arr||[])if(x&&x.id)await write(col+'/'+String(x.id).replace(/\//g,'_'),x,false);
     $('#rs').value='';toast('Backup restored');log('Control center','Backup restored');
   }catch{}
@@ -860,9 +936,18 @@ async function gConnect(){
 }
 if(PWA){
   $('#pwa').hidden=false;
-  try{if(window.HIA_keys().ai)$('#k-ai').placeholder='Saved — paste a new key to replace';$('#k-g').value=window.HIA_keys().g||''}catch{}
-  $('#k-save').addEventListener('click',()=>{const a=$('#k-ai').value.trim(),g=$('#k-g').value.trim();window.HIA_setKeys(a,g);$('#k-ai').value='';
-    claude.use('sample').then(s=>{sample=s;$('#st-ai').textContent=s?'':noAI()});toast('Saved on this iPhone')});
+  try{$('#k-g').value=window.HIA_keys().g||''}catch{}
+  $('#k-save').addEventListener('click',()=>{window.HIA_setKeys('',$('#k-g').value.trim());toast('Saved on this iPhone')});
+  $('#d-up').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{
+      const files={};for(const d of S.docs){try{const bl=await getFile(d.assetId);if(bl&&bl.size<8e6)files[d.assetId]=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(bl)})}catch{}}
+      const when=await window.HIA_driveBackup(JSON.stringify(Object.assign(backupObj(),{files})));
+      $('#pwa-st').textContent='Last Drive backup: '+new Date(when).toLocaleString();log('Control center','Backed up to Google Drive');toast('Saved to your Google Drive')}
+    catch(err){toast(err.message||'Drive backup failed')}finally{b.disabled=false}});
+  $('#d-down').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{
+      const txt=await window.HIA_driveRestore();const d=JSON.parse(txt);
+      for(const [id,url] of Object.entries(d.files||{})){try{const bl=await(await fetch(url)).blob();await window.HIA_putFile(id,bl)}catch{}}
+      delete d.files;$('#rs').value=JSON.stringify(d);$('#rs').closest('details').open=true;toast('Backup loaded from Drive — tap “Replace my data” to apply')}
+    catch(err){toast(err.message||'Drive restore failed')}finally{b.disabled=false}});
   $('#g-conn').addEventListener('click',gConnect);
   $('#o-sync').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{const n=await window.HIA_syncOpps();toast(n?n+' new opportunit'+(n>1?'ies':'y'):'No new opportunities yet')}catch{toast('Could not reach the update file — are you online?')}finally{b.disabled=false}});
 }
@@ -882,7 +967,7 @@ route();render();
   coll('opps','opps');coll('outbox','outbox');coll('income','income');coll('docs','docs');
   coll('logs','logs',(a,b)=>String(b.t).localeCompare(String(a.t)));
 })();
-(async()=>{sample=await claude.use('sample');if(!sample){$('#st-ai').textContent=noAI()+'.'}})();
+(async()=>{sample=await claude.use('sample');if(!sample){$('#st-claude').hidden=false;$('#st-ai').textContent='Built-in writer for letters, intros and proposals. For articles and translations use “Write with Claude” (your plan, no API key).'}})();
 (async()=>{assets=await claude.use('assets')})();
 (async()=>{const m=await claude.use('mcp');if(!m){S.gmail='no';render();return}try{const r=await m.listTools('Gmail');const s=(r.servers||[])[0];S.gmail=s&&s.tools&&s.tools.length?(s.authStatus==='connected'?'ok':s.authStatus==='needs_reauth'?'no':'unknown'):'no'}catch{S.gmail='no'}render()})();
 }
