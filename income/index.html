@@ -373,7 +373,7 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
       <div><label for="s-th">Match threshold %</label><input id="s-th" type="number" min="50" max="100"></div>
       <div><label for="s-fu">Follow up after (days)</label><input id="s-fu" type="number" min="2" max="30"></div>
       <div><label for="s-max">Max follow-ups per contact</label><input id="s-max" type="number" min="0" max="3"></div>
-      <div><label for="s-cap">Daily sending cap</label><input id="s-cap" type="number" min="1" max="40"></div>
+      <div><label for="s-cap">Daily sending cap</label><input id="s-cap" type="number" min="1" max="20"></div>
       <div><label for="s-minsal">Minimum monthly salary (EUR, 0 = any)</label><input id="s-minsal" type="number" min="0"></div>
     </div>
     <label for="s-regions">Regions</label><input id="s-regions">
@@ -530,20 +530,21 @@ function oppCard(o){
     ${o.reasons?`<p class="note" style="margin:8px 0">${esc(o.reasons)}</p>`:''}
     <div class="meta">Found ${esc(fmtD(o.found))} · ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">source</a>`:'<span style="color:var(--bad)">no verified source</span>'} · <span class="pill">${esc(o.status||'new')}</span>${o.risk?` · risk ${esc(o.risk)}`:''}</div>
     <div class="row" style="margin-top:10px">
-      ${hasOut?`<a class="btn sm ghost" href="#email">Message: ${esc(hasOut.status)}</a>`:`<button class="btn sm" data-act="draft" type="button">Draft with AI</button>`}
+      ${hasOut?`<a class="btn sm ghost" href="#email">Message: ${esc(hasOut.status)}</a>`:`<button class="btn sm" data-act="draft" type="button">${o.kind==='company'?'Draft spontaneous application':sample?'Draft with AI':'Write application'}</button>`}
       ${o.status==='applied'||o.status==='completed'?'':`<button class="btn sm ghost" data-act="applied" type="button">Mark applied/contacted</button>`}
-      ${o.kind!=='job'&&o.status!=='completed'?`<button class="btn sm ghost" data-act="completed" type="button">Mark completed</button>`:''}
+      ${o.kind!=='job'&&o.kind!=='company'&&o.status!=='completed'?`<button class="btn sm ghost" data-act="completed" type="button">Mark completed</button>`:''}
       ${o.status==='dismissed'?'':`<button class="btn sm ghost" data-act="dismissed" type="button">Dismiss</button>`}
     </div></div>`;
 }
 function renderOpps(){
-  const jf=[['new','New'],['all','All'],['applied','Applied'],['dismissed','Dismissed']];
+  const jf=[['new','New'],['companies','Companies'],['all','All'],['applied','Applied'],['dismissed','Dismissed']];
   $('#jobf').innerHTML=jf.map(([k,l])=>`<button type="button" class="chip ${fState.job===k?'on':''}" data-f="job" data-k="${k}">${l}</button>`).join('');
-  let jobs=S.opps.filter(o=>o.kind==='job');
-  if(fState.job==='new')jobs=jobs.filter(o=>!o.status||o.status==='new');
+  let jobs=S.opps.filter(o=>fState.job==='companies'?o.kind==='company':o.kind==='job');
+  if(fState.job==='companies')jobs=jobs.filter(o=>o.status!=='dismissed');
+  else if(fState.job==='new')jobs=jobs.filter(o=>!o.status||o.status==='new');
   else if(fState.job!=='all')jobs=jobs.filter(o=>o.status===fState.job);
   jobs.sort((a,b)=>(b.score||0)-(a.score||0));
-  $('#jobl').innerHTML=jobs.length?jobs.map(oppCard).join(''):'<div class="empty">No jobs here yet. The background worker adds new ones on each run.</div>';
+  $('#jobl').innerHTML=jobs.length?jobs.map(oppCard).join(''):(fState.job==='companies'?'<div class="empty">No companies yet. Each one added has a published recruitment email and its source.</div>':'<div class="empty">No jobs here yet. The background worker adds new ones on each run.</div>');
   const cl=S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&o.status!=='dismissed').sort((a,b)=>(b.score||0)-(a.score||0));
   $('#clil').innerHTML=cl.length?cl.map(oppCard).join(''):'<div class="empty">No client leads yet.</div>';
   const ff=[['all','All'],['freelance','Freelance'],['translation','Translation'],['completed','Completed']];
@@ -562,7 +563,7 @@ document.addEventListener('click',async e=>{
   if(['applied','completed','dismissed'].includes(act)){
     await write('opps/'+id,{status:act,updated:new Date().toISOString()});
     log('Pipeline',`Marked "${(S.opps.find(o=>o.id===id)||{}).title||id}" as ${act}`);return}
-  if(act==='draft'){b.disabled=true;b.textContent='Writing…';try{await aiDraft(id)}finally{b.disabled=false;b.textContent='Draft with AI'}return}
+  if(act==='draft'){b.disabled=true;b.textContent='Writing…';try{await aiDraft(id)}finally{b.disabled=false}return}
   if(act==='approve'||act==='skip'){
     const o=S.outbox.find(x=>x.id===id);if(!o)return;
     const subj=card.querySelector('[data-k=subject]').value,body=card.querySelector('[data-k=body]').value,to=card.querySelector('[data-k=to]').value.trim();
@@ -586,17 +587,17 @@ async function aiDraft(id){
   const o=S.opps.find(x=>x.id===id);if(!o)return;
   if(!S.profile||!S.profile.email){toast('Add your email in My profile first');location.hash='#profile';return}
   if(!sample){
-    const kind=o.kind==='job'?'job':(o.kind==='freelance'||o.kind==='translation')?'freelance':'client';
+    const kind=o.kind==='job'?'job':o.kind==='company'?'spont':(o.kind==='freelance'||o.kind==='translation')?'freelance':'client';
     const m=templateMessage(o,kind),mid=uid();
-    await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:m.subject,body:m.body,status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job',writer:'template'},false);
+    await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:m.subject,body:m.body,status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job'||o.kind==='company',writer:'template'},false);
     log('Email manager',`Drafted message for "${o.title}" with the built-in writer — waiting for approval`);
     toast('Draft ready — edit it in Email center');location.hash='#email';return;
   }
-  const kindTxt=o.kind==='job'?'a job application email (cover letter) for this opening':o.kind==='freelance'||o.kind==='translation'?'a freelance proposal for this project':'a short personalised introduction email offering her services to this company';
+  const kindTxt=o.kind==='company'?'a short spontaneous job application (candidature spontanée) for a CAD / mechanical design role at this company, with the CV attached':o.kind==='job'?'a job application email (cover letter) for this opening':o.kind==='freelance'||o.kind==='translation'?'a freelance proposal for this project':'a short personalised introduction email offering her services to this company';
   try{
     const r=await sample.json(`Write ${kindTxt}.\n${RULES}\nKeep the body under 190 words, sign with her name, email and phone. Mention her CV is attached only for job applications.\nReturn JSON {"subject":string,"body":string}.\n\nPROFILE:${JSON.stringify(profileFacts())}\n\nOPPORTUNITY:${JSON.stringify({title:o.title,org:o.org,location:o.location,description:(o.desc||'').slice(0,4000),url:o.url})}`,{modelTier:'default'});
     const mid=uid();
-    await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:String(r.subject||''),body:String(r.body||''),status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job'},false);
+    await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:String(r.subject||''),body:String(r.body||''),status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job'||o.kind==='company'},false);
     log('Email manager',`Drafted message for "${o.title}" — waiting for approval`);
     toast('Draft ready in Email center');location.hash='#email';
   }catch(e){toast(e.code==='not_granted'?'AI permission was declined':e.code==='rate_limited'?'AI busy — try again in a minute':'AI error: '+(e.message||e.code))}
@@ -618,6 +619,9 @@ function templateMessage(o,kind,follow){
   const ref=(String(o.title||'').match(/\bREF\w+/)||[''])[0];
   if(follow)return fr?{subject:'Relance – '+(o.title||'ma candidature'),body:`Madame, Monsieur,\n\nJe me permets de revenir vers vous concernant ma candidature pour « ${o.title} ». Je reste très intéressée et disponible pour un échange à votre convenance.\n\nCordialement,\n${sigOf(p)}`}
     :{subject:'Follow-up – '+(o.title||'my application'),body:`Dear Hiring Team,\n\nI am following up on my application for "${o.title}". I remain very interested and available for a call at your convenience.\n\nKind regards,\n${sigOf(p)}`};
+  if(kind==='spont')return fr?{subject:'Candidature spontanée – Concepteur CAO (CATIA V5 / Siemens NX)',
+    body:`Madame, Monsieur,\n\nJe vous adresse ma candidature spontanée pour un poste de concepteur CAO${o.org?' au sein de '+o.org:''}.\n\n${p.summary||(p.company?`Je travaille actuellement chez ${p.company} en conception mécanique et automobile.`:'')}\n\nMes compétences : ${(p.skills||[]).slice(0,6).join(', ')}.\n\nVous trouverez mon CV en pièce jointe. Je serais ravie d'échanger avec vous si un poste correspond à mon profil.\n\nCordialement,\n${sigOf(p)}`}
+    :{subject:'Spontaneous application – CAD Designer (CATIA V5 / Siemens NX)',body:`Dear Hiring Team,\n\nI am sending a spontaneous application for a CAD designer role${o.org?' at '+o.org:''}.\n\n${p.summary||''}\n\nMy skills: ${(p.skills||[]).slice(0,6).join(', ')}.\n\nPlease find my CV attached. I would be glad to talk if a role matches my profile.\n\nKind regards,\n${sigOf(p)}`};
   if(kind==='job')return fr?{subject:`Candidature – ${o.title}${ref&&!String(o.title).includes(ref)?' – '+ref:''}`,
     body:`Madame, Monsieur,\n\nJe vous adresse ma candidature pour le poste « ${o.title} »${o.org?' chez '+o.org:''}${o.location?' ('+o.location+')':''}.\n\n${p.company?`Je travaille actuellement chez ${p.company} `:'Je travaille '}en conception mécanique et automobile${y?`, avec environ ${y} ans d'expérience`:''}. Mes compétences en lien avec votre besoin : ${list}.\n\nVous trouverez mon CV en pièce jointe. Je serais ravie d'échanger avec vous sur ce poste.\n\nCordialement,\n${sigOf(p)}`}
     :{subject:`Application – ${o.title}`,body:`Dear Hiring Team,\n\nI am applying for the ${o.title} position${o.org?' at '+o.org:''}${o.location?' ('+o.location+')':''}.\n\n${p.company?`I currently work at ${p.company} `:'I work '}in mechanical and automotive design${y?`, with about ${y} years of experience`:''}. My skills relevant to this role: ${list}.\n\nPlease find my CV attached. I would welcome the chance to discuss the role.\n\nKind regards,\n${sigOf(p)}`};
@@ -691,7 +695,10 @@ function renderEmail(){
   const f=[['draft','To approve'],['approved','Approved'],['sent','Sent'],['replied','Replies'],['skipped','Skipped']];
   $('#emf').innerHTML=f.map(([k,l])=>`<button type="button" class="chip ${fState.em===k?'on':''}" data-f="em" data-k="${k}">${l} (${S.outbox.filter(o=>o.status===k).length})</button>`).join('');
   const list=S.outbox.filter(o=>o.status===fState.em).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
-  $('#eml').innerHTML=list.length?list.map(o=>{const op=S.opps.find(x=>x.id===o.oppId)||{};const au=safeUrl(o.applyUrl);
+  const left=Math.max(0,s.dailyCap-sentToday());
+  const bulk=fState.em==='draft'&&list.length>1?`<div class="card row" style="justify-content:space-between"><span class="note">You have read the ${list.length} drafts below. Approve them together (one per company, never a company already contacted).</span><button class="btn saf sm" id="bulk-ok" type="button">Approve all shown (${list.length})</button></div>`
+    :fState.em==='approved'&&list.filter(o=>o.to).length?`<div class="card row" style="justify-content:space-between"><span class="note">Daily limit left today: ${left} of ${s.dailyCap}. Sends one by one from your Gmail with your CV.</span><button class="btn saf sm" id="bulk-send" type="button" ${left?'':'disabled'}>Send approved (${Math.min(left,list.filter(o=>o.to).length)})</button></div>`:'';
+  $('#eml').innerHTML=bulk+(list.length?list.map(o=>{const op=S.opps.find(x=>x.id===o.oppId)||{};const au=safeUrl(o.applyUrl);
     return `<div class="card" data-id="${esc(o.id)}">
     <div class="row" style="justify-content:space-between"><b>${esc(op.title||'Message')}</b>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
     <div class="meta">${esc(op.org||'')} · ${esc(o.kind||'')} · created ${esc(fmtD(o.created))}${o.sentAt?' · sent '+esc(fmtD(o.sentAt)):''}${o.followups?' · follow-ups '+esc(o.followups):''}</div>
@@ -709,7 +716,9 @@ function renderEmail(){
       ${PWA&&o.status==='approved'&&o.to?`<a class="btn sm ghost" href="googlegmail:///co?to=${encodeURIComponent(o.to)}&subject=${encodeURIComponent(o.subject||'')}&body=${encodeURIComponent(o.body||'')}">Open in Gmail app</a>`:''}
       <button class="btn sm ghost" data-act="copy" type="button">Copy text</button>
       ${o.gmailDraft?'<span class="pill ok">Gmail draft created</span>':''}
-    </div></div>`}).join(''):'<div class="empty">Nothing here.</div>';
+    </div></div>`}).join(''):'<div class="empty">Nothing here.</div>');
+  const bo=$('#bulk-ok');if(bo)bo.onclick=()=>bulkApprove(list,bo);
+  const bs=$('#bulk-send');if(bs)bs.onclick=()=>bulkSend(list.filter(o=>o.to),bs);
   $('#gm').innerHTML=`<div class="row" style="justify-content:space-between"><b>Gmail</b><span class="pill ${S.gmail==='ok'?'ok':S.gmail==='no'?'no':'wait'}">${S.gmail==='ok'?'Connected':S.gmail==='no'?'Not connected':'Not checked'}</span></div>
    <p class="note">${PWA?(S.gmail==='ok'?'Signed in with Google for this hour. Your password is never seen or stored.':'Tap Connect Google (Settings) to send with your CV attached, or use “Open in Gmail app”.'):S.gmail==='no'?'Connect the Gmail connector in Claude (Settings → Connectors), then reopen this app.':'Uses Google OAuth through Claude. Your Gmail password is never seen or stored.'} Sending mode: <b>${s.mode==='auto'?'auto-drafts in Gmail ≥ '+esc(s.threshold)+'%':'you approve each message'}</b> · cap ${esc(s.dailyCap)}/day · follow-up after ${esc(s.followDays)} days${s.paused?' · <b style="color:var(--bad)">PAUSED</b>':''}</p>
    <div class="row"><button class="btn sm ghost" id="gmcheck" type="button">Check Gmail connection</button><button class="btn sm ghost" id="gmrep" type="button">Check for replies</button></div>`;
@@ -747,7 +756,7 @@ async function gmailDraft(o,btn,send){
     const p=r.payload||{};
     if(send){await write('outbox/'+o.id,{status:'sent',sentAt:new Date().toISOString(),gmailId:p.id||'',threadId:p.threadId||'',viewUrl:p.viewUrl||''});
       if(o.oppId)await write('opps/'+o.oppId,{status:'applied'});
-      log('Email manager','Sent via Gmail to '+o.to+(input.attachments?' with CV':''));toast('Sent from your Gmail')}
+      log('Email manager','Sent via Gmail to '+o.to+(input.attachments?' with CV':''));toast('Sent from your Gmail');return true}
     else{await write('outbox/'+o.id,{gmailDraft:true,gmailDraftId:p.id||'',gmailDraftAt:new Date().toISOString()});
       log('Email manager','Created Gmail draft to '+o.to);toast('Draft is in your Gmail')}
   }catch(e){
@@ -755,6 +764,26 @@ async function gmailDraft(o,btn,send){
     const m={server_not_connected:'Gmail is not connected — add it in Claude Settings → Connectors',needs_reauth:'Reconnect Gmail in Claude Settings → Connectors',not_in_manifest:'Gmail access was declined for this app',approval_required:'Approve Gmail access when Claude asks, then tap again',blocked_by_policy:'This Gmail action is unavailable'}[e.code];
     toast(m||('Gmail error: '+(e.message||e.code)));if(e.code==='server_not_connected'){S.gmail='no';render()}
   }finally{btn.disabled=false;btn.textContent=old}
+}
+const contacted=(to,except)=>!!to&&S.outbox.some(x=>x.id!==except&&x.to&&x.to.toLowerCase()===to.toLowerCase()&&['approved','sent','replied'].includes(x.status)&&!x.followupOf);
+async function bulkApprove(list,btn){
+  if(set().paused){toast('Email is paused');return}
+  btn.disabled=true;let ok=0,skip=0;const seen=new Set();
+  for(const o of list){const to=(o.to||'').toLowerCase();
+    if(to&&(seen.has(to)||contacted(to,o.id))){skip++;await write('outbox/'+o.id,{status:'skipped',skipReason:'already contacted'});continue}
+    if(to)seen.add(to);await write('outbox/'+o.id,{status:'approved',decided:new Date().toISOString()});ok++}
+  log('Email manager',`Approved ${ok} messages together${skip?`, skipped ${skip} already-contacted`:''}`);toast(`Approved ${ok}${skip?` · skipped ${skip} duplicates`:''}`);
+}
+async function bulkSend(list,btn){
+  btn.disabled=true;let n=0;const left=Math.max(0,set().dailyCap-sentToday());
+  for(const o of list){
+    if(set().paused||n>=left)break;
+    if(contacted(o.to,o.id)&&S.outbox.some(x=>x.id!==o.id&&x.to===o.to&&['sent','replied'].includes(x.status))){await write('outbox/'+o.id,{status:'skipped',skipReason:'already contacted'});continue}
+    const b=document.createElement('button');const ok=await gmailDraft(o,b,true);
+    if(ok===true)n++;else break;
+    await new Promise(r=>setTimeout(r,4000));
+  }
+  toast(n?`Sent ${n} from your Gmail`:'Nothing was sent — check the message above');btn.disabled=false;
 }
 async function checkReplies(btn){
   const mcp=await claude.use('mcp');if(!mcp){toast('Connectors are not available');return}
@@ -899,7 +928,7 @@ function renderPrefs(){
 }
 $('#s-save').addEventListener('click',async()=>{
   const th=Math.min(100,Math.max(50,+$('#s-th').value||85));
-  await write('settings/main',{mode:$('#s-mode').value,threshold:th,followDays:+$('#s-fu').value||5,maxFollow:Math.min(3,+$('#s-max').value||0),dailyCap:Math.min(40,Math.max(1,+$('#s-cap').value||10)),minSalary:+$('#s-minsal').value||0,regions:$('#s-regions').value,roles:$('#s-roles').value,remote:$('#s-remote').checked});
+  await write('settings/main',{mode:$('#s-mode').value,threshold:th,followDays:+$('#s-fu').value||5,maxFollow:Math.min(3,+$('#s-max').value||0),dailyCap:Math.min(20,Math.max(1,+$('#s-cap').value||10)),minSalary:+$('#s-minsal').value||0,regions:$('#s-regions').value,roles:$('#s-roles').value,remote:$('#s-remote').checked});
   sDirty=false;log('Control center','Settings updated');toast('Settings saved');
 });
 const backupObj=()=>({app:'hind-income-agent',exported:new Date().toISOString(),profile:S.profile,settings:S.settings,opps:S.opps,outbox:S.outbox,income:S.income,docs:S.docs,logs:S.logs.slice(0,200)});
