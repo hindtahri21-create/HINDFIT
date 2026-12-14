@@ -151,7 +151,7 @@ window.HIA_PWA=true;
       if(tool==='search_threads'){const q=new URLSearchParams({q:i.query||'',maxResults:String(i.pageSize||5)});const j=await g('threads?'+q);return{payload:{threads:(j.threads||[]).map(t=>({id:t.id,viewUrl:'https://mail.google.com/mail/u/0/#all/'+t.id}))}}}
       const raw=b64u(await mime(i));
       if(tool==='create_draft'){const j=await g('drafts',{method:'POST',body:JSON.stringify({message:{raw}})});return{payload:{id:j.id,threadId:j.message&&j.message.threadId}}}
-      if(tool==='send_message'){const j=await g('messages/send',{method:'POST',body:JSON.stringify({raw})});return{payload:{id:j.id,threadId:j.threadId,viewUrl:'https://mail.google.com/mail/u/0/#sent/'+j.id}}}
+      if(tool==='send_message'){const j=await g('messages/send',{method:'POST',body:JSON.stringify(i.replyThreadId?{raw,threadId:i.replyThreadId}:{raw})});return{payload:{id:j.id,threadId:j.threadId,viewUrl:'https://mail.google.com/mail/u/0/#sent/'+j.id}}}
       throw{code:'bad_request',message:'Unknown Gmail action'};
     }
   };
@@ -659,6 +659,11 @@ document.addEventListener('click',async e=>{
   if(['applied','completed','dismissed'].includes(act)){
     await write('opps/'+id,{status:act,updated:new Date().toISOString()});
     log('Pipeline',`Marked "${(S.opps.find(o=>o.id===id)||{}).title||id}" as ${act}`);return}
+  if(act==='followup'){const o=S.outbox.find(x=>x.id===id);if(!o)return;const op=S.opps.find(x=>x.id===o.oppId)||{title:String(o.subject||'').replace(/^(Candidature|Application|Spontaneous application|Candidature spontanée)\s*[–-]\s*/i,''),org:'',lang:msgLang(o)};
+    const m=templateMessage(Object.assign({},op,{lang:msgLang(o)}),'job',true),fid=uid();
+    await write('outbox/'+fid,{id:fid,oppId:o.oppId||'',kind:o.kind||'job',to:o.to,subject:m.subject,body:m.body,status:'draft',created:new Date().toISOString(),followups:0,attachCv:true,followupOf:o.id,replyThreadId:o.threadId||''},false);
+    await write('outbox/'+id,{followups:(o.followups||0)+1});
+    log('Email manager','Follow-up prepared for '+o.to);fState.em='draft';toast('Follow-up ready — read it in “1 · Read & approve”');return}
   if(act==='lang'){const o=S.opps.find(x=>x.id===id);if(o)await write('opps/'+id,{lang:langFor(o)==='fr'?'en':'fr'});return}
   if(act==='undo'){await write('opps/'+id,{status:'new'});return}
   if(act==='ctsend'){b.disabled=true;b.textContent='Preparing…';try{await aiDraft(id,true);fState.em='draft'}finally{b.disabled=false}return}
@@ -840,9 +845,23 @@ function renderEmail(){
   $('#emf').innerHTML=f.map(([k,l])=>`<button type="button" class="chip ${fState.em===k?'on':''}" data-f="em" data-k="${k}">${l} (${S.outbox.filter(o=>o.status===k).length})</button>`).join('');
   const list=S.outbox.filter(o=>o.status===fState.em).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
   const left=Math.max(0,s.dailyCap-sentToday());
+  const help={draft:'Read each message. Edit anything. Then tap Approve.',approved:'Tap “Send via Gmail”: the email leaves from your Gmail with your CV in the same language.',sent:'Applications already sent. Tap Follow up after a few days without an answer.',replied:'Companies that answered you.'}[fState.em];
   const bulk=fState.em==='draft'&&list.length>1?`<div class="card row" style="justify-content:space-between"><span class="note">You have read the ${list.length} drafts below. Approve them together (one per company, never a company already contacted).</span><button class="btn saf sm" id="bulk-ok" type="button">Approve all shown (${list.length})</button></div>`
     :fState.em==='approved'&&list.filter(o=>o.to).length?`<div class="card row" style="justify-content:space-between"><span class="note">Daily limit left today: ${left} of ${s.dailyCap}. Sends one by one from your Gmail with your CV.</span><button class="btn saf sm" id="bulk-send" type="button" ${left?'':'disabled'}>Send approved (${Math.min(left,list.filter(o=>o.to).length)})</button></div>`:'';
-  $('#eml').innerHTML=bulk+(list.length?list.map(o=>{const op=S.opps.find(x=>x.id===o.oppId)||{};const au=safeUrl(o.applyUrl);
+  const sentCard=o=>{const op=S.opps.find(x=>x.id===o.oppId)||{},vu=safeUrl(o.viewUrl)||(o.threadId?'https://mail.google.com/mail/u/0/#all/'+encodeURIComponent(o.threadId):'');
+    const days=o.sentAt?Math.floor((Date.now()-Date.parse(o.sentAt))/864e5):0,hasFu=S.outbox.some(x=>x.followupOf===o.id);
+    return `<div class="card" data-id="${esc(o.id)}">
+      <div class="row" style="justify-content:space-between;align-items:flex-start"><span class="ic ${o.status==='replied'?'c-ok':o.status==='skipped'?'':'c-maj'}" style="width:40px;height:40px">${o.status==='replied'?ICON.chat:ICON.ok}</span>
+        <div style="flex:1;margin-inline-start:10px"><b>${esc(op.title||o.subject||'Application')}</b><div class="mail-to" style="font-size:14.5px;margin:2px 0">${esc(o.to||'—')}</div></div></div>
+      <div class="meta" style="margin-top:6px">${o.status==='replied'?'<b style="color:var(--ok)">They replied</b> · ':o.status==='skipped'?'Skipped · ':''}${o.sentAt?'Sent '+esc(fmtD(o.sentAt))+(days?` · ${days} day${days>1?'s':''} ago`:' · today'):''}${o.source==='gmail'?' · from your Gmail':''}</div>
+      ${o.body?`<p class="note" style="margin:8px 0 0">${esc(String(o.body).slice(0,160))}${String(o.body).length>160?'…':''}</p>`:''}
+      <div class="row" style="margin-top:12px">
+        ${vu?`<a class="btn sm ghost" href="${esc(vu)}" target="_blank" rel="noopener">${o.status==='replied'?'Read reply in Gmail':'Open in Gmail'}</a>`:''}
+        ${o.status==='sent'&&!hasFu&&o.to?`<button class="btn sm saf" data-act="followup" type="button">Follow up</button>`:''}
+        ${o.status==='sent'?`<button class="btn sm ghost" data-act="replied" type="button">They replied</button>`:''}
+        ${hasFu?'<span class="pill wait">Follow-up prepared</span>':''}
+      </div></div>`};
+  $('#eml').innerHTML=(help?`<p class="note" style="margin:4px 2px 12px">${help}</p>`:'')+bulk+(list.length?list.map(o=>{if(['sent','replied','skipped'].includes(o.status))return sentCard(o);const op=S.opps.find(x=>x.id===o.oppId)||{};const au=safeUrl(o.applyUrl);
     return `<div class="card" data-id="${esc(o.id)}">
     <div class="row" style="justify-content:space-between"><b>${esc(op.title||o.subject||'Message')}</b>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
     <div class="meta">${esc(op.org||'')} · ${esc(o.kind||'')} · created ${esc(fmtD(o.created))}${o.sentAt?' · sent '+esc(fmtD(o.sentAt)):''}${o.followups?' · follow-ups '+esc(o.followups):''}</div>
@@ -860,7 +879,7 @@ function renderEmail(){
       ${PWA&&o.status==='approved'&&o.to?`<a class="btn sm ghost" href="googlegmail:///co?to=${encodeURIComponent(o.to)}&subject=${encodeURIComponent(o.subject||'')}&body=${encodeURIComponent(o.body||'')}">Open in Gmail app</a>`:''}
       <button class="btn sm ghost" data-act="copy" type="button">Copy text</button>
       ${o.gmailDraft?'<span class="pill ok">Gmail draft created</span>':''}
-    </div></div>`}).join(''):'<div class="empty">Nothing here.</div>');
+    </div></div>`}).join(''):`<div class="empty">${{draft:'No messages to approve. Go to Find → Emails and tap “Send my CV” on a company.',approved:'Nothing ready to send. Approve messages in “1 · Read & approve” first.',sent:'No sent applications yet. Connect Google, then tap “Import sent applications” to see the ones you sent before.',replied:'No replies yet.',skipped:'Nothing skipped.'}[fState.em]||'Nothing here.'}</div>`);
   const bo=$('#bulk-ok');if(bo)bo.onclick=()=>bulkApprove(list,bo);
   const bs=$('#bulk-send');if(bs)bs.onclick=()=>bulkSend(list.filter(o=>o.to),bs);
   $('#gm').innerHTML=`<div class="row" style="justify-content:space-between"><b>Gmail</b><span class="pill ${S.gmail==='ok'?'ok':S.gmail==='no'?'no':'wait'}">${S.gmail==='ok'?'Connected':S.gmail==='no'?'Not connected':'Not checked'}</span></div>
@@ -895,7 +914,7 @@ async function gmailDraft(o,btn,send){
   const mcp=await claude.use('mcp');if(!mcp){toast('Connectors are not available in this view');return}
   btn.disabled=true;const old=btn.textContent;btn.textContent=send?'Sending…':'Creating…';
   try{
-    const input={to:[o.to],subject:o.subject,body:o.body};
+    const input={to:[o.to],subject:o.subject,body:o.body};if(o.replyThreadId)input.replyThreadId=o.replyThreadId;
     if(o.attachCv){const L=msgLang(o),a=await cvAttachment(mcp,L);if(a)input.attachments=[a];else if(send){toast('Upload your CV in Me → Profile first');return}}
     const r=await mcp.callTool('Gmail',send?'send_message':'create_draft',input);
     const p=r.payload||{};
