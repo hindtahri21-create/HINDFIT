@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0d16">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hind Agent">
@@ -162,132 +162,163 @@ window.HIA_PWA=true;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0d16;--bg2:#121828;--card:#161d30;--line:#242d47;--ink:#eef1f8;--mute:#98a2bf;--maj:#3a5bff;--saf:#f5a524;--ok:#33c48d;--bad:#ff5d6c;--r:18px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:radial-gradient(1200px 600px at 100% -10%,#1c2a6b55,transparent 60%),radial-gradient(900px 500px at -20% 30%,#f5a52418,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
-a{color:#9fb1ff}button,input,select,textarea{font:inherit;color:inherit}
+:root{color-scheme:dark;--bg:#070b16;--bg2:#0d1322;--card:#121a2e;--line:#222d4d;--ink:#f2f5ff;--mute:#94a0c2;--maj:#4b6bff;--saf:#ffb21e;--ok:#25d39b;--bad:#ff5a74;--sky:#3cc3ff;--r:22px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(900px 520px at 90% -12%,#4b6bff30,transparent 62%),radial-gradient(700px 420px at -15% 6%,#ffb21e1c,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;overscroll-behavior-y:none;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+a{color:#a9b8ff}button,input,select,textarea{font:inherit;color:inherit}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:linear-gradient(#0a0d16f0,#0a0d16c8);backdrop-filter:blur(14px);display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff0d}
-.logo{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 200deg,var(--maj),#6d86ff,var(--saf),var(--maj));display:grid;place-items:center;font:800 16px Sora;color:#fff;flex:none}
-header h1{font-size:17px}header small{display:block;color:var(--mute);font-size:12.5px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--mute);display:inline-block;margin-inline-end:6px}
+header{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 10px;background:linear-gradient(#070b16f2,#070b16cc);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--maj),#20c9a6 70%,var(--saf));display:grid;place-items:center;font:800 17px Sora;color:#fff;flex:none;box-shadow:0 6px 18px #4b6bff55}
+header h1{font-size:17px}header small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block;margin-inline-end:6px;vertical-align:1px}
 .dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.off{background:var(--bad)}
-#kill{margin-inline-start:auto}
-main{max-width:1100px;margin:0 auto;padding:18px 16px}
-section.view{display:none;animation:in .35s ease}section.view.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.title{font-size:30px;margin:6px 0 4px}.sub{color:var(--mute);margin:0 0 18px}
-.card{background:linear-gradient(180deg,#1a2238,#141a2c);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.kpi b{display:block;font:700 26px Sora;margin-top:4px}.kpi span{color:var(--mute);font-size:13px}
-.hero{background:linear-gradient(135deg,#2b45d8,#3a5bff 45%,#c97a12 130%);border:0;padding:22px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:#ffffff14}
-.hero .big{font:800 44px Sora;letter-spacing:-1px}.hero p{margin:4px 0 0;color:#e4e9ff}
-.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;background:var(--maj);color:#fff;font-weight:600;cursor:pointer}
-.btn.ghost{background:#ffffff0f;border:1px solid var(--line)}.btn.saf{background:var(--saf);color:#1b1205}.btn.red{background:var(--bad)}
-.btn.sm{min-height:36px;padding:7px 12px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-left)) 24px}
+section.view{display:none;animation:in .32s ease}section.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.title{font-size:28px;margin:6px 0 4px}.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.card{background:linear-gradient(180deg,#141d35,#0f172b);border:1px solid #ffffff12;border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 10px 30px #0005}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid #ffffff10;border-radius:20px;padding:14px;position:relative;overflow:hidden;text-decoration:none;color:var(--ink);display:block}
+.kpi b{display:block;font:800 28px Sora;margin-top:6px}.kpi span{color:var(--mute);font-size:13px}
+.kpi::after{content:"";position:absolute;right:-22px;top:-22px;width:70px;height:70px;border-radius:50%;background:currentColor;opacity:.08}
+.mini{grid-template-columns:repeat(3,minmax(0,1fr))!important}.mini .kpi{padding:12px}.mini .kpi b{font-size:22px}.mini .kpi::after{display:none}
+.k-sky b{color:var(--sky)}.k-maj b{color:#8ea2ff}.k-ok b{color:var(--ok)}.k-saf b{color:var(--saf)}.k-bad b{color:var(--bad)}
+.hero{background:linear-gradient(140deg,#3554ff 0%,#5a78ff 45%,#18b99b 125%);border:0;padding:20px;position:relative;overflow:hidden;border-radius:26px;box-shadow:0 16px 40px #3554ff40;color:#fff}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:#ffffff14}
+.hero::after{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:#ffb21e2a}
+.hero>*{position:relative}.hero .big{font:800 42px Sora;letter-spacing:-1px;line-height:1}.hero p{margin:6px 0 0;color:#e6ebff}
+.hero-row{display:flex;align-items:center;gap:16px}
+.ring{width:96px;height:96px;flex:none}
+.btn{border:0;border-radius:14px;padding:11px 16px;min-height:44px;background:var(--maj);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#ffffff0d;border:1px solid var(--line);color:var(--ink)}.btn.saf{background:var(--saf);color:#1b1205}.btn.red{background:var(--bad)}.btn.okb{background:var(--ok);color:#03251a}
+.btn.sm{min-height:38px;padding:7px 13px;font-size:14px;border-radius:12px}
 .btn:disabled{opacity:.45}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:#ffffff10;border:1px solid var(--line);font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}
-.chip.on{background:var(--maj);border-color:var(--maj)}
-.score{font:700 14px Sora;padding:4px 10px;border-radius:99px;background:#33c48d22;color:var(--ok)}
-.score.mid{background:#f5a52422;color:var(--saf)}.score.low{background:#ff5d6c22;color:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#ffffff0d;border:1px solid var(--line);font-size:13px;color:var(--ink);cursor:pointer;min-height:34px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#0b1020;border-color:var(--ink);font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips>*{flex:none}.chips::-webkit-scrollbar{display:none}
+.score{font:700 14px Sora;padding:4px 10px;border-radius:99px;background:#25d39b22;color:var(--ok);flex:none}
+.score.mid{background:#ffb21e22;color:var(--saf)}.score.low{background:#ff5a7422;color:var(--bad)}
 .opp h3{font-size:17px;margin-bottom:4px}.meta{color:var(--mute);font-size:13.5px}
-.empty{text-align:center;color:var(--mute);padding:28px 10px}
-label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-input,select,textarea{width:100%;background:#0d1222;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px}
+.empty{text-align:center;color:var(--mute);padding:30px 14px;border:1px dashed var(--line);border-radius:20px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+input,select,textarea{width:100%;background:#0a1020;border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:16px}
 textarea{min-height:120px;resize:vertical}
 .two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .note{font-size:13px;color:var(--mute)}
-.warn{border-left:3px solid var(--saf);padding:10px 12px;background:#f5a5240f;border-radius:10px;font-size:14px;margin:10px 0}
-.err{border-left-color:var(--bad);background:#ff5d6c12}
-.bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
-.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
-.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--saf),var(--maj));min-height:3px}
-.log{font-size:13.5px;border-bottom:1px solid #ffffff0a;padding:8px 0}.log b{color:var(--saf);font-weight:600}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#0b0f1cf2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:6px 0;border-radius:12px;min-height:44px}
-nav a.on{color:#fff;background:#3a5bff33}nav svg{width:22px;height:22px}
+.warn{border:1px solid #ffb21e40;padding:10px 12px;background:#ffb21e12;border-radius:14px;font-size:14px;margin:10px 0}
+.err{border-color:#ff5a7450;background:#ff5a7412}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:11px;color:var(--mute)}
+.bars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(var(--saf),var(--maj));min-height:3px}
+.log{font-size:13.5px;border-bottom:1px solid #ffffff0a;padding:10px 0}.log b{color:var(--saf);font-weight:600}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px}.sec-h h3{font-size:18px}
+nav{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#0f1628eb;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff14;border-radius:26px;padding:6px;box-shadow:0 12px 36px #000a;max-width:560px;margin:0 auto}
+nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;padding:7px 0;border-radius:20px;min-height:52px;position:relative}
+nav a.on{color:#fff;background:linear-gradient(135deg,#4b6bff,#3b5af0)}nav svg{width:22px;height:22px}
+nav .bdg{position:absolute;top:4px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--saf);color:#1b1205;font-size:11px;line-height:18px;text-align:center}
+.seg{display:flex;gap:4px;background:#0b1121;border:1px solid var(--line);padding:4px;border-radius:18px;margin:4px 0 16px;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg a{flex:1;min-width:max-content;text-align:center;padding:9px 12px;border-radius:14px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px}
+.seg a.on{background:var(--card);color:#fff;box-shadow:0 2px 10px #0006;border:1px solid #ffffff14}
+.seg a span{font-size:12px;opacity:.75;margin-inline-start:4px}
+.todo{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:13px 14px;border-radius:20px;background:var(--card);border:1px solid #ffffff10;margin-bottom:10px;text-decoration:none;color:var(--ink);transition:transform .12s}
+.todo:active{transform:scale(.98)}.todo b{display:block;font-size:15px}.todo small{color:var(--mute);font-size:13px}
+.todo .go{color:var(--mute);font-size:20px}
+.ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none}.ic svg{width:22px;height:22px}
+.c-sky{background:#3cc3ff1f;color:var(--sky)}.c-maj{background:#4b6bff26;color:#97a8ff}.c-saf{background:#ffb21e1f;color:var(--saf)}.c-ok{background:#25d39b1f;color:var(--ok)}.c-bad{background:#ff5a741f;color:var(--bad)}
 .sheet{position:fixed;inset:0;z-index:40;background:#000a;display:none;align-items:flex-end}
-.sheet.on{display:flex}.sheet>div{background:var(--bg2);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease}
+.sheet.on{display:flex}.sheet>div{background:var(--bg2);width:100%;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.menu a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;color:var(--ink);text-decoration:none;font-size:13.5px}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#20294a;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;display:none;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1c2647;border:1px solid #ffffff1a;padding:11px 16px;border-radius:14px;z-index:60;font-size:14px;display:none;max-width:90vw;box-shadow:0 10px 30px #0008}
 .agent{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
-.agent .n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:700 15px Sora;background:#3a5bff33;color:#b9c6ff}
-.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:#2a3352;position:relative;cursor:pointer;flex:none;border:0;padding:0}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.agent .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 15px Sora;background:#4b6bff26;color:#b9c6ff}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:99px;background:#2a3352;position:relative;cursor:pointer;flex:none;border:0;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
 .sw:checked{background:var(--ok)}.sw:checked::after{left:23px}
-.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:#ffffff12;color:var(--mute)}
-.pill.ok{background:#33c48d22;color:var(--ok)}.pill.no{background:#ff5d6c22;color:var(--bad)}.pill.wait{background:#f5a52422;color:var(--saf)}
-.av{width:76px;height:76px;border-radius:22px;object-fit:cover;background:linear-gradient(135deg,var(--maj),var(--saf));display:grid;place-items:center;font:800 28px Sora}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:#ffffff12;color:var(--mute);white-space:nowrap}
+.pill.ok{background:#25d39b22;color:var(--ok)}.pill.no{background:#ff5a7422;color:var(--bad)}.pill.wait{background:#ffb21e22;color:var(--saf)}.pill.sky{background:#3cc3ff22;color:var(--sky)}
+.av{width:72px;height:72px;border-radius:22px;object-fit:cover;background:linear-gradient(135deg,var(--maj),#20c9a6);display:grid;place-items:center;font:800 26px Sora}
+.cvslot{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:18px;background:#0b1121;border:1px solid var(--line);margin-top:10px}
+.mail-to{font-weight:700;font-size:16px;overflow-wrap:anywhere;margin:8px 0 4px}
 details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
+</style>
 </style>
 <header>
   <div class="logo">H</div>
   <div><h1>Hind Income Agent</h1><small><span class="dot" id="dbdot"></span><span id="dbtxt">Connecting to database…</span></small></div>
-  <button class="btn sm red" id="kill" type="button">Pause all email</button>
 </header>
 <main>
 
 <section class="view" id="v-dashboard">
+  <h2 class="title" id="hello">Bonjour Hind</h2>
+  <p class="sub" id="today"></p>
   <div class="card hero">
-    <span>Money actually received</span>
-    <div class="big" id="k-earned">—</div>
-    <p id="k-month">This month: —</p>
+    <div class="hero-row">
+      <svg class="ring" id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <div><div class="big" id="wk-n">0</div><p id="wk-goal">applications sent this week</p><p id="wk-rep" style="font-size:14px"></p></div>
+    </div>
   </div>
+  <div class="sec-h"><h3>What to do now</h3></div>
+  <div id="todo"></div>
+  <div class="sec-h"><h3>Your numbers</h3></div>
   <div class="grid" id="kpis"></div>
   <div class="card" style="margin-top:14px">
-    <h3>Received per month</h3>
-    <p class="note">Only payments you marked as received. Estimates never appear here.</p>
+    <div class="row" style="justify-content:space-between"><h3>Money received</h3><a class="chip" href="#income">Open</a></div>
+    <div style="font:800 30px Sora;margin-top:8px" id="k-earned">0</div>
+    <p class="note" id="k-month" style="margin:2px 0 0"></p>
     <div class="bars" id="mbars"></div>
   </div>
-  <div class="card"><h3>Agent activity</h3><div id="dlog"></div></div>
+  <div class="card"><h3>Latest activity</h3><div id="dlog"></div></div>
 </section>
 
 <section class="view" id="v-jobs">
-  <h2 class="title">Job opportunities</h2>
+  <div class="seg" data-group="find"></div>
+  <h2 class="title">Jobs</h2>
   <p class="sub">Real openings with their source link and date found. Score = match with your CV.</p>
-  <div class="row" id="jobf"></div>
+  <div class="chips" id="jobf"></div>
   <div id="jobl" style="margin-top:12px"></div>
   <button class="btn ghost" type="button" data-add="job">+ Add a job I found</button>
 </section>
 
 <section class="view" id="v-clients">
-  <h2 class="title">Potential clients</h2>
+  <div class="seg" data-group="find"></div>
+  <h2 class="title">Clients</h2>
   <p class="sub">Companies that may need CAD, documentation or written content. Contact only through their public business address.</p>
   <div id="clil"></div>
   <button class="btn ghost" type="button" data-add="client">+ Add a client lead</button>
 </section>
 
 <section class="view" id="v-freelance">
-  <h2 class="title">Freelance projects</h2>
+  <div class="seg" data-group="find"></div>
+  <h2 class="title">Freelance</h2>
   <p class="sub">Paid projects with expected payment, platform fee, hours and net profit.</p>
-  <div class="row" id="frf"></div>
+  <div class="chips" id="frf"></div>
   <div id="frl" style="margin-top:12px"></div>
   <button class="btn ghost" type="button" data-add="freelance">+ Add a project</button>
 </section>
 
 <section class="view" id="v-contacts">
+  <div class="seg" data-group="find"></div>
   <h2 class="title">Emails found</h2>
   <p class="sub">Every company email the search found, with its source. You decide: send your CV, or don't.</p>
-  <div class="grid" id="ctk"></div>
-  <div class="row" id="ctf" style="margin-top:12px"></div>
+  <div class="grid mini" id="ctk"></div><p class="note" id="ctk2" style="margin:8px 2px 0"></p>
+  <div class="chips" id="ctf" style="margin-top:14px"></div>
   <div id="ctl" style="margin-top:12px"></div>
 </section>
 
 <section class="view" id="v-studio">
-  <h2 class="title">AI work studio</h2>
+  <div class="seg" data-group="me"></div>
+  <h2 class="title">Write</h2>
   <p class="sub">Write cover letters, proposals, articles, descriptions and translations from your real profile. You check it, then deliver.</p>
   <div class="card">
     <div class="two">
@@ -317,15 +348,15 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 </section>
 
 <section class="view" id="v-email">
-  <h2 class="title">Email center</h2>
-  <p class="sub">Every message waits here until you approve it. Approve a message, then send it from your own Gmail with your CV attached — or save it as a Gmail draft.</p>
+  <div class="row" style="justify-content:space-between;margin-top:6px"><h2 class="title" style="margin:0">Send</h2><button class="btn sm red" id="kill" type="button">Pause all email</button></div>
+  <p class="sub" style="margin-top:6px">1. Read each message · 2. Approve · 3. Send from your Gmail with the CV in the same language.</p>
   <div class="card" id="gm"></div>
-  <div class="row" id="emf"></div>
+  <div class="chips" id="emf"></div>
   <div id="eml" style="margin-top:12px"></div>
 </section>
 
 <section class="view" id="v-income">
-  <h2 class="title">Income &amp; analytics</h2>
+  <h2 class="title">Money</h2>
   <p class="sub">Received money, pending invoices and expenses you record. Estimates are kept apart.</p>
   <div class="grid" id="ikpi"></div>
   <div class="card" style="margin-top:14px"><h3>Last 14 days received</h3><div class="bars" id="dbars"></div></div>
@@ -346,14 +377,16 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 </section>
 
 <section class="view" id="v-agents">
-  <h2 class="title">AI agents control</h2>
+  <div class="seg" data-group="me"></div>
+  <h2 class="title">Agents</h2>
   <p class="sub">What each agent does, where it runs, and whether it is working right now.</p>
   <div id="agl"></div>
   <div class="card"><h3>Activity log</h3><div id="alog"></div></div>
 </section>
 
 <section class="view" id="v-profile">
-  <h2 class="title">My profile</h2>
+  <div class="seg" data-group="me"></div>
+  <h2 class="title">Profile</h2>
   <p class="sub">Your CV is the source of truth. Agents use only what is written here.</p>
   <div class="card row" style="gap:16px">
     <div id="avbox"><div class="av">HT</div></div>
@@ -374,19 +407,23 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
     <label for="p-summary">Summary</label><textarea id="p-summary" style="min-height:90px"></textarea>
     <button class="btn" id="p-save" type="button" style="margin-top:12px">Save profile</button>
   </div>
-  <div class="card"><h3>Documents</h3>
-    <p class="note">CV in PDF, certificates, portfolio. Stored privately with this app.</p>
+  <div class="card"><h3>My CVs</h3>
+    <p class="note">French messages get the French CV, English messages get the English CV — automatically.</p>
+    <div id="cvslots"></div>
+    <input type="file" accept="application/pdf" id="up-cv-fr" hidden><input type="file" accept="application/pdf" id="up-cv-en" hidden>
+    <div id="cvparse"></div>
+  </div>
+  <div class="card"><h3>Other documents</h3>
     <div class="row" style="margin:10px 0">
-      <label class="btn sm">Upload CV (PDF)<input type="file" accept="application/pdf" id="up-cv" hidden></label>
-      <label class="btn ghost sm" style="color:var(--ink)">Certificate<input type="file" accept="application/pdf,image/*" id="up-cert" hidden></label>
-      <label class="btn ghost sm" style="color:var(--ink)">Portfolio<input type="file" accept="application/pdf,image/*" id="up-port" hidden></label>
+      <label class="btn ghost sm">Certificate<input type="file" accept="application/pdf,image/*" id="up-cert" hidden></label>
+      <label class="btn ghost sm">Portfolio<input type="file" accept="application/pdf,image/*" id="up-port" hidden></label>
     </div>
     <div id="docs"></div>
-    <div id="cvparse"></div>
   </div>
 </section>
 
 <section class="view" id="v-prefs">
+  <div class="seg" data-group="me"></div>
   <h2 class="title">Settings</h2>
   <p class="sub">Rules the agents and the background worker follow.</p>
   <div class="card">
@@ -400,6 +437,7 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
       <div><label for="s-max">Max follow-ups per contact</label><input id="s-max" type="number" min="0" max="3"></div>
       <div><label for="s-cap">Daily sending cap</label><input id="s-cap" type="number" min="1" max="20"></div>
       <div><label for="s-minsal">Minimum monthly salary (EUR, 0 = any)</label><input id="s-minsal" type="number" min="0"></div>
+      <div><label for="s-goal">Weekly goal (applications)</label><input id="s-goal" type="number" min="1" max="50"></div>
     </div>
     <label for="s-regions">Regions</label><input id="s-regions">
     <label for="s-roles">Target roles</label><input id="s-roles">
@@ -421,18 +459,12 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 </main>
 
 <nav id="nav">
-  <a href="#dashboard" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Home</a>
-  <a href="#jobs" data-v="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Jobs</a>
-  <a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-  <a href="#income" data-v="income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Income</a>
-  <a href="#more" data-v="more" id="morebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</a>
+  <a href="#dashboard" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#contacts" data-n="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Find<span class="bdg" id="b-find" hidden></span></a>
+  <a href="#email" data-n="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send<span class="bdg" id="b-send" hidden></span></a>
+  <a href="#income" data-n="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v.01M18 15v.01"/></svg>Money</a>
+  <a href="#profile" data-n="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</a>
 </nav>
-<div class="sheet" id="sheet"><div>
-  <div class="menu">
-    <a href="#contacts">Emails found</a><a href="#clients">Potential clients</a><a href="#freelance">Freelance projects</a><a href="#studio">AI work studio</a>
-    <a href="#agents">Agents control</a><a href="#profile">My profile</a><a href="#prefs">Settings</a>
-  </div>
-</div></div>
 <div class="sheet" id="addsheet"><div>
   <h3 id="add-h">Add opportunity</h3>
   <div class="two">
@@ -472,21 +504,30 @@ function hydrate(){if(!PWA)return;for(const el of document.querySelectorAll('[da
 const noAI=()=>PWA?'Add your Anthropic API key in Settings to use AI':'AI is not available in this view';
 
 /* ---------- routing ---------- */
-const VIEWS=['contacts','dashboard','jobs','clients','freelance','studio','email','income','agents','profile','prefs'];
+const VIEWS=['dashboard','contacts','jobs','freelance','clients','email','income','profile','studio','agents','prefs'];
+const GROUP={find:[['contacts','Emails'],['jobs','Jobs'],['freelance','Freelance'],['clients','Clients']],me:[['profile','Profile'],['studio','Write'],['agents','Agents'],['prefs','Settings']]};
+const navOf=v=>v==='dashboard'?'home':GROUP.find.some(g=>g[0]===v)?'find':v==='email'?'send':v==='income'?'money':'me';
+const lastIn={find:'contacts',me:'profile'};
+let curView='dashboard';
 function route(){
-  let v=location.hash.slice(1);
-  if(v==='more'){$('#sheet').classList.add('on');return}
-  $('#sheet').classList.remove('on');
-  if(!VIEWS.includes(v))v='dashboard';
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='dashboard';
+  curView=v;const n=navOf(v);if(lastIn[n])lastIn[n]=v;
   for(const s of document.querySelectorAll('section.view'))s.classList.toggle('on',s.id==='v-'+v);
-  const navv=['dashboard','jobs','email','income'].includes(v)?v:'more';
-  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.dataset.v===navv);
-  window.scrollTo(0,0);
+  for(const a of document.querySelectorAll('nav a')){a.classList.toggle('on',a.dataset.n===n);if(lastIn[a.dataset.n])a.setAttribute('href','#'+lastIn[a.dataset.n])}
+  renderSeg();window.scrollTo(0,0);
+}
+function renderSeg(){
+  const cnt={contacts:()=>S.opps.filter(o=>/@/.test(o.contact||'')&&ctStatus(o).st==='new').length,jobs:()=>S.opps.filter(o=>o.kind==='job'&&(!o.status||o.status==='new')).length,
+    freelance:()=>S.opps.filter(o=>(o.kind==='freelance'||o.kind==='translation')&&(!o.status||o.status==='new')).length,clients:()=>S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&o.status!=='dismissed').length};
+  for(const el of document.querySelectorAll('.seg[data-group]')){
+    el.innerHTML=GROUP[el.dataset.group].map(([v,l])=>{const c=cnt[v]?cnt[v]():0;return `<a href="#${v}" class="${v===curView?'on':''}">${l}${c?`<span>${c}</span>`:''}</a>`}).join('');
+  }
 }
 addEventListener('hashchange',route);
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){$('#sheet').classList.remove('on');history.back()}});
-$('#morebtn').addEventListener('click',e=>{e.preventDefault();$('#sheet').classList.add('on')});
-for(const a of document.querySelectorAll('#sheet a'))a.addEventListener('click',()=>$('#sheet').classList.remove('on'));
+/* no pinch / double-tap zoom */
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});
+let lastTap=0;document.addEventListener('touchend',e=>{const t=Date.now();if(t-lastTap<300&&!e.target.closest('input,textarea,select'))e.preventDefault();lastTap=t},{passive:false});
 
 /* ---------- helpers ---------- */
 const set=()=>Object.assign({},DEF_SET,S.settings||{},{agents:Object.assign({},DEF_SET.agents,(S.settings||{}).agents||{})});
@@ -508,23 +549,51 @@ async function write(path,data,merge=true){
 async function log(agent,msg){try{const id=uid();await write('logs/'+id,{id,t:new Date().toISOString(),agent,msg,src:'app'},false)}catch{}}
 
 /* ---------- DASHBOARD ---------- */
+const ICON={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'};
+function cvFor(lang){const by=t=>[...S.docs].filter(d=>d.type===t).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];const exact=by('cv-'+lang);const any=exact||by('cv')||by('cv-'+(lang==='fr'?'en':'fr'));return{doc:any,exact:!!exact}}
 function renderDash(){
+  const p=S.profile||{},s=set();const h=new Date().getHours();
+  $('#hello').textContent=(h<18?'Bonjour ':'Bonsoir ')+String(p.name||'Hind').split(' ')[0];
+  $('#today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const wk=Date.now()-7*864e5,sentW=S.outbox.filter(o=>['sent','replied'].includes(o.status)&&Date.parse(o.sentAt||0)>=wk).length;
+  const goal=s.weeklyGoal||10,pct=Math.min(1,sentW/goal),C=2*Math.PI*42;
+  $('#ring').innerHTML=`<circle cx="50" cy="50" r="42" fill="none" stroke="#ffffff30" stroke-width="10"/>${pct>0?'':'<!--'}<circle cx="50" cy="50" r="42" fill="none" stroke="#ffd166" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>${pct>0?'':'-->'}<text x="50" y="56" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800" font-size="20">${Math.round(pct*100)}%</text>`;
+  $('#wk-n').textContent=sentW;$('#wk-goal').textContent=`applications sent this week · goal ${goal}`;
+  const repW=S.outbox.filter(o=>o.status==='replied'&&Date.parse(o.repliedAt||o.sentAt||0)>=wk).length;
+  $('#wk-rep').textContent=repW?`${repW} compan${repW>1?'ies':'y'} replied this week`:'Replies show here as soon as a company answers';
+  const contacts=S.opps.filter(o=>/@/.test(o.contact||''));
+  const toDecide=contacts.filter(o=>ctStatus(o).st==='new').length;
+  const drafts=S.outbox.filter(o=>o.status==='draft').length,ready=S.outbox.filter(o=>o.status==='approved'&&o.to).length;
+  const replies=S.outbox.filter(o=>o.status==='replied'&&!o.seen).length;
+  const strong=S.opps.filter(o=>o.kind==='job'&&(!o.status||o.status==='new')&&(o.score||0)>=70).length;
+  const T=[];
+  if(!p.email||!p.phone)T.push(['c-bad','user','Complete your profile','Email and phone go at the bottom of every message','#profile']);
+  if(!cvFor('fr').exact)T.push(['c-bad','file','Add your French CV','Sent with French messages','#profile']);
+  if(!cvFor('en').exact)T.push(['c-bad','file','Add your English CV','Sent with English messages','#profile']);
+  if(PWA&&S.gmail!=='ok')T.push(['c-saf','link','Connect Google','Needed to send from your Gmail (lasts 1 hour)','#prefs']);
+  if(replies)T.push(['c-ok','chat',`${replies} repl${replies>1?'ies':'y'} from companies`,'Read and answer them in Gmail','#email','replied']);
+  if(ready)T.push(['c-ok','send',`${ready} message${ready>1?'s':''} ready to send`,'Approved — one tap to send with your CV','#email','approved']);
+  if(drafts)T.push(['c-maj','mail',`${drafts} message${drafts>1?'s':''} to read and approve`,'Check the text before it goes out','#email','draft']);
+  if(toDecide)T.push(['c-sky','mail',`${toDecide} company email${toDecide>1?'s':''} found`,'Decide: send your CV or not','#contacts']);
+  if(strong)T.push(['c-saf','star',`${strong} strong job match${strong>1?'es':''}`,'Score 70% or more','#jobs']);
+  if(!T.length)T.push(['c-ok','ok','All done for now','New emails and jobs arrive every day','#contacts']);
+  $('#todo').innerHTML=T.map(([c,i,t,d,h,em])=>`<a class="todo" href="${h}" ${em?`data-em="${em}"`:''}><span class="ic ${c}">${ICON[i]}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go">›</span></a>`).join('');
+  const sentAll=S.outbox.filter(o=>['sent','replied'].includes(o.status)).length;
+  const K=[['k-sky','Emails found',contacts.length,'#contacts'],['k-maj','Jobs found',S.opps.filter(o=>o.kind==='job').length,'#jobs'],['k-ok','Applications sent',sentAll,'#email'],['k-saf','Replies',S.outbox.filter(o=>o.status==='replied').length,'#email']];
+  $('#kpis').innerHTML=K.map(([c,l,v,h])=>`<a class="kpi ${c}" href="${h}"><span>${esc(l)}</span><b>${esc(v)}</b></a>`).join('');
   $('#k-earned').textContent=totals('received');
   const m=today().slice(0,7);
   $('#k-month').textContent='This month: '+totals('received',i=>String(i.date||'').startsWith(m))+' · Pending: '+totals('pending');
-  const sent=S.outbox.filter(o=>['sent','replied'].includes(o.status));
-  const K=[
-    ['Opportunities found',S.opps.length],
-    ['Company emails found',S.opps.filter(o=>/@/.test(o.contact||'')).length],
-    ['Jobs applied',sent.filter(o=>o.kind==='job').length+S.opps.filter(o=>o.kind==='job'&&o.status==='applied'&&!S.outbox.some(x=>x.oppId===o.id&&['sent','replied'].includes(x.status))).length],
-    ['Clients contacted',sent.filter(o=>o.kind!=='job').length],
-    ['Replies received',S.outbox.filter(o=>o.status==='replied').length],
-    ['Projects completed',S.opps.filter(o=>o.status==='completed').length],
-    ['Awaiting your approval',S.outbox.filter(o=>o.status==='draft').length],
-  ];
-  $('#kpis').innerHTML=K.map(([l,v])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
   bars('#mbars',monthsBack(6));
-  $('#dlog').innerHTML=logsHtml(6);
+  $('#dlog').innerHTML=logsHtml(5);
+  const bf=$('#b-find'),bs=$('#b-send');bf.hidden=!toDecide;bf.textContent=toDecide;const ns=drafts+ready;bs.hidden=!ns;bs.textContent=ns;
 }
 function monthsBack(n){
   const out=[];const d=new Date();
@@ -582,6 +651,7 @@ function renderOpps(){
   for(const id of ['#st-opp','#in-opp']){const el=$(id);const v=el.value;el.innerHTML=opts;el.value=v}
 }
 document.addEventListener('click',async e=>{
+  const emk=e.target.closest('[data-em]');if(emk){fState.em=emk.dataset.em;if(emk.dataset.em==='replied')for(const o of S.outbox.filter(x=>x.status==='replied'&&!x.seen))write('outbox/'+o.id,{seen:true}).catch(()=>{})}
   const f=e.target.closest('[data-f]');
   if(f){fState[f.dataset.f]=f.dataset.k;render();return}
   const b=e.target.closest('[data-act]');if(!b)return;
@@ -621,7 +691,8 @@ function renderContacts(){
   const withSt=rows.map(o=>Object.assign({o},ctStatus(o)));
   const cnt=k=>withSt.filter(r=>k==='all'?true:k==='todo'?r.st==='new':k==='done'?['sent','replied'].includes(r.st):r.st===k).length;
   const countries=new Set(rows.map(o=>String(o.location||'').split(',').pop().trim()).filter(Boolean));
-  $('#ctk').innerHTML=[['Emails found',rows.length],['Not contacted yet',cnt('todo')],['Sent with CV',cnt('done')],['Replies',cnt('replied')],['Countries',countries.size]].map(([l,v])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
+  $('#ctk').innerHTML=[['k-sky','Found',rows.length],['k-saf','To decide',cnt('todo')],['k-ok','Sent',cnt('done')]].map(([c,l,v])=>`<div class="kpi ${c}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
+  $('#ctk2').textContent=`${cnt('replied')} repl${cnt('replied')===1?'y':'ies'} · ${countries.size} countr${countries.size===1?'y':'ies'}: ${[...countries].slice(0,8).join(', ')}`;
   const f=[['todo','To decide'],['draft','Prepared'],['done','Sent'],['replied','Replies'],['no','Not sending'],['all','All']];
   fState.ct=fState.ct||'todo';
   $('#ctf').innerHTML=f.map(([k,l])=>`<button type="button" class="chip ${fState.ct===k?'on':''}" data-f="ct" data-k="${k}">${l} (${cnt(k)})</button>`).join('');
@@ -765,7 +836,7 @@ function renderEmail(){
   const s=set();
   $('#kill').textContent=s.paused?'Email paused — resume':'Pause all email';
   $('#kill').className='btn sm '+(s.paused?'saf':'red');
-  const f=[['draft','To approve'],['approved','Approved'],['sent','Sent'],['replied','Replies'],['skipped','Skipped']];
+  const f=[['draft','1 · Read & approve'],['approved','2 · Ready to send'],['sent','Sent'],['replied','Replies'],['skipped','Skipped']];
   $('#emf').innerHTML=f.map(([k,l])=>`<button type="button" class="chip ${fState.em===k?'on':''}" data-f="em" data-k="${k}">${l} (${S.outbox.filter(o=>o.status===k).length})</button>`).join('');
   const list=S.outbox.filter(o=>o.status===fState.em).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
   const left=Math.max(0,s.dailyCap-sentToday());
@@ -776,7 +847,7 @@ function renderEmail(){
     <div class="row" style="justify-content:space-between"><b>${esc(op.title||o.subject||'Message')}</b>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
     <div class="meta">${esc(op.org||'')} · ${esc(o.kind||'')} · created ${esc(fmtD(o.created))}${o.sentAt?' · sent '+esc(fmtD(o.sentAt)):''}${o.followups?' · follow-ups '+esc(o.followups):''}</div>
     ${!o.to&&au?`<div class="warn">No public email for this opening — apply on the company site: <a href="${esc(au)}" target="_blank" rel="noopener">open application page</a>. Use the text below as your cover letter.</div>`:''}
-    ${o.attachCv?`<div class="note">Attach: ${S.docs.find(d=>d.type==='cv')?esc(S.docs.find(d=>d.type==='cv').name):'<span style="color:var(--bad)">no CV uploaded yet</span>'}</div>`:''}
+    ${o.attachCv?(()=>{const L=msgLang(o),c=cvFor(L);return `<div class="row" style="margin-top:6px"><span class="pill sky">${L==='fr'?'Français':'English'}</span><span class="note">CV attached: ${c.doc?esc(c.doc.name):'<b style="color:var(--bad)">none — add your CV in Me → Profile</b>'}${c.doc&&!c.exact?` <b style="color:var(--saf)">(no ${L==='fr'?'French':'English'} CV yet — this one will be used)</b>`:''}</span></div>`})():''}
     <label>To</label><input data-k="to" value="${esc(o.to)}" ${o.status!=='draft'?'readonly':''}>
     <label>Subject</label><input data-k="subject" value="${esc(o.subject)}" ${o.status!=='draft'?'readonly':''}>
     <label>Message</label><textarea data-k="body" style="min-height:200px" ${o.status!=='draft'?'readonly':''}>${esc(o.body)}</textarea>
@@ -803,8 +874,9 @@ async function checkGmail(){
   try{const r=await mcp.listTools('Gmail');const s=(r.servers||[])[0];S.gmail=s&&s.tools&&s.tools.length&&s.authStatus!=='needs_reauth'?'ok':'no'}catch{S.gmail='no'}
   render();
 }
-async function cvAttachment(mcp){
-  const cv=[...S.docs].filter(d=>d.type==='cv').sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];
+function msgLang(o){const t=(o.subject||'')+' '+(o.body||'');return /\b(Madame|Monsieur|Bonjour|Cordialement|candidature|Je vous|ravie)\b/.test(t)?'fr':'en'}
+async function cvAttachment(mcp,lang){
+  const cv=cvFor(lang||'en').doc;
   if(!cv)return null;
   const blob=await getFile(cv.assetId);if(!blob)return null;
   let fileArgs=false;try{fileArgs=!!(await mcp.listTools()).fileArgs}catch{}
@@ -824,7 +896,7 @@ async function gmailDraft(o,btn,send){
   btn.disabled=true;const old=btn.textContent;btn.textContent=send?'Sending…':'Creating…';
   try{
     const input={to:[o.to],subject:o.subject,body:o.body};
-    if(o.attachCv){const a=await cvAttachment(mcp);if(a)input.attachments=[a];else if(send){toast('Upload your CV in My profile first');return}}
+    if(o.attachCv){const L=msgLang(o),a=await cvAttachment(mcp,L);if(a)input.attachments=[a];else if(send){toast('Upload your CV in Me → Profile first');return}}
     const r=await mcp.callTool('Gmail',send?'send_message':'create_draft',input);
     const p=r.payload||{};
     if(send){await write('outbox/'+o.id,{status:'sent',sentAt:new Date().toISOString(),gmailId:p.id||'',threadId:p.threadId||'',viewUrl:p.viewUrl||''});
@@ -942,7 +1014,9 @@ function renderProfile(){
   $('#pline').textContent=[p.experience,p.company,p.location].filter(Boolean).join(' · ');
   const ph=S.docs.find(d=>d.type==='photo');
   $('#avbox').innerHTML=ph?`<img class="av" alt="Profile photo" ${fileAttr(ph.assetId)} src="${fileSrc(ph.assetId)}">`:'<div class="av">HT</div>';
-  $('#docs').innerHTML=S.docs.filter(d=>d.type!=='photo').length?S.docs.filter(d=>d.type!=='photo').map(d=>`<div class="log"><span class="pill">${esc(d.type)}</span> <a ${fileAttr(d.assetId)} href="${fileSrc(d.assetId)||'#'}" target="_blank" rel="noopener">${esc(d.name)}</a> <span class="meta">${esc(fmtD(d.at))}</span></div>`).join(''):'<div class="empty">No documents yet. Upload your CV so the agents can work from it.</div>';
+  $('#cvslots').innerHTML=[['fr','French CV','Français'],['en','English CV','English']].map(([L,t,l])=>{const c=cvFor(L),d=c.exact?c.doc:null;
+    return `<div class="cvslot"><span class="ic ${d?'c-ok':'c-bad'}">${d?ICON.ok:ICON.file}</span><span><b>${t}</b><div class="note">${d?esc(d.name)+' · '+esc(fmtD(d.at)):'Not added yet'}</div></span><label class="btn sm ${d?'ghost':''}" for="up-cv-${L}">${d?'Replace':'Add PDF'}</label></div>`}).join('');
+  $('#docs').innerHTML=S.docs.filter(d=>!/^cv|photo/.test(d.type)).length?S.docs.filter(d=>!/^cv|photo/.test(d.type)).map(d=>`<div class="log"><span class="pill">${esc(d.type)}</span> <a ${fileAttr(d.assetId)} href="${fileSrc(d.assetId)||'#'}" target="_blank" rel="noopener">${esc(d.name)}</a> <span class="meta">${esc(fmtD(d.at))}</span></div>`).join(''):'<p class="note">No certificates or portfolio yet.</p>';
   hydrate();
 }
 $('#p-save').addEventListener('click',async()=>{
@@ -977,10 +1051,11 @@ function parseCV(t){
   const langs=LANGS.filter(([,rx])=>rx.test(t)).map(([n])=>{const i=t.search(LANGS.find(l=>l[0]===n)[1]);const near=t.slice(i,i+40);const lv=(near.match(/\b(natif|native|maternelle|courant|fluent|bilingue|[ABC][12]|interm[eé]diaire|interm?ediate|basic|notions)\b/i)||[''])[0];return n+(lv?' '+lv:'')});
   return{email,phone,skills:skills.filter(s=>s!=='NX'||!skills.includes('Siemens NX')),languages:langs.join(', '),name:'',location:'',experience:'',company:'',summary:''};
 }
-$('#up-cv').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;
+for(const L of ['fr','en'])$('#up-cv-'+L).addEventListener('change',e=>cvUpload(e,L));
+async function cvUpload(e,L){
+  const f=e.target.files[0];if(!f)return;e.target.value='';
   const box=$('#cvparse');box.innerHTML='<p class="note">Uploading and reading your CV…</p>';
-  await upload(f,'cv');
+  await upload(f,'cv-'+L);
   let text='';try{text=await pdfText(f)}catch{}
   if(!text){box.innerHTML='<div class="warn">The PDF text could not be read (it may be a scanned image). Paste your CV text into the Summary field instead.</div>';return}
   await write('profile/main',{cvText:text.slice(0,20000),cvFile:f.name});
@@ -991,17 +1066,17 @@ $('#up-cv').addEventListener('change',async e=>{
     $('#cvapply').onclick=async()=>{const d={};for(const k of['name','email','phone','location','experience','company','languages','summary'])if(r[k])d[k]=String(r[k]);if(Array.isArray(r.skills)&&r.skills.length)d.skills=sample?r.skills.map(String):[...new Set([...((S.profile||{}).skills||[]),...r.skills.map(String)])];
       await write('profile/main',d);pDirty=false;box.innerHTML='';log('Profile','Profile updated from CV');toast('Profile updated from CV')};
   }catch(err){box.innerHTML='<div class="warn">CV saved, but extraction failed: '+esc(err.message||err.code)+'</div>'}
-});
+}
 
 /* ---------- SETTINGS ---------- */
-let sDirty=false;for(const id of['s-mode','s-th','s-fu','s-max','s-cap','s-minsal','s-regions','s-roles','s-remote'])$('#'+id).addEventListener('input',()=>sDirty=true);
+let sDirty=false;for(const id of['s-mode','s-th','s-fu','s-max','s-cap','s-minsal','s-regions','s-roles','s-remote','s-goal'])$('#'+id).addEventListener('input',()=>sDirty=true);
 function renderPrefs(){
   if(sDirty)return;const s=set();
-  $('#s-mode').value=s.mode;$('#s-th').value=s.threshold;$('#s-fu').value=s.followDays;$('#s-max').value=s.maxFollow;$('#s-cap').value=s.dailyCap;$('#s-minsal').value=s.minSalary;$('#s-regions').value=s.regions;$('#s-roles').value=s.roles;$('#s-remote').checked=!!s.remote;
+  $('#s-mode').value=s.mode;$('#s-th').value=s.threshold;$('#s-fu').value=s.followDays;$('#s-max').value=s.maxFollow;$('#s-cap').value=s.dailyCap;$('#s-minsal').value=s.minSalary;$('#s-regions').value=s.regions;$('#s-roles').value=s.roles;$('#s-remote').checked=!!s.remote;$('#s-goal').value=s.weeklyGoal||10;
 }
 $('#s-save').addEventListener('click',async()=>{
   const th=Math.min(100,Math.max(50,+$('#s-th').value||85));
-  await write('settings/main',{mode:$('#s-mode').value,threshold:th,followDays:+$('#s-fu').value||5,maxFollow:Math.min(3,+$('#s-max').value||0),dailyCap:Math.min(20,Math.max(1,+$('#s-cap').value||10)),minSalary:+$('#s-minsal').value||0,regions:$('#s-regions').value,roles:$('#s-roles').value,remote:$('#s-remote').checked});
+  await write('settings/main',{mode:$('#s-mode').value,threshold:th,followDays:+$('#s-fu').value||5,maxFollow:Math.min(3,+$('#s-max').value||0),dailyCap:Math.min(20,Math.max(1,+$('#s-cap').value||10)),minSalary:+$('#s-minsal').value||0,regions:$('#s-regions').value,roles:$('#s-roles').value,remote:$('#s-remote').checked,weeklyGoal:Math.min(50,Math.max(1,+$('#s-goal').value||10))});
   sDirty=false;log('Control center','Settings updated');toast('Settings saved');
 });
 const backupObj=()=>({app:'hind-income-agent',exported:new Date().toISOString(),profile:S.profile,settings:S.settings,opps:S.opps,outbox:S.outbox,income:S.income,docs:S.docs,logs:S.logs.slice(0,200)});
@@ -1072,7 +1147,7 @@ if(PWA){
 }
 
 /* ---------- RENDER + BOOT ---------- */
-function render(){renderContacts();renderDash();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
+function render(){renderContacts();renderDash();renderSeg();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
 route();render();
 (async()=>{
   const timer=setTimeout(()=>{$('#dbtxt').textContent='Database is slow to answer…'},10000);

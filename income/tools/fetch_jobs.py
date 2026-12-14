@@ -148,8 +148,13 @@ def remotive():
 
 
 def arbeitnow():
-    for base, page in [("https://www.arbeitnow.com", p) for p in (1, 2, 3, 4)] + [("https://www.arbeitnow.co.uk", p) for p in (1, 2)]:
-        j = get(f"{base}/api/job-board-api?page={page}")
+    boards = [("https://www.arbeitnow.com", p) for p in (1, 2, 3, 4, 5)] + [("https://www.arbeitnow.co.uk", p) for p in (1, 2)] + \
+             [(f"https://www.arbeitnow.{tld}", 1) for tld in ("fr", "nl", "ch")]
+    for base, page in boards:
+        try:
+            j = get(f"{base}/api/job-board-api?page={page}")
+        except Exception:  # noqa: BLE001  (one country board down must not stop the others)
+            continue
         for x in j.get("data", []):
             body = f"{' '.join(x.get('tags') or [])} {x.get('description', '')}"
             yield job("Arbeitnow", x.get("slug"), x.get("title"), x.get("company_name"), x.get("location"), x.get("remote"),
@@ -192,7 +197,7 @@ FREELANCE_QUERIES = ["catia", "siemens nx", "cad drawing", "solidworks drawing",
 def freelancer():
     seen = set()
     for q in FREELANCE_QUERIES:
-        qs = urllib.parse.urlencode({"query": q, "limit": 20, "full_description": "true", "job_details": "true", "compact": "true", "jobs": "true"})
+        qs = urllib.parse.urlencode({"query": q, "limit": 30, "full_description": "true", "job_details": "true", "compact": "true", "jobs": "true"})
         j = get(f"https://www.freelancer.com/api/projects/0.1/projects/active/?{qs}")
         for p in (j.get("result") or {}).get("projects", []):
             pid = p.get("id")
