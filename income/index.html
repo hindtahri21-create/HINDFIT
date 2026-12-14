@@ -127,6 +127,21 @@ window.HIA_PWA=true;
     return h+'Content-Type: multipart/mixed; boundary="'+B+'"\r\n\r\n--'+B+'\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n'+body+
       '\r\n--'+B+'\r\nContent-Type: '+(att.mimeType||'application/pdf')+'; name="'+fn+'"\r\nContent-Disposition: attachment; filename="'+fn+'"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap(data)+'\r\n--'+B+'--';
   }
+  /* read-only: your own sent applications and whether a company answered */
+  window.HIA_gmailSent=async(query,max)=>{
+    const me=((await g('profile')).emailAddress||'').toLowerCase();
+    const q=new URLSearchParams({q:query,maxResults:String(max||60)});const list=(await g('messages?'+q)).messages||[];
+    const out=[],threads={};
+    for(const m of list){
+      const mm=await g('messages/'+m.id+'?format=metadata&metadataHeaders=To&metadataHeaders=Subject&metadataHeaders=Date');
+      const h=n=>((mm.payload&&mm.payload.headers)||[]).find(x=>x.name.toLowerCase()===n);
+      if(!(m.threadId in threads)){const t=await g('threads/'+m.threadId+'?format=metadata&metadataHeaders=From');
+        threads[m.threadId]=(t.messages||[]).some(x=>{const f=((x.payload&&x.payload.headers)||[]).find(y=>y.name.toLowerCase()==='from');return f&&!String(f.value).toLowerCase().includes(me)&&+x.internalDate>+mm.internalDate})}
+      out.push({id:m.id,threadId:m.threadId,to:((h('to')||{}).value||'').replace(/.*<([^>]+)>.*/,'$1').split(',')[0].trim(),subject:(h('subject')||{}).value||'',
+        date:new Date(+mm.internalDate).toISOString(),snippet:mm.snippet||'',replied:threads[m.threadId]});
+    }
+    return out;
+  };
   const TOOLS=[{name:'create_draft',description:''},{name:'send_message',description:''},{name:'search_threads',description:''}];
   const mcp={
     async listTools(){return{servers:get('hia-gclient')?[{server:'Gmail',authStatus:live()?'connected':'unknown',tools:TOOLS}]:[],fileArgs:true}},
@@ -702,7 +717,7 @@ function renderEmail(){
     :fState.em==='approved'&&list.filter(o=>o.to).length?`<div class="card row" style="justify-content:space-between"><span class="note">Daily limit left today: ${left} of ${s.dailyCap}. Sends one by one from your Gmail with your CV.</span><button class="btn saf sm" id="bulk-send" type="button" ${left?'':'disabled'}>Send approved (${Math.min(left,list.filter(o=>o.to).length)})</button></div>`:'';
   $('#eml').innerHTML=bulk+(list.length?list.map(o=>{const op=S.opps.find(x=>x.id===o.oppId)||{};const au=safeUrl(o.applyUrl);
     return `<div class="card" data-id="${esc(o.id)}">
-    <div class="row" style="justify-content:space-between"><b>${esc(op.title||'Message')}</b>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
+    <div class="row" style="justify-content:space-between"><b>${esc(op.title||o.subject||'Message')}</b>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
     <div class="meta">${esc(op.org||'')} · ${esc(o.kind||'')} · created ${esc(fmtD(o.created))}${o.sentAt?' · sent '+esc(fmtD(o.sentAt)):''}${o.followups?' · follow-ups '+esc(o.followups):''}</div>
     ${!o.to&&au?`<div class="warn">No public email for this opening — apply on the company site: <a href="${esc(au)}" target="_blank" rel="noopener">open application page</a>. Use the text below as your cover letter.</div>`:''}
     ${o.attachCv?`<div class="note">Attach: ${S.docs.find(d=>d.type==='cv')?esc(S.docs.find(d=>d.type==='cv').name):'<span style="color:var(--bad)">no CV uploaded yet</span>'}</div>`:''}
@@ -723,8 +738,8 @@ function renderEmail(){
   const bs=$('#bulk-send');if(bs)bs.onclick=()=>bulkSend(list.filter(o=>o.to),bs);
   $('#gm').innerHTML=`<div class="row" style="justify-content:space-between"><b>Gmail</b><span class="pill ${S.gmail==='ok'?'ok':S.gmail==='no'?'no':'wait'}">${S.gmail==='ok'?'Connected':S.gmail==='no'?'Not connected':'Not checked'}</span></div>
    <p class="note">${PWA?(S.gmail==='ok'?'Signed in with Google for this hour. Your password is never seen or stored.':'Tap Connect Google (Settings) to send with your CV attached, or use “Open in Gmail app”.'):S.gmail==='no'?'Connect the Gmail connector in Claude (Settings → Connectors), then reopen this app.':'Uses Google OAuth through Claude. Your Gmail password is never seen or stored.'} Sending mode: <b>${s.mode==='auto'?'auto-drafts in Gmail ≥ '+esc(s.threshold)+'%':'you approve each message'}</b> · cap ${esc(s.dailyCap)}/day · follow-up after ${esc(s.followDays)} days${s.paused?' · <b style="color:var(--bad)">PAUSED</b>':''}</p>
-   <div class="row"><button class="btn sm ghost" id="gmcheck" type="button">Check Gmail connection</button><button class="btn sm ghost" id="gmrep" type="button">Check for replies</button></div>`;
-  $('#gmcheck').onclick=PWA?gConnect:checkGmail;if(PWA)$('#gmcheck').textContent='Connect Google';$('#gmrep').onclick=e=>checkReplies(e.currentTarget);
+   <div class="row"><button class="btn sm ghost" id="gmcheck" type="button">Check Gmail connection</button><button class="btn sm ghost" id="gmrep" type="button">Check for replies</button>${PWA?'<button class="btn sm ghost" id="gmimp" type="button">Import sent applications</button>':''}</div>`;
+  $('#gmcheck').onclick=PWA?gConnect:checkGmail;if(PWA)$('#gmcheck').textContent='Connect Google';$('#gmrep').onclick=e=>checkReplies(e.currentTarget);if($('#gmimp'))$('#gmimp').onclick=e=>importGmail(e.currentTarget);
 }
 async function checkGmail(){
   const mcp=await claude.use('mcp');
@@ -961,8 +976,25 @@ $('#rs-go').addEventListener('click',async()=>{
     $('#rs').value='';toast('Backup restored');log('Control center','Backup restored');
   }catch{}
 });
+async function importGmail(btn){
+  if(!PWA||!window.HIA_gmailSent)return;
+  if(btn)btn.disabled=true;
+  try{
+    const rows=await window.HIA_gmailSent('in:sent newer_than:365d has:attachment -subject:(re OR fwd OR tr) (candidature OR application OR cv OR resume OR concepteur OR designer OR CAO OR CAD OR engineer OR ingénieur)',60);
+    let added=0,upd=0;
+    for(const r of rows){
+      const ex=S.outbox.find(x=>x.gmailId===r.id||(x.threadId&&x.threadId===r.threadId&&x.status!=='draft'));
+      if(ex){if(r.replied&&ex.status==='sent'){await write('outbox/'+ex.id,{status:'replied',repliedAt:new Date().toISOString()});upd++}continue}
+      const id='gm-'+r.id;
+      await write('outbox/'+id,{id,kind:'job',to:r.to,subject:r.subject,body:r.snippet,status:r.replied?'replied':'sent',sentAt:r.date,created:r.date,gmailId:r.id,threadId:r.threadId,
+        viewUrl:'https://mail.google.com/mail/u/0/#all/'+r.threadId,followups:0,source:'gmail'},false);added++;
+    }
+    log('Email manager',`Gmail sync: ${added} sent application${added===1?'':'s'} imported, ${upd} new repl${upd===1?'y':'ies'}`);
+    toast(added||upd?`Imported ${added} from Gmail${upd?` · ${upd} new replies`:''}`:'Gmail sync: nothing new');
+  }catch(e){toast(e.message||'Gmail sync failed')}finally{if(btn)btn.disabled=false}
+}
 async function gConnect(){
-  try{await window.HIA_gmailConnect();S.gmail='ok';render();toast('Gmail connected for 1 hour');log('Email manager','Gmail connected')}
+  try{await window.HIA_gmailConnect();S.gmail='ok';render();toast('Google connected for 1 hour');log('Email manager','Gmail connected');importGmail()}
   catch(e){toast(e.message||'Gmail sign-in failed')}
 }
 if(PWA){
