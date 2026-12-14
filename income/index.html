@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hind Agent">
+<title>Hind AI Income Agent</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<script>
+window.HIA_PWA=true;
+(function(){
+  /* ---- local database (same calls the app makes on claude.ai) ---- */
+  const LS='hia-db';
+  let store={};try{store=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){store={}}
+  const listeners=new Set();
+  const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){throw new Error('iPhone storage is full — export a backup and delete old items')}};
+  const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+  const snapDoc=p=>({id:p.split('/').pop(),exists:Object.prototype.hasOwnProperty.call(store,p),data:()=>clone(store[p])});
+  const snapCol=n=>{const depth=n.split('/').length+1;return{docs:Object.keys(store).filter(k=>k.startsWith(n+'/')&&k.split('/').length===depth).map(snapDoc)}};
+  let queued=false;const notify=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;listeners.forEach(l=>{try{l()}catch(e){}})},0)};
+  const watch=fn=>{listeners.add(fn);setTimeout(fn,0);return()=>listeners.delete(fn)};
+  const db={
+    doc:p=>({
+      async get(){return snapDoc(p)},
+      async set(d,o){store[p]=o&&o.merge?Object.assign({},store[p]||{},clone(d)):clone(d);persist();notify()},
+      async update(d){if(!(p in store))throw new Error('not found');store[p]=Object.assign({},store[p],clone(d));persist();notify()},
+      async delete(){delete store[p];persist();notify()},
+      onSnapshot(cb){return watch(()=>cb(snapDoc(p)))}
+    }),
+    collection:n=>({onSnapshot(cb){return watch(()=>cb(snapCol(n)))},async get(){return snapCol(n)}})
+  };
+  if(!store['profile/main']){
+    store['profile/main']={name:'Hind Tahri',email:'',phone:'',location:'Morocco',experience:'About 3 years in mechanical and automotive design',company:'MICLA',
+      skills:['CATIA V5','Siemens NX','Automotive CAD Design','BIW','Plastic Trims','2D Technical Drawings','3D Modelling','Technical Documentation','Mechanical Design'],languages:'',summary:''};
+    store['settings/main']={mode:'approve',threshold:85,followDays:5,maxFollow:1,dailyCap:10,minSalary:0,paused:false,remote:true,
+      regions:'Europe, Canada, USA, UAE, Saudi Arabia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
+      agents:{job:true,client:true,freelance:true,content:true,translation:false,email:true,optimizer:true},
+      workerId:'daily',workerSchedule:'Every day at 11:23 (Casablanca time) — new finds arrive when you open the app'};
+    try{persist()}catch(e){}
+  }
+  /* new opportunities found by the daily worker, published in data/opportunities.json */
+  window.HIA_syncOpps=async()=>{
+    const r=await fetch('data/opportunities.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('sync');
+    const j=await r.json();let n=0;
+    for(const o of j.opps||[]){if(!o||!o.id||!/^https:\/\//.test(o.url||''))continue;const p='opps/'+String(o.id).replace(/\//g,'_');
+      const dup=Object.keys(store).some(k=>k.startsWith('opps/')&&store[k]&&store[k].url===o.url);
+      if(!store[p]&&!dup){store[p]=o;n++}}
+    for(const l of j.logs||[]){if(l&&l.id&&!store['logs/'+l.id])store['logs/'+l.id]=l}
+    persist();notify();return n;
+  };
+  setTimeout(()=>{window.HIA_syncOpps().catch(()=>{})},300);
+
+  /* ---- files (CV, certificates, photo) in IndexedDB ---- */
+  let dbp=null;
+  const idb=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('hia-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const tx=async(mode,fn)=>{const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+  window.HIA_getFile=id=>tx('readonly',s=>s.get(id));
+  const assets={async upload(blob){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await tx('readwrite',s=>s.put(blob,id));return{id,url:'',sizeBytes:blob.size,contentType:blob.type}}};
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+  /* ---- keys ---- */
+  const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+  window.HIA_keys=()=>({ai:get('hia-ai-key')||get('hindfit-ai-key'),g:get('hia-gclient')});
+  window.HIA_setKeys=(ai,g)=>{try{if(ai)localStorage.setItem('hia-ai-key',ai);localStorage.setItem('hia-gclient',g||'');if(g)loadGIS().catch(()=>{})}catch(e){}};
+
+  /* ---- AI through the Anthropic API (same as NAVY L21 FIT) ---- */
+  async function sample(input,opts={}){
+    const k=window.HIA_keys().ai;if(!k)throw{code:'not_granted',message:'Add your Anthropic API key in Settings.'};
+    const text=typeof input==='string'?input:input.map(m=>m.content).join('\n');
+    let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:get('hia-ai-model')||get('hindfit-ai-model')||'claude-sonnet-5-5',max_tokens:3000,messages:[{role:'user',content:text}]})})}
+    catch(e){throw{code:'offline',message:'No internet connection — AI needs to be online.'}}
+    if(r.status===429)throw{code:'rate_limited',message:'AI is busy — try again in a minute.'};
+    if(!r.ok){let m='AI request failed ('+r.status+')';try{const j=await r.json();if(j.error&&j.error.message)m=j.error.message}catch(e){}throw{code:'error',message:m}}
+    const j=await r.json(),out=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+    if(opts.onText)opts.onText({text:out,delta:out});return{text:out,truncated:j.stop_reason==='max_tokens'};
+  }
+  sample.json=async(input,opts)=>{const r=await sample(String(input)+'\n\nAnswer with the JSON only, no other text.',opts);const t=r.text;const a=t.indexOf('{'),b=t.lastIndexOf('}');
+    if(a<0||b<a)throw{code:'error',message:'AI answer was not in the expected format'};return JSON.parse(t.slice(a,b+1))};
+  sample.limits=async()=>({images:false});
+
+  /* ---- Gmail through Google sign-in (OAuth) ---- */
+  let tok='',exp=0;try{const s=JSON.parse(sessionStorage.getItem('hia-gtok')||'null');if(s&&s.exp>Date.now()){tok=s.tok;exp=s.exp}}catch(e){}
+  function loadGIS(){return window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=()=>no(new Error('Could not load Google sign-in'));document.head.appendChild(s)})}
+  if(get('hia-gclient'))loadGIS().catch(()=>{});
+  window.HIA_gmailConnect=()=>new Promise((ok,no)=>{
+    const id=get('hia-gclient');if(!id)return no(new Error('Add your Google OAuth Client ID in Settings first'));
+    if(!(window.google&&google.accounts&&google.accounts.oauth2)){loadGIS().catch(()=>{});return no(new Error('Google sign-in is still loading — tap again in a second'))}
+    const c=google.accounts.oauth2.initTokenClient({client_id:id,scope:'https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.readonly',
+      callback:r=>{if(r.error)return no(new Error('Google: '+r.error));tok=r.access_token;exp=Date.now()+((+r.expires_in||3600)-60)*1000;try{sessionStorage.setItem('hia-gtok',JSON.stringify({tok,exp}))}catch(e){}ok()},
+      error_callback:e=>no(new Error(e&&e.type==='popup_closed'?'Google sign-in was closed':'Google sign-in failed'))});
+    c.requestAccessToken();
+  });
+  const live=()=>tok&&Date.now()<exp;
+  async function g(path,opt={}){
+    if(!live())throw{code:'needs_reauth',message:'Tap "Connect Gmail" first (sign-in lasts 1 hour)'};
+    let r;try{r=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/'+path,Object.assign({},opt,{headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'}}))}catch(e){throw{code:'server_unavailable',message:'No connection to Gmail'}}
+    if(r.status===401){tok='';throw{code:'needs_reauth',message:'Gmail sign-in expired — tap "Connect Gmail" again'}}
+    if(!r.ok){let m='Gmail error '+r.status;try{m=(await r.json()).error.message||m}catch(e){}throw{code:'tool_error',message:m}}
+    return r.json();
+  }
+  const u8b64=s=>btoa(unescape(encodeURIComponent(s)));
+  const b64u=s=>btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const blobB64=b=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(b)});
+  const wrap=s=>s.replace(/.{76}/g,'$&\r\n');
+  async function mime(i){
+    const to=(i.to||[]).filter(x=>/^[^@\s,<>]+@[^@\s,<>]+$/.test(x)).join(', ');if(!to)throw{code:'bad_request',message:'No valid recipient'};
+    let h='To: '+to+'\r\nSubject: =?UTF-8?B?'+u8b64(i.subject||'')+'?=\r\nMIME-Version: 1.0\r\n';
+    const body=wrap(u8b64(i.body||''));const att=(i.attachments||[])[0];
+    if(!att)return h+'Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n'+body;
+    let data=att.content;if(data&&data.$file)data=await blobB64(data.$file.data);
+    const B='hia-'+Date.now().toString(36),fn=String(att.filename||'CV.pdf').replace(/[^\x20-\x7e]/g,'_').replace(/["\\]/g,'');
+    return h+'Content-Type: multipart/mixed; boundary="'+B+'"\r\n\r\n--'+B+'\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n'+body+
+      '\r\n--'+B+'\r\nContent-Type: '+(att.mimeType||'application/pdf')+'; name="'+fn+'"\r\nContent-Disposition: attachment; filename="'+fn+'"\r\nContent-Transfer-Encoding: base64\r\n\r\n'+wrap(data)+'\r\n--'+B+'--';
+  }
+  const TOOLS=[{name:'create_draft',description:''},{name:'send_message',description:''},{name:'search_threads',description:''}];
+  const mcp={
+    async listTools(){return{servers:get('hia-gclient')?[{server:'Gmail',authStatus:live()?'connected':'unknown',tools:TOOLS}]:[],fileArgs:true}},
+    async describeTool(){throw{code:'bad_request',message:'no schema'}},
+    async callTool(server,tool,i){
+      if(server!=='Gmail'||!get('hia-gclient'))throw{code:'server_not_connected',message:'Add your Google OAuth Client ID in Settings'};
+      if(tool==='search_threads'){const q=new URLSearchParams({q:i.query||'',maxResults:String(i.pageSize||5)});const j=await g('threads?'+q);return{payload:{threads:(j.threads||[]).map(t=>({id:t.id,viewUrl:'https://mail.google.com/mail/u/0/#all/'+t.id}))}}}
+      const raw=b64u(await mime(i));
+      if(tool==='create_draft'){const j=await g('drafts',{method:'POST',body:JSON.stringify({message:{raw}})});return{payload:{id:j.id,threadId:j.message&&j.message.threadId}}}
+      if(tool==='send_message'){const j=await g('messages/send',{method:'POST',body:JSON.stringify({raw})});return{payload:{id:j.id,threadId:j.threadId,viewUrl:'https://mail.google.com/mail/u/0/#sent/'+j.id}}}
+      throw{code:'bad_request',message:'Unknown Gmail action'};
+    }
+  };
+  window.claude={use:async n=>n==='db'?db:n==='sample'?(window.HIA_keys().ai?sample:null):n==='assets'?assets:n==='mcp'?mcp:null};
+})();
+</script>
+<meta name="claude:search" content="A dark, mobile-first personal income command center for a mechanical and automotive CAD designer. It tracks real job openings, client leads and freelance projects with source links, drafts applications and outreach with AI for approval, sends drafts to Gmail, and records real income, expenses and hours. Similar to a job-search CRM, freelancer pipeline and earnings tracker in one app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0d16;--bg2:#121828;--card:#161d30;--line:#242d47;--ink:#eef1f8;--mute:#98a2bf;--maj:#3a5bff;--saf:#f5a524;--ok:#33c48d;--bad:#ff5d6c;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(1200px 600px at 100% -10%,#1c2a6b55,transparent 60%),radial-gradient(900px 500px at -20% 30%,#f5a52418,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:#9fb1ff}button,input,select,textarea{font:inherit;color:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:linear-gradient(#0a0d16f0,#0a0d16c8);backdrop-filter:blur(14px);display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff0d}
+.logo{width:38px;height:38px;border-radius:12px;background:conic-gradient(from 200deg,var(--maj),#6d86ff,var(--saf),var(--maj));display:grid;place-items:center;font:800 16px Sora;color:#fff;flex:none}
+header h1{font-size:17px}header small{display:block;color:var(--mute);font-size:12.5px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute);display:inline-block;margin-inline-end:6px}
+.dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}.dot.off{background:var(--bad)}
+#kill{margin-inline-start:auto}
+main{max-width:1100px;margin:0 auto;padding:18px 16px}
+section.view{display:none;animation:in .35s ease}section.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.title{font-size:30px;margin:6px 0 4px}.sub{color:var(--mute);margin:0 0 18px}
+.card{background:linear-gradient(180deg,#1a2238,#141a2c);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font:700 26px Sora;margin-top:4px}.kpi span{color:var(--mute);font-size:13px}
+.hero{background:linear-gradient(135deg,#2b45d8,#3a5bff 45%,#c97a12 130%);border:0;padding:22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:#ffffff14}
+.hero .big{font:800 44px Sora;letter-spacing:-1px}.hero p{margin:4px 0 0;color:#e4e9ff}
+.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;background:var(--maj);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:#ffffff0f;border:1px solid var(--line)}.btn.saf{background:var(--saf);color:#1b1205}.btn.red{background:var(--bad)}
+.btn.sm{min-height:36px;padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.45}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--saf);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:#ffffff10;border:1px solid var(--line);font-size:13px;color:var(--ink);cursor:pointer;min-height:32px}
+.chip.on{background:var(--maj);border-color:var(--maj)}
+.score{font:700 14px Sora;padding:4px 10px;border-radius:99px;background:#33c48d22;color:var(--ok)}
+.score.mid{background:#f5a52422;color:var(--saf)}.score.low{background:#ff5d6c22;color:var(--bad)}
+.opp h3{font-size:17px;margin-bottom:4px}.meta{color:var(--mute);font-size:13.5px}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0d1222;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.note{font-size:13px;color:var(--mute)}
+.warn{border-left:3px solid var(--saf);padding:10px 12px;background:#f5a5240f;border-radius:10px;font-size:14px;margin:10px 0}
+.err{border-left-color:var(--bad);background:#ff5d6c12}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--saf),var(--maj));min-height:3px}
+.log{font-size:13.5px;border-bottom:1px solid #ffffff0a;padding:8px 0}.log b{color:var(--saf);font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#0b0f1cf2;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mute);text-decoration:none;padding:6px 0;border-radius:12px;min-height:44px}
+nav a.on{color:#fff;background:#3a5bff33}nav svg{width:22px;height:22px}
+.sheet{position:fixed;inset:0;z-index:40;background:#000a;display:none;align-items:flex-end}
+.sheet.on{display:flex}.sheet>div{background:var(--bg2);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.menu a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;color:var(--ink);text-decoration:none;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#20294a;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;display:none;max-width:90vw}
+.agent{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.agent .n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:700 15px Sora;background:#3a5bff33;color:#b9c6ff}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:#2a3352;position:relative;cursor:pointer;flex:none;border:0;padding:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw:checked{background:var(--ok)}.sw:checked::after{left:23px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:#ffffff12;color:var(--mute)}
+.pill.ok{background:#33c48d22;color:var(--ok)}.pill.no{background:#ff5d6c22;color:var(--bad)}.pill.wait{background:#f5a52422;color:var(--saf)}
+.av{width:76px;height:76px;border-radius:22px;object-fit:cover;background:linear-gradient(135deg,var(--maj),var(--saf));display:grid;place-items:center;font:800 28px Sora}
+details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
+</style>
+<header>
+  <div class="logo">H</div>
+  <div><h1>Hind Income Agent</h1><small><span class="dot" id="dbdot"></span><span id="dbtxt">Connecting to database…</span></small></div>
+  <button class="btn sm red" id="kill" type="button">Pause all email</button>
+</header>
+<main>
+
+<section class="view" id="v-dashboard">
+  <div class="card hero">
+    <span>Money actually received</span>
+    <div class="big" id="k-earned">—</div>
+    <p id="k-month">This month: —</p>
+  </div>
+  <div class="grid" id="kpis"></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Received per month</h3>
+    <p class="note">Only payments you marked as received. Estimates never appear here.</p>
+    <div class="bars" id="mbars"></div>
+  </div>
+  <div class="card"><h3>Agent activity</h3><div id="dlog"></div></div>
+</section>
+
+<section class="view" id="v-jobs">
+  <h2 class="title">Job opportunities</h2>
+  <p class="sub">Real openings with their source link and date found. Score = match with your CV.</p>
+  <div class="row" id="jobf"></div>
+  <div id="jobl" style="margin-top:12px"></div>
+  <button class="btn ghost" type="button" data-add="job">+ Add a job I found</button>
+</section>
+
+<section class="view" id="v-clients">
+  <h2 class="title">Potential clients</h2>
+  <p class="sub">Companies that may need CAD, documentation or written content. Contact only through their public business address.</p>
+  <div id="clil"></div>
+  <button class="btn ghost" type="button" data-add="client">+ Add a client lead</button>
+</section>
+
+<section class="view" id="v-freelance">
+  <h2 class="title">Freelance projects</h2>
+  <p class="sub">Paid projects with expected payment, platform fee, hours and net profit.</p>
+  <div class="row" id="frf"></div>
+  <div id="frl" style="margin-top:12px"></div>
+  <button class="btn ghost" type="button" data-add="freelance">+ Add a project</button>
+</section>
+
+<section class="view" id="v-studio">
+  <h2 class="title">AI work studio</h2>
+  <p class="sub">Write cover letters, proposals, articles, descriptions and translations from your real profile. You check it, then deliver.</p>
+  <div class="card">
+    <div class="two">
+      <div><label for="st-task">Task</label><select id="st-task">
+        <option>Cover letter / job application</option><option>Client introduction email</option><option>Freelance proposal</option>
+        <option>Blog article</option><option>Product descriptions</option><option>Translation</option><option>Proofread / edit</option><option>Technical documentation</option></select></div>
+      <div><label for="st-opp">Linked opportunity (optional)</label><select id="st-opp"><option value="">None</option></select></div>
+    </div>
+    <label for="st-brief">Brief, requirements or source text</label>
+    <textarea id="st-brief" placeholder="Paste the client's requirements, the job ad, or the text to translate."></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="st-go" type="button">Generate</button>
+      <button class="btn ghost" id="st-qc" type="button">Quality check</button>
+      <button class="btn ghost" id="st-copy" type="button">Copy</button>
+    </div>
+    <p class="note" id="st-ai"></p>
+    <label for="st-out">Result (editable)</label>
+    <textarea id="st-out" style="min-height:260px"></textarea>
+    <div id="st-qcout"></div>
+    <details style="margin-top:10px"><summary>Record delivery</summary>
+      <div class="two"><div><label for="st-dl">Delivery link or platform reference</label><input id="st-dl" placeholder="https://… or order number"></div>
+      <div><label for="st-hrs">Hours spent</label><input id="st-hrs" type="number" step="0.25" min="0"></div></div>
+      <button class="btn saf" id="st-deliver" type="button" style="margin-top:10px">Mark linked project delivered</button>
+    </details>
+  </div>
+</section>
+
+<section class="view" id="v-email">
+  <h2 class="title">Email center</h2>
+  <p class="sub">Every message waits here until you approve it. Approve a message, then send it from your own Gmail with your CV attached — or save it as a Gmail draft.</p>
+  <div class="card" id="gm"></div>
+  <div class="row" id="emf"></div>
+  <div id="eml" style="margin-top:12px"></div>
+</section>
+
+<section class="view" id="v-income">
+  <h2 class="title">Income &amp; analytics</h2>
+  <p class="sub">Received money, pending invoices and expenses you record. Estimates are kept apart.</p>
+  <div class="grid" id="ikpi"></div>
+  <div class="card" style="margin-top:14px"><h3>Last 14 days received</h3><div class="bars" id="dbars"></div></div>
+  <div class="card"><h3>Record money</h3>
+    <div class="two">
+      <div><label for="in-kind">Type</label><select id="in-kind"><option value="received">Payment received</option><option value="pending">Pending invoice</option><option value="expense">Expense</option></select></div>
+      <div><label for="in-amt">Amount</label><input id="in-amt" type="number" step="0.01" min="0" inputmode="decimal"></div>
+      <div><label for="in-cur">Currency</label><select id="in-cur"><option>MAD</option><option>EUR</option><option>USD</option><option>CAD</option><option>AED</option><option>SAR</option></select></div>
+      <div><label for="in-date">Date</label><input id="in-date" type="date"></div>
+      <div><label for="in-hrs">Hours worked</label><input id="in-hrs" type="number" step="0.25" min="0"></div>
+      <div><label for="in-opp">Project</label><select id="in-opp"><option value="">None</option></select></div>
+    </div>
+    <label for="in-note">Note / proof (invoice no., platform payout ID)</label><input id="in-note">
+    <button class="btn saf" id="in-save" type="button" style="margin-top:12px">Save</button>
+  </div>
+  <div class="card"><h3>Ledger</h3><div id="ledger"></div></div>
+  <div class="card"><h3>Pipeline estimates (not earned)</h3><div id="est"></div></div>
+</section>
+
+<section class="view" id="v-agents">
+  <h2 class="title">AI agents control</h2>
+  <p class="sub">What each agent does, where it runs, and whether it is working right now.</p>
+  <div id="agl"></div>
+  <div class="card"><h3>Activity log</h3><div id="alog"></div></div>
+</section>
+
+<section class="view" id="v-profile">
+  <h2 class="title">My profile</h2>
+  <p class="sub">Your CV is the source of truth. Agents use only what is written here.</p>
+  <div class="card row" style="gap:16px">
+    <div id="avbox"><div class="av">HT</div></div>
+    <div><h3 id="pname">Hind Tahri</h3><div class="meta" id="pline"></div>
+      <label class="btn ghost sm" style="display:inline-flex;margin-top:8px;color:var(--ink)">Change photo<input type="file" accept="image/*" id="up-photo" hidden></label></div>
+  </div>
+  <div class="card">
+    <div class="two">
+      <div><label for="p-name">Full name</label><input id="p-name"></div>
+      <div><label for="p-email">Email</label><input id="p-email" type="email" autocomplete="email"></div>
+      <div><label for="p-phone">Phone</label><input id="p-phone" type="tel" autocomplete="tel"></div>
+      <div><label for="p-loc">Location</label><input id="p-loc"></div>
+      <div><label for="p-exp">Experience</label><input id="p-exp"></div>
+      <div><label for="p-co">Current company</label><input id="p-co"></div>
+    </div>
+    <label for="p-skills">Skills (comma separated)</label><textarea id="p-skills" style="min-height:80px"></textarea>
+    <label for="p-langs">Languages and level (from your CV — needed by the translation agent)</label><input id="p-langs" placeholder="e.g. Arabic native, French C1, English B2">
+    <label for="p-summary">Summary</label><textarea id="p-summary" style="min-height:90px"></textarea>
+    <button class="btn" id="p-save" type="button" style="margin-top:12px">Save profile</button>
+  </div>
+  <div class="card"><h3>Documents</h3>
+    <p class="note">CV in PDF, certificates, portfolio. Stored privately with this app.</p>
+    <div class="row" style="margin:10px 0">
+      <label class="btn sm">Upload CV (PDF)<input type="file" accept="application/pdf" id="up-cv" hidden></label>
+      <label class="btn ghost sm" style="color:var(--ink)">Certificate<input type="file" accept="application/pdf,image/*" id="up-cert" hidden></label>
+      <label class="btn ghost sm" style="color:var(--ink)">Portfolio<input type="file" accept="application/pdf,image/*" id="up-port" hidden></label>
+    </div>
+    <div id="docs"></div>
+    <div id="cvparse"></div>
+  </div>
+</section>
+
+<section class="view" id="v-prefs">
+  <h2 class="title">Settings</h2>
+  <p class="sub">Rules the agents and the background worker follow.</p>
+  <div class="card">
+    <h3>Email rules</h3>
+    <div class="two">
+      <div><label for="s-mode">Sending mode</label><select id="s-mode">
+        <option value="approve">I approve each message (recommended)</option>
+        <option value="auto">Auto-create Gmail drafts above threshold (you press Send)</option></select></div>
+      <div><label for="s-th">Match threshold %</label><input id="s-th" type="number" min="50" max="100"></div>
+      <div><label for="s-fu">Follow up after (days)</label><input id="s-fu" type="number" min="2" max="30"></div>
+      <div><label for="s-max">Max follow-ups per contact</label><input id="s-max" type="number" min="0" max="3"></div>
+      <div><label for="s-cap">Daily sending cap</label><input id="s-cap" type="number" min="1" max="40"></div>
+      <div><label for="s-minsal">Minimum monthly salary (EUR, 0 = any)</label><input id="s-minsal" type="number" min="0"></div>
+    </div>
+    <label for="s-regions">Regions</label><input id="s-regions">
+    <label for="s-roles">Target roles</label><input id="s-roles">
+    <div class="row" style="margin-top:12px"><input type="checkbox" class="sw" id="s-remote"><span>Prefer remote work</span></div>
+    <button class="btn" id="s-save" type="button" style="margin-top:14px">Save settings</button>
+  </div>
+  <div class="card"><h3>Background worker</h3><div id="wk"></div></div>
+  <div class="card" id="pwa" hidden><h3>Connections on this iPhone</h3>
+    <p class="note">Keys are stored only on this iPhone.</p>
+    <label for="k-ai">Anthropic API key — AI writing (console.anthropic.com → API keys, pay per use)</label><input id="k-ai" type="password" autocomplete="off" placeholder="sk-ant-…">
+    <label for="k-g">Google OAuth Client ID — sending from Gmail</label><input id="k-g" autocomplete="off" placeholder="….apps.googleusercontent.com">
+    <div class="row" style="margin-top:12px"><button class="btn" id="k-save" type="button">Save keys</button><button class="btn ghost" id="g-conn" type="button">Connect Gmail</button><button class="btn ghost" id="o-sync" type="button">Get new opportunities</button></div>
+    <p class="note" id="pwa-st"></p>
+  </div>
+  <div class="card"><h3>Your data</h3><p class="note">Copy everything as JSON for a backup. Uploaded files are not included.</p><button class="btn ghost" id="exp" type="button">Copy backup</button>
+    <details style="margin-top:10px"><summary>Restore a backup</summary><textarea id="rs" placeholder="Paste a backup here"></textarea><button class="btn sm red" id="rs-go" type="button" style="margin-top:8px">Replace my data with this backup</button></details></div>
+</section>
+
+</main>
+
+<nav id="nav">
+  <a href="#dashboard" data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Home</a>
+  <a href="#jobs" data-v="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Jobs</a>
+  <a href="#email" data-v="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+  <a href="#income" data-v="income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Income</a>
+  <a href="#more" data-v="more" id="morebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</a>
+</nav>
+<div class="sheet" id="sheet"><div>
+  <div class="menu">
+    <a href="#clients">Potential clients</a><a href="#freelance">Freelance projects</a><a href="#studio">AI work studio</a>
+    <a href="#agents">Agents control</a><a href="#profile">My profile</a><a href="#prefs">Settings</a>
+  </div>
+</div></div>
+<div class="sheet" id="addsheet"><div>
+  <h3 id="add-h">Add opportunity</h3>
+  <div class="two">
+    <div><label for="a-title">Title</label><input id="a-title"></div>
+    <div><label for="a-org">Company / client</label><input id="a-org"></div>
+    <div><label for="a-url">Source URL (required)</label><input id="a-url" type="url" placeholder="https://"></div>
+    <div><label for="a-loc">Location</label><input id="a-loc"></div>
+    <div><label for="a-pay">Expected payment / salary</label><input id="a-pay" type="number" min="0"></div>
+    <div><label for="a-fee">Platform fee %</label><input id="a-fee" type="number" min="0" max="100"></div>
+    <div><label for="a-hrs">Estimated hours</label><input id="a-hrs" type="number" min="0"></div>
+    <div><label for="a-contact">Public contact email (if any)</label><input id="a-contact" type="email"></div>
+  </div>
+  <label for="a-desc">Description / requirements</label><textarea id="a-desc"></textarea>
+  <div class="row" style="margin-top:12px"><button class="btn" id="a-save" type="button">Save</button><button class="btn ghost" id="a-cancel" type="button">Cancel</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)};
+const S={profile:null,settings:null,opps:[],outbox:[],income:[],logs:[],docs:[],ready:{}};
+const DEF_SET={mode:'approve',threshold:85,followDays:5,maxFollow:1,dailyCap:10,minSalary:0,paused:false,remote:true,
+  regions:'Europe, Canada, USA, UAE, Saudi Arabia, Morocco, Remote',roles:'Mechanical Designer, CAD Designer, Automotive Designer, CATIA V5 Designer, Siemens NX Designer, BIW Designer, Plastic Parts Designer',
+  agents:{job:true,client:true,freelance:true,content:true,translation:false,email:true,optimizer:true}};
+let db=null,sample=null,assets=null;
+const PWA=!!window.HIA_PWA;
+const PU={};
+const fileAttr=id=>PWA?`data-aid="${esc(id)}"`:'';
+const fileSrc=id=>PWA?'':'/_blob/'+encodeURIComponent(id);
+async function getFile(id){if(PWA)return window.HIA_getFile(id);const r=await fetch('/_blob/'+encodeURIComponent(id));if(!r.ok)throw new Error('file');return r.blob()}
+function hydrate(){if(!PWA)return;for(const el of document.querySelectorAll('[data-aid]')){const id=el.dataset.aid;(PU[id]?Promise.resolve(PU[id]):window.HIA_getFile(id).then(b=>b?(PU[id]=URL.createObjectURL(b)):'')).then(u=>{if(!u)return;if(el.tagName==='IMG')el.src=u;else el.href=u}).catch(()=>{})}}
+const noAI=()=>PWA?'Add your Anthropic API key in Settings to use AI':'AI is not available in this view';
+
+/* ---------- routing ---------- */
+const VIEWS=['dashboard','jobs','clients','freelance','studio','email','income','agents','profile','prefs'];
+function route(){
+  let v=location.hash.slice(1);
+  if(v==='more'){$('#sheet').classList.add('on');return}
+  $('#sheet').classList.remove('on');
+  if(!VIEWS.includes(v))v='dashboard';
+  for(const s of document.querySelectorAll('section.view'))s.classList.toggle('on',s.id==='v-'+v);
+  const navv=['dashboard','jobs','email','income'].includes(v)?v:'more';
+  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.dataset.v===navv);
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){$('#sheet').classList.remove('on');history.back()}});
+$('#morebtn').addEventListener('click',e=>{e.preventDefault();$('#sheet').classList.add('on')});
+for(const a of document.querySelectorAll('#sheet a'))a.addEventListener('click',()=>$('#sheet').classList.remove('on'));
+
+/* ---------- helpers ---------- */
+const set=()=>Object.assign({},DEF_SET,S.settings||{},{agents:Object.assign({},DEF_SET.agents,(S.settings||{}).agents||{})});
+const scoreCls=s=>s>=85?'':s>=65?'mid':'low';
+const fmtD=t=>{if(!t)return'';const d=new Date(t);return isNaN(d)?String(t):d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+const sumBy=(arr,f)=>arr.reduce((a,x)=>a+(+f(x)||0),0);
+function money(n,cur){
+  const byCur={};return n;
+}
+function totals(kind,filter=()=>true){
+  const by={};for(const i of S.income)if(i.kind===kind&&filter(i))by[i.currency||'MAD']=(by[i.currency||'MAD']||0)+(+i.amount||0);
+  const k=Object.keys(by);return k.length?k.map(c=>by[c].toLocaleString(undefined,{maximumFractionDigits:2})+' '+c).join(' · '):'0';
+}
+async function write(path,data,merge=true){
+  if(!db){toast('Database not connected');throw new Error('no db')}
+  const ref=db.doc(path);
+  try{merge?await ref.set(data,{merge:true}):await ref.set(data)}catch(e){toast('Save failed: '+(e.message||e.code||e));throw e}
+}
+async function log(agent,msg){try{const id=uid();await write('logs/'+id,{id,t:new Date().toISOString(),agent,msg,src:'app'},false)}catch{}}
+
+/* ---------- DASHBOARD ---------- */
+function renderDash(){
+  $('#k-earned').textContent=totals('received');
+  const m=today().slice(0,7);
+  $('#k-month').textContent='This month: '+totals('received',i=>String(i.date||'').startsWith(m))+' · Pending: '+totals('pending');
+  const sent=S.outbox.filter(o=>['sent','replied'].includes(o.status));
+  const K=[
+    ['Opportunities found',S.opps.length],
+    ['Jobs applied',sent.filter(o=>o.kind==='job').length+S.opps.filter(o=>o.kind==='job'&&o.status==='applied'&&!S.outbox.some(x=>x.oppId===o.id&&['sent','replied'].includes(x.status))).length],
+    ['Clients contacted',sent.filter(o=>o.kind!=='job').length],
+    ['Replies received',S.outbox.filter(o=>o.status==='replied').length],
+    ['Projects completed',S.opps.filter(o=>o.status==='completed').length],
+    ['Awaiting your approval',S.outbox.filter(o=>o.status==='draft').length],
+  ];
+  $('#kpis').innerHTML=K.map(([l,v])=>`<div class="kpi"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
+  bars('#mbars',monthsBack(6));
+  $('#dlog').innerHTML=logsHtml(6);
+}
+function monthsBack(n){
+  const out=[];const d=new Date();
+  for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);const key=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');
+    out.push([x.toLocaleDateString(undefined,{month:'short'}),sumBy(S.income.filter(r=>r.kind==='received'&&String(r.date||'').startsWith(key)),r=>r.amount)])}
+  return out;
+}
+function bars(sel,data){
+  const max=Math.max(1,...data.map(d=>d[1]));
+  $(sel).innerHTML=data.map(([l,v])=>`<div><span>${v?esc(Math.round(v)):''}</span><i style="height:${(v/max*100).toFixed(1)}%"></i>${esc(l)}</div>`).join('');
+}
+function logsHtml(n){
+  if(!S.logs.length)return'<div class="empty">No agent activity yet.</div>';
+  return S.logs.slice(0,n).map(l=>`<div class="log"><b>${esc(l.agent)}</b> · <span class="meta">${esc(fmtD(l.t))}</span><br>${esc(l.msg)}</div>`).join('');
+}
+
+/* ---------- OPPORTUNITIES ---------- */
+const fState={job:'new',fr:'all',em:'draft'};
+function oppCard(o){
+  const url=safeUrl(o.url);const sc=+o.score||0;
+  const net=o.payment?((+o.payment)*(1-(+o.feePct||0)/100)):null;
+  const hasOut=S.outbox.find(x=>x.oppId===o.id);
+  return `<div class="card opp" data-id="${esc(o.id)}">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1"><h3>${esc(o.title)}</h3>
+    <div class="meta">${esc(o.org||'')}${o.location?' · '+esc(o.location):''}${o.remote?' · Remote':''}</div></div>
+    ${sc?`<span class="score ${scoreCls(sc)}">${sc}%</span>`:''}</div>
+    ${o.salary?`<div class="meta" style="margin-top:6px">Pay: ${esc(o.salary)}</div>`:''}
+    ${net!=null?`<div class="meta">Net after ${esc(o.feePct||0)}% fee: ${esc(net.toFixed(0))}${o.hours?` · ${esc(o.hours)} h → ${esc((net/o.hours).toFixed(1))}/h`:''}</div>`:''}
+    ${o.reasons?`<p class="note" style="margin:8px 0">${esc(o.reasons)}</p>`:''}
+    <div class="meta">Found ${esc(fmtD(o.found))} · ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">source</a>`:'<span style="color:var(--bad)">no verified source</span>'} · <span class="pill">${esc(o.status||'new')}</span>${o.risk?` · risk ${esc(o.risk)}`:''}</div>
+    <div class="row" style="margin-top:10px">
+      ${hasOut?`<a class="btn sm ghost" href="#email">Message: ${esc(hasOut.status)}</a>`:`<button class="btn sm" data-act="draft" type="button">Draft with AI</button>`}
+      ${o.status==='applied'||o.status==='completed'?'':`<button class="btn sm ghost" data-act="applied" type="button">Mark applied/contacted</button>`}
+      ${o.kind!=='job'&&o.status!=='completed'?`<button class="btn sm ghost" data-act="completed" type="button">Mark completed</button>`:''}
+      ${o.status==='dismissed'?'':`<button class="btn sm ghost" data-act="dismissed" type="button">Dismiss</button>`}
+    </div></div>`;
+}
+function renderOpps(){
+  const jf=[['new','New'],['all','All'],['applied','Applied'],['dismissed','Dismissed']];
+  $('#jobf').innerHTML=jf.map(([k,l])=>`<button type="button" class="chip ${fState.job===k?'on':''}" data-f="job" data-k="${k}">${l}</button>`).join('');
+  let jobs=S.opps.filter(o=>o.kind==='job');
+  if(fState.job==='new')jobs=jobs.filter(o=>!o.status||o.status==='new');
+  else if(fState.job!=='all')jobs=jobs.filter(o=>o.status===fState.job);
+  jobs.sort((a,b)=>(b.score||0)-(a.score||0));
+  $('#jobl').innerHTML=jobs.length?jobs.map(oppCard).join(''):'<div class="empty">No jobs here yet. The background worker adds new ones on each run.</div>';
+  const cl=S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&o.status!=='dismissed').sort((a,b)=>(b.score||0)-(a.score||0));
+  $('#clil').innerHTML=cl.length?cl.map(oppCard).join(''):'<div class="empty">No client leads yet.</div>';
+  const ff=[['all','All'],['freelance','Freelance'],['translation','Translation'],['completed','Completed']];
+  $('#frf').innerHTML=ff.map(([k,l])=>`<button type="button" class="chip ${fState.fr===k?'on':''}" data-f="fr" data-k="${k}">${l}</button>`).join('');
+  let fr=S.opps.filter(o=>(o.kind==='freelance'||o.kind==='translation')&&o.status!=='dismissed');
+  if(fState.fr==='completed')fr=fr.filter(o=>o.status==='completed');else if(fState.fr!=='all')fr=fr.filter(o=>o.kind===fState.fr);
+  $('#frl').innerHTML=fr.length?fr.map(oppCard).join(''):'<div class="empty">No freelance projects yet.</div>';
+  const opts='<option value="">None</option>'+S.opps.filter(o=>o.status!=='dismissed').map(o=>`<option value="${esc(o.id)}">${esc((o.title||'').slice(0,60))} — ${esc(o.org||'')}</option>`).join('');
+  for(const id of ['#st-opp','#in-opp']){const el=$(id);const v=el.value;el.innerHTML=opts;el.value=v}
+}
+document.addEventListener('click',async e=>{
+  const f=e.target.closest('[data-f]');
+  if(f){fState[f.dataset.f]=f.dataset.k;render();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const card=b.closest('[data-id]');const id=card&&card.dataset.id;const act=b.dataset.act;
+  if(['applied','completed','dismissed'].includes(act)){
+    await write('opps/'+id,{status:act,updated:new Date().toISOString()});
+    log('Pipeline',`Marked "${(S.opps.find(o=>o.id===id)||{}).title||id}" as ${act}`);return}
+  if(act==='draft'){b.disabled=true;b.textContent='Writing…';try{await aiDraft(id)}finally{b.disabled=false;b.textContent='Draft with AI'}return}
+  if(act==='approve'||act==='skip'){
+    const o=S.outbox.find(x=>x.id===id);if(!o)return;
+    const subj=card.querySelector('[data-k=subject]').value,body=card.querySelector('[data-k=body]').value,to=card.querySelector('[data-k=to]').value.trim();
+    if(act==='approve'&&set().paused){toast('Email is paused. Resume it first.');return}
+    await write('outbox/'+id,{subject:subj,body,to,status:act==='approve'?'approved':'skipped',decided:new Date().toISOString()});
+    log('Email manager',`${act==='approve'?'Approved':'Skipped'} message to ${to||'(apply on site)'}`);return}
+  if(act==='gmail'||act==='gsend'){const o=S.outbox.find(x=>x.id===id);if(o)gmailDraft(o,b,act==='gsend');return}
+  if(act==='copy'){const o=S.outbox.find(x=>x.id===id);try{await navigator.clipboard.writeText(card.querySelector('[data-k=body]').value);toast('Copied')}catch{toast('Copy blocked — select the text instead')}return}
+  if(act==='sent'||act==='replied'){await write('outbox/'+id,{status:act,[act==='sent'?'sentAt':'repliedAt']:new Date().toISOString()});
+    const o=S.outbox.find(x=>x.id===id);if(o&&o.oppId&&act==='sent')await write('opps/'+o.oppId,{status:'applied'});return}
+  if(act==='rmincome'){if(db)await db.doc('income/'+id).delete().catch(()=>toast('Delete failed'));return}
+});
+
+/* ---------- AI ---------- */
+function profileFacts(){
+  const p=S.profile||{};
+  return {name:p.name,email:p.email,phone:p.phone,location:p.location,experience:p.experience,company:p.company,skills:p.skills,languages:p.languages||'not provided',summary:p.summary||'',cvText:(p.cvText||'').slice(0,7000)};
+}
+const RULES=`Rules: Use ONLY facts in PROFILE (and CV text). Never invent degrees, employers, years, languages, certifications, tools or results. If a requirement is not covered by the profile, do not claim it. Never call her a certified translator. Plain professional tone, no hype, no emojis. Write in the language of the job ad / client (French or English usually).`;
+async function aiDraft(id){
+  const o=S.opps.find(x=>x.id===id);if(!o)return;
+  if(!sample){toast(noAI());return}
+  if(!S.profile||!S.profile.email){toast('Add your email in My profile first');location.hash='#profile';return}
+  const kindTxt=o.kind==='job'?'a job application email (cover letter) for this opening':o.kind==='freelance'||o.kind==='translation'?'a freelance proposal for this project':'a short personalised introduction email offering her services to this company';
+  try{
+    const r=await sample.json(`Write ${kindTxt}.\n${RULES}\nKeep the body under 190 words, sign with her name, email and phone. Mention her CV is attached only for job applications.\nReturn JSON {"subject":string,"body":string}.\n\nPROFILE:${JSON.stringify(profileFacts())}\n\nOPPORTUNITY:${JSON.stringify({title:o.title,org:o.org,location:o.location,description:(o.desc||'').slice(0,4000),url:o.url})}`,{modelTier:'default'});
+    const mid=uid();
+    await write('outbox/'+mid,{id:mid,oppId:o.id,kind:o.kind,to:o.contact||'',applyUrl:o.url||'',subject:String(r.subject||''),body:String(r.body||''),status:'draft',score:o.score||0,created:new Date().toISOString(),followups:0,attachCv:o.kind==='job'},false);
+    log('Email manager',`Drafted message for "${o.title}" — waiting for approval`);
+    toast('Draft ready in Email center');location.hash='#email';
+  }catch(e){toast(e.code==='not_granted'?'AI permission was declined':e.code==='rate_limited'?'AI busy — try again in a minute':'AI error: '+(e.message||e.code))}
+}
+
+/* ---------- STUDIO ---------- */
+$('#st-go').addEventListener('click',async()=>{
+  if(!sample){toast(noAI());return}
+  const task=$('#st-task').value,brief=$('#st-brief').value.trim(),oid=$('#st-opp').value,o=S.opps.find(x=>x.id===oid);
+  if(!brief&&!o){toast('Add a brief or pick an opportunity');return}
+  const b=$('#st-go');b.disabled=true;$('#st-ai').textContent='Writing…';
+  try{
+    await sample(`Task: ${task}.\n${RULES}\nIf the task is a translation, translate faithfully and flag any phrase you are unsure of in [brackets] at the end. For articles and descriptions, write original text, no plagiarism, include a title. Output only the deliverable text.\n\nPROFILE:${JSON.stringify(profileFacts())}\nOPPORTUNITY:${JSON.stringify(o?{title:o.title,org:o.org,desc:(o.desc||'').slice(0,3000)}:null)}\nBRIEF/SOURCE:\n${brief.slice(0,12000)}`,
+      {modelTier:'complex',cache:false,onText:({text})=>{$('#st-out').value=text}});
+    $('#st-ai').textContent='Done. Read it carefully, then run a quality check.';
+  }catch(e){$('#st-ai').textContent='AI error: '+(e.message||e.code)}finally{b.disabled=false}
+});
+$('#st-qc').addEventListener('click',async()=>{
+  if(!sample)return;const out=$('#st-out').value.trim();if(!out){toast('Nothing to check');return}
+  $('#st-qcout').innerHTML='<p class="note">Checking…</p>';
+  try{const r=await sample.json(`Quality-check this deliverable against the brief. Check: meets every requirement, factual claims about the writer exist in PROFILE, grammar, tone, length, invented facts. Return JSON {"verdict":"ready"|"fix","issues":[string]}.\nPROFILE:${JSON.stringify(profileFacts())}\nBRIEF:${$('#st-brief').value.slice(0,6000)}\nDELIVERABLE:${out.slice(0,12000)}`);
+    $('#st-qcout').innerHTML=`<div class="warn ${r.verdict==='ready'?'':'err'}"><b>${r.verdict==='ready'?'Ready to deliver':'Needs fixes'}</b>${(r.issues||[]).length?'<ul>'+r.issues.map(i=>`<li>${esc(i)}</li>`).join('')+'</ul>':''}</div>`;
+  }catch(e){$('#st-qcout').innerHTML='<p class="note">Check failed: '+esc(e.message||e.code)+'</p>'}
+});
+$('#st-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#st-out').value);toast('Copied')}catch{toast('Copy blocked')}});
+$('#st-deliver').addEventListener('click',async()=>{
+  const oid=$('#st-opp').value;if(!oid){toast('Link an opportunity first');return}
+  const ref=$('#st-dl').value.trim();if(!ref){toast('Add the delivery link or reference');return}
+  await write('opps/'+oid,{status:'completed',delivery:ref,deliveredAt:new Date().toISOString(),hoursWorked:+$('#st-hrs').value||0});
+  log('AI freelance worker','Delivered project, reference: '+ref);toast('Recorded as delivered');
+});
+
+/* ---------- EMAIL ---------- */
+function renderEmail(){
+  const s=set();
+  $('#kill').textContent=s.paused?'Email paused — resume':'Pause all email';
+  $('#kill').className='btn sm '+(s.paused?'saf':'red');
+  const f=[['draft','To approve'],['approved','Approved'],['sent','Sent'],['replied','Replies'],['skipped','Skipped']];
+  $('#emf').innerHTML=f.map(([k,l])=>`<button type="button" class="chip ${fState.em===k?'on':''}" data-f="em" data-k="${k}">${l} (${S.outbox.filter(o=>o.status===k).length})</button>`).join('');
+  const list=S.outbox.filter(o=>o.status===fState.em).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  $('#eml').innerHTML=list.length?list.map(o=>{const op=S.opps.find(x=>x.id===o.oppId)||{};const au=safeUrl(o.applyUrl);
+    return `<div class="card" data-id="${esc(o.id)}">
+    <div class="row" style="justify-content:space-between"><b>${esc(op.title||'Message')}</b>${o.score?`<span class="score ${scoreCls(o.score)}">${esc(o.score)}%</span>`:''}</div>
+    <div class="meta">${esc(op.org||'')} · ${esc(o.kind||'')} · created ${esc(fmtD(o.created))}${o.sentAt?' · sent '+esc(fmtD(o.sentAt)):''}${o.followups?' · follow-ups '+esc(o.followups):''}</div>
+    ${!o.to&&au?`<div class="warn">No public email for this opening — apply on the company site: <a href="${esc(au)}" target="_blank" rel="noopener">open application page</a>. Use the text below as your cover letter.</div>`:''}
+    ${o.attachCv?`<div class="note">Attach: ${S.docs.find(d=>d.type==='cv')?esc(S.docs.find(d=>d.type==='cv').name):'<span style="color:var(--bad)">no CV uploaded yet</span>'}</div>`:''}
+    <label>To</label><input data-k="to" value="${esc(o.to)}" ${o.status!=='draft'?'readonly':''}>
+    <label>Subject</label><input data-k="subject" value="${esc(o.subject)}" ${o.status!=='draft'?'readonly':''}>
+    <label>Message</label><textarea data-k="body" style="min-height:200px" ${o.status!=='draft'?'readonly':''}>${esc(o.body)}</textarea>
+    <div class="row" style="margin-top:10px">
+      ${o.status==='draft'?`<button class="btn sm" data-act="approve" type="button">Approve</button><button class="btn sm ghost" data-act="skip" type="button">Skip</button>`:''}
+      ${o.status==='approved'&&o.to?`<button class="btn sm saf" data-act="gsend" type="button">Send via Gmail</button><button class="btn sm ghost" data-act="gmail" type="button">Gmail draft</button>`:''}
+      ${o.status==='approved'&&!o.to?`<button class="btn sm ghost" data-act="sent" type="button">I applied on the site</button>`:''}
+      ${safeUrl(o.viewUrl)?`<a class="btn sm ghost" href="${esc(safeUrl(o.viewUrl))}" target="_blank" rel="noopener">Open in Gmail</a>`:''}
+      ${o.status==='sent'?`<button class="btn sm ghost" data-act="replied" type="button">Mark replied</button>`:''}
+      ${PWA&&o.status==='approved'&&o.to?`<a class="btn sm ghost" href="googlegmail:///co?to=${encodeURIComponent(o.to)}&subject=${encodeURIComponent(o.subject||'')}&body=${encodeURIComponent(o.body||'')}">Open in Gmail app</a>`:''}
+      <button class="btn sm ghost" data-act="copy" type="button">Copy text</button>
+      ${o.gmailDraft?'<span class="pill ok">Gmail draft created</span>':''}
+    </div></div>`}).join(''):'<div class="empty">Nothing here.</div>';
+  $('#gm').innerHTML=`<div class="row" style="justify-content:space-between"><b>Gmail</b><span class="pill ${S.gmail==='ok'?'ok':S.gmail==='no'?'no':'wait'}">${S.gmail==='ok'?'Connected':S.gmail==='no'?'Not connected':'Not checked'}</span></div>
+   <p class="note">${PWA?(S.gmail==='ok'?'Signed in with Google for this hour. Your password is never seen or stored.':'Tap Connect Gmail (Settings) to send with your CV attached, or use “Open in Gmail app”.'):S.gmail==='no'?'Connect the Gmail connector in Claude (Settings → Connectors), then reopen this app.':'Uses Google OAuth through Claude. Your Gmail password is never seen or stored.'} Sending mode: <b>${s.mode==='auto'?'auto-drafts in Gmail ≥ '+esc(s.threshold)+'%':'you approve each message'}</b> · cap ${esc(s.dailyCap)}/day · follow-up after ${esc(s.followDays)} days${s.paused?' · <b style="color:var(--bad)">PAUSED</b>':''}</p>
+   <div class="row"><button class="btn sm ghost" id="gmcheck" type="button">Check Gmail connection</button><button class="btn sm ghost" id="gmrep" type="button">Check for replies</button></div>`;
+  $('#gmcheck').onclick=PWA?gConnect:checkGmail;if(PWA)$('#gmcheck').textContent='Connect Gmail';$('#gmrep').onclick=e=>checkReplies(e.currentTarget);
+}
+async function checkGmail(){
+  const mcp=await claude.use('mcp');
+  if(!mcp){S.gmail='no';render();return}
+  try{const r=await mcp.listTools('Gmail');const s=(r.servers||[])[0];S.gmail=s&&s.tools&&s.tools.length&&s.authStatus!=='needs_reauth'?'ok':'no'}catch{S.gmail='no'}
+  render();
+}
+async function cvAttachment(mcp){
+  const cv=[...S.docs].filter(d=>d.type==='cv').sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];
+  if(!cv)return null;
+  const blob=await getFile(cv.assetId);if(!blob)return null;
+  let fileArgs=false;try{fileArgs=!!(await mcp.listTools()).fileArgs}catch{}
+  if(fileArgs)return{content:{$file:{data:blob,name:cv.name.replace(/[^\w.\- ]/g,'_')||'CV.pdf',type:'application/pdf'}},filename:cv.name,mimeType:'application/pdf'};
+  if(blob.size>700000)throw{code:'cv_too_big',message:'CV is over 700 KB; this view cannot attach it. Use Create draft and attach it in Gmail.'};
+  const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+  return{content:b64,filename:cv.name,mimeType:'application/pdf'};
+}
+function dupSent(o){return S.outbox.some(x=>x.id!==o.id&&x.oppId===o.oppId&&x.to&&x.to.toLowerCase()===o.to.toLowerCase()&&['sent','replied'].includes(x.status))}
+function sentToday(){const d=today();return S.outbox.filter(x=>x.sentAt&&String(x.sentAt).slice(0,10)===d).length}
+async function gmailDraft(o,btn,send){
+  if(set().paused){toast('Email is paused');return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.to||'')){toast('No valid recipient email');return}
+  if(send&&dupSent(o)){toast('Already sent to this recipient for this opportunity');return}
+  if(send&&sentToday()>=set().dailyCap){toast('Daily sending cap reached ('+set().dailyCap+')');return}
+  const mcp=await claude.use('mcp');if(!mcp){toast('Connectors are not available in this view');return}
+  btn.disabled=true;const old=btn.textContent;btn.textContent=send?'Sending…':'Creating…';
+  try{
+    const input={to:[o.to],subject:o.subject,body:o.body};
+    if(o.attachCv){const a=await cvAttachment(mcp);if(a)input.attachments=[a];else if(send){toast('Upload your CV in My profile first');return}}
+    const r=await mcp.callTool('Gmail',send?'send_message':'create_draft',input);
+    const p=r.payload||{};
+    if(send){await write('outbox/'+o.id,{status:'sent',sentAt:new Date().toISOString(),gmailId:p.id||'',threadId:p.threadId||'',viewUrl:p.viewUrl||''});
+      if(o.oppId)await write('opps/'+o.oppId,{status:'applied'});
+      log('Email manager','Sent via Gmail to '+o.to+(input.attachments?' with CV':''));toast('Sent from your Gmail')}
+    else{await write('outbox/'+o.id,{gmailDraft:true,gmailDraftId:p.id||'',gmailDraftAt:new Date().toISOString()});
+      log('Email manager','Created Gmail draft to '+o.to);toast('Draft is in your Gmail')}
+  }catch(e){
+    if(send&&['server_unavailable','upstream_error','cancelled'].includes(e.code)){toast('Unclear if it was sent — check Gmail Sent before trying again');return}
+    const m={server_not_connected:'Gmail is not connected — add it in Claude Settings → Connectors',needs_reauth:'Reconnect Gmail in Claude Settings → Connectors',not_in_manifest:'Gmail access was declined for this app',approval_required:'Approve Gmail access when Claude asks, then tap again',blocked_by_policy:'This Gmail action is unavailable'}[e.code];
+    toast(m||('Gmail error: '+(e.message||e.code)));if(e.code==='server_not_connected'){S.gmail='no';render()}
+  }finally{btn.disabled=false;btn.textContent=old}
+}
+async function checkReplies(btn){
+  const mcp=await claude.use('mcp');if(!mcp){toast('Connectors are not available');return}
+  const sent=S.outbox.filter(o=>o.status==='sent'&&o.to);if(!sent.length){toast('No sent messages to check');return}
+  btn.disabled=true;let found=0;
+  try{for(const o of sent){
+    const after=String(o.sentAt||'').slice(0,10).replace(/-/g,'/');
+    const r=await mcp.callTool('Gmail','search_threads',{query:`from:${o.to} after:${after}`,pageSize:5});
+    const th=(r.payload&&r.payload.threads)||[];
+    if(th.length){found++;await write('outbox/'+o.id,{status:'replied',repliedAt:new Date().toISOString(),replyThread:th[0].id||'',replyUrl:th[0].viewUrl||''});log('Email manager','Reply received from '+o.to+' — follow-ups stopped')}
+  }toast(found?found+' new repl'+(found>1?'ies':'y'):'No replies yet')}
+  catch(e){toast('Gmail error: '+(e.message||e.code))}finally{btn.disabled=false}
+}
+$('#kill').addEventListener('click',async()=>{const p=!set().paused;await write('settings/main',{paused:p});log('Email manager',p?'All email activity PAUSED by Hind':'Email activity resumed');toast(p?'All email paused':'Email resumed')});
+
+/* ---------- INCOME ---------- */
+$('#in-date').value=today();
+function renderIncome(){
+  const hrs=sumBy(S.income,i=>i.hours)+sumBy(S.opps,o=>o.hoursWorked);
+  const recv=S.income.filter(i=>i.kind==='received'),exp=S.income.filter(i=>i.kind==='expense');
+  const week=new Date(Date.now()-7*864e5).toISOString().slice(0,10),m=today().slice(0,7);
+  const one=recv.length&&new Set(S.income.map(i=>i.currency)).size===1;
+  const profit=one?(sumBy(recv,i=>i.amount)-sumBy(exp,i=>i.amount)).toLocaleString()+' '+S.income[0].currency:'see ledger';
+  const K=[['Today',totals('received',i=>i.date===today())],['Last 7 days',totals('received',i=>String(i.date)>=week)],['This month',totals('received',i=>String(i.date||'').startsWith(m))],
+    ['Pending payments',totals('pending')],['Expenses',totals('expense')],['Profit',profit],['Hours worked',hrs.toFixed(1)]];
+  $('#ikpi').innerHTML=K.map(([l,v])=>`<div class="kpi"><span>${esc(l)}</span><b style="font-size:20px">${esc(v)}</b></div>`).join('');
+  const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push([String(d.getDate()),sumBy(recv.filter(r=>r.date===k),r=>r.amount)])}
+  bars('#dbars',days);
+  const L=[...S.income].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('#ledger').innerHTML=L.length?L.map(i=>`<div class="log row" data-id="${esc(i.id)}" style="justify-content:space-between"><div><b style="color:${i.kind==='expense'?'var(--bad)':i.kind==='pending'?'var(--saf)':'var(--ok)'}">${esc(i.kind)}</b> ${esc((+i.amount).toLocaleString())} ${esc(i.currency)}<div class="meta">${esc(i.date)} ${i.note?'· '+esc(i.note):''}${i.hours?' · '+esc(i.hours)+' h':''}</div></div><button class="btn sm ghost" data-act="rmincome" type="button">Delete</button></div>`).join(''):'<div class="empty">No money recorded yet. Only real payments go here.</div>';
+  const est=S.opps.filter(o=>o.payment&&!['dismissed','completed'].includes(o.status));
+  $('#est').innerHTML=est.length?est.map(o=>`<div class="log">${esc(o.title)} — ${esc(o.payment)} expected, net ${esc(((+o.payment)*(1-(+o.feePct||0)/100)).toFixed(0))} <span class="pill">${esc(o.status||'new')}</span></div>`).join('')+'<p class="note">Estimates. Not counted as income.</p>':'<div class="empty">No priced opportunities yet.</div>';
+}
+$('#in-save').addEventListener('click',async()=>{
+  const amt=+$('#in-amt').value;if(!(amt>0)){toast('Enter an amount');return}
+  const id=uid();await write('income/'+id,{id,kind:$('#in-kind').value,amount:amt,currency:$('#in-cur').value,date:$('#in-date').value||today(),hours:+$('#in-hrs').value||0,oppId:$('#in-opp').value,note:$('#in-note').value.trim(),created:new Date().toISOString()},false);
+  log('Income optimizer',`Recorded ${$('#in-kind').value} ${amt} ${$('#in-cur').value}`);
+  $('#in-amt').value='';$('#in-note').value='';$('#in-hrs').value='';toast('Saved');
+});
+
+/* ---------- AGENTS ---------- */
+const AGENTS=[
+ ['job','Job hunter','Searches job boards and career pages for CAD / CATIA / NX / BIW roles worldwide, verifies each link, scores it against your CV, drafts applications.','Background worker (daily) + Draft with AI'],
+ ['client','Client finder','Finds companies needing CAD services and their public business contact, drafts a personal intro.','Background worker (daily)'],
+ ['freelance','AI freelance worker','Finds public freelance briefs you can really do, estimates hours and net pay; the studio prepares the work, you submit on the platform.','Background worker + AI studio'],
+ ['content','AI content business','Finds blogs, stores and agencies that publish often and drafts a monthly content offer.','Background worker (daily)'],
+ ['translation','Translation agent','Finds translation jobs in your real language pairs. Off until languages are filled from your CV.','Background worker + AI studio'],
+ ['email','Email & client manager','Approval queue, Gmail drafts, follow-ups after N days, stops when a reply arrives, no duplicates.','App + background worker (needs Gmail)'],
+ ['optimizer','Income optimizer','Ranks by real pay, match, recurring potential and remote; tracks received, pending, expenses, hours, profit.','App (live)'],
+];
+function renderAgents(){
+  const s=set();const p=S.profile||{};
+  const lastRun=S.logs.find(l=>l.src==='worker');
+  const status=k=>{
+    if(!db)return['no','Database offline'];
+    if(k==='translation'&&!p.languages)return['wait','Needs your languages'];
+    if(k==='email'&&S.gmail!=='ok')return['wait','Approval queue works · Gmail not connected'];
+    if(k==='email'&&s.paused)return['no','Paused'];
+    if(k==='optimizer')return['ok','Running'];
+    if(!s.workerId)return['wait','Worker not scheduled'];
+    return['ok',lastRun?'Last run '+fmtD(lastRun.t):'Scheduled'];
+  };
+  $('#agl').innerHTML=AGENTS.map(([k,n,d,w],i)=>{const[c,t]=status(k);return `<div class="card agent"><div class="n">${i+1}</div>
+    <div><b>${esc(n)}</b> <span class="pill ${c}">${esc(t)}</span><p class="note" style="margin:6px 0 2px">${esc(d)}</p><div class="meta">Runs in: ${esc(w)}</div></div>
+    <input type="checkbox" class="sw" data-agent="${k}" ${s.agents[k]?'checked':''} aria-label="Enable ${esc(n)}"></div>`}).join('');
+  $('#alog').innerHTML=logsHtml(40);
+  const wk=s.workerId?`<p><span class="dot on"></span>Scheduled: <b>${esc(s.workerSchedule||'daily')}</b></p><p class="note">The worker is a scheduled Claude task. It runs in Anthropic's cloud whether your phone is open or not. Manage it in the Claude app under scheduled tasks.</p>`:'<p><span class="dot off"></span>Not scheduled yet.</p>';
+  $('#wk').innerHTML=wk;
+}
+document.addEventListener('change',async e=>{
+  const a=e.target.closest('[data-agent]');if(!a)return;
+  const ag=Object.assign({},set().agents,{[a.dataset.agent]:a.checked});await write('settings/main',{agents:ag});
+  log('Control center',`${a.dataset.agent} agent ${a.checked?'enabled':'disabled'}`);
+});
+
+/* ---------- PROFILE ---------- */
+const PF=[['p-name','name'],['p-email','email'],['p-phone','phone'],['p-loc','location'],['p-exp','experience'],['p-co','company'],['p-langs','languages'],['p-summary','summary']];
+let pDirty=false;for(const[id]of PF)$('#'+id).addEventListener('input',()=>pDirty=true);$('#p-skills').addEventListener('input',()=>pDirty=true);
+function renderProfile(){
+  const p=S.profile||{};
+  if(!pDirty){for(const[id,k]of PF)if(document.activeElement!==$('#'+id))$('#'+id).value=p[k]||'';$('#p-skills').value=(p.skills||[]).join(', ')}
+  $('#pname').textContent=p.name||'Hind Tahri';
+  $('#pline').textContent=[p.experience,p.company,p.location].filter(Boolean).join(' · ');
+  const ph=S.docs.find(d=>d.type==='photo');
+  $('#avbox').innerHTML=ph?`<img class="av" alt="Profile photo" ${fileAttr(ph.assetId)} src="${fileSrc(ph.assetId)}">`:'<div class="av">HT</div>';
+  $('#docs').innerHTML=S.docs.filter(d=>d.type!=='photo').length?S.docs.filter(d=>d.type!=='photo').map(d=>`<div class="log"><span class="pill">${esc(d.type)}</span> <a ${fileAttr(d.assetId)} href="${fileSrc(d.assetId)||'#'}" target="_blank" rel="noopener">${esc(d.name)}</a> <span class="meta">${esc(fmtD(d.at))}</span></div>`).join(''):'<div class="empty">No documents yet. Upload your CV so the agents can work from it.</div>';
+  hydrate();
+}
+$('#p-save').addEventListener('click',async()=>{
+  const d={};for(const[id,k]of PF)d[k]=$('#'+id).value.trim();
+  d.skills=$('#p-skills').value.split(',').map(s=>s.trim()).filter(Boolean);d.updated=new Date().toISOString();
+  await write('profile/main',d);pDirty=false;log('Profile','Profile updated');toast('Profile saved');
+});
+async function upload(file,type){
+  if(!assets){toast('Uploads need editor access to this app');return null}
+  try{const r=await assets.upload(file);const id=uid();
+    await write('docs/'+id,{id,type,name:file.name,assetId:r.id,size:r.sizeBytes,at:new Date().toISOString()},false);
+    log('Profile',`Uploaded ${type}: ${file.name}`);toast('Uploaded');return r}
+  catch(e){toast(e.message||'Upload failed');return null}
+}
+$('#up-photo').addEventListener('change',e=>{const f=e.target.files[0];if(f)upload(f,'photo')});
+$('#up-cert').addEventListener('change',e=>{const f=e.target.files[0];if(f)upload(f,'certificate')});
+$('#up-port').addEventListener('change',e=>{const f=e.target.files[0];if(f)upload(f,'portfolio')});
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function pdfText(file){
+  if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js')}
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer(),disableWorker:true}).promise;let t='';
+  for(let i=1;i<=Math.min(pdf.numPages,8);i++){const c=await(await pdf.getPage(i)).getTextContent();t+=c.items.map(x=>x.str).join(' ')+'\n'}
+  return t.trim();
+}
+$('#up-cv').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const box=$('#cvparse');box.innerHTML='<p class="note">Uploading and reading your CV…</p>';
+  await upload(f,'cv');
+  let text='';try{text=await pdfText(f)}catch{}
+  if(!text){box.innerHTML='<div class="warn">The PDF text could not be read (it may be a scanned image). Paste your CV text into the Summary field instead.</div>';return}
+  await write('profile/main',{cvText:text.slice(0,20000),cvFile:f.name});
+  if(!sample){box.innerHTML='<div class="warn">CV saved. AI extraction is not available in this view.</div>';return}
+  box.innerHTML='<p class="note">Extracting facts from your CV…</p>';
+  try{
+    const r=await sample.json(`Extract facts from this CV. Copy only what is written. Return JSON {"name":"","email":"","phone":"","location":"","experience":"","company":"","skills":[],"languages":"","summary":"2-3 sentences using only CV facts"}. Use "" when absent.\nCV:\n${text.slice(0,15000)}`);
+    box.innerHTML=`<div class="warn"><b>Found in your CV</b><pre style="white-space:pre-wrap;font-size:13px">${esc(JSON.stringify(r,null,2))}</pre><button class="btn sm" id="cvapply" type="button">Use these values</button></div>`;
+    $('#cvapply').onclick=async()=>{const d={};for(const k of['name','email','phone','location','experience','company','languages','summary'])if(r[k])d[k]=String(r[k]);if(Array.isArray(r.skills)&&r.skills.length)d.skills=r.skills.map(String);
+      await write('profile/main',d);pDirty=false;box.innerHTML='';log('Profile','Profile updated from CV');toast('Profile updated from CV')};
+  }catch(err){box.innerHTML='<div class="warn">CV saved, but extraction failed: '+esc(err.message||err.code)+'</div>'}
+});
+
+/* ---------- SETTINGS ---------- */
+let sDirty=false;for(const id of['s-mode','s-th','s-fu','s-max','s-cap','s-minsal','s-regions','s-roles','s-remote'])$('#'+id).addEventListener('input',()=>sDirty=true);
+function renderPrefs(){
+  if(sDirty)return;const s=set();
+  $('#s-mode').value=s.mode;$('#s-th').value=s.threshold;$('#s-fu').value=s.followDays;$('#s-max').value=s.maxFollow;$('#s-cap').value=s.dailyCap;$('#s-minsal').value=s.minSalary;$('#s-regions').value=s.regions;$('#s-roles').value=s.roles;$('#s-remote').checked=!!s.remote;
+}
+$('#s-save').addEventListener('click',async()=>{
+  const th=Math.min(100,Math.max(50,+$('#s-th').value||85));
+  await write('settings/main',{mode:$('#s-mode').value,threshold:th,followDays:+$('#s-fu').value||5,maxFollow:Math.min(3,+$('#s-max').value||0),dailyCap:Math.min(40,Math.max(1,+$('#s-cap').value||10)),minSalary:+$('#s-minsal').value||0,regions:$('#s-regions').value,roles:$('#s-roles').value,remote:$('#s-remote').checked});
+  sDirty=false;log('Control center','Settings updated');toast('Settings saved');
+});
+$('#exp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify({profile:S.profile,settings:S.settings,opps:S.opps,outbox:S.outbox,income:S.income,docs:S.docs},null,1));toast('Backup copied')}catch{toast('Copy blocked')}});
+
+/* ---------- ADD SHEET ---------- */
+let addKind='job';
+for(const b of document.querySelectorAll('[data-add]'))b.addEventListener('click',()=>{addKind=b.dataset.add;$('#add-h').textContent='Add '+(addKind==='job'?'job':addKind==='client'?'client lead':'project');$('#addsheet').classList.add('on')});
+$('#a-cancel').addEventListener('click',()=>$('#addsheet').classList.remove('on'));
+$('#a-save').addEventListener('click',async()=>{
+  const url=$('#a-url').value.trim();if(!safeUrl(url)){toast('A real https:// source URL is required');return}
+  const title=$('#a-title').value.trim();if(!title){toast('Add a title');return}
+  if(S.opps.some(o=>o.url===url)){toast('Already in your list');return}
+  const id=uid();
+  await write('opps/'+id,{id,kind:addKind,title,org:$('#a-org').value.trim(),url,location:$('#a-loc').value.trim(),payment:+$('#a-pay').value||0,feePct:+$('#a-fee').value||0,hours:+$('#a-hrs').value||0,contact:$('#a-contact').value.trim(),desc:$('#a-desc').value.trim(),found:new Date().toISOString(),status:'new',source:'added by Hind'},false);
+  log('Pipeline','Added '+title);$('#addsheet').classList.remove('on');for(const i of document.querySelectorAll('#addsheet input,#addsheet textarea'))i.value='';toast('Added');
+});
+
+/* ---------- RESTORE + IPHONE CONNECTIONS ---------- */
+$('#rs-go').addEventListener('click',async()=>{
+  let d;try{d=JSON.parse($('#rs').value)}catch{toast('That is not a valid backup');return}
+  if(!d||typeof d!=='object'||!Array.isArray(d.opps)){toast('That is not an Income Agent backup');return}
+  try{
+    if(d.profile)await write('profile/main',d.profile,false);
+    if(d.settings)await write('settings/main',d.settings,false);
+    for(const [col,arr] of [['opps',d.opps],['outbox',d.outbox],['income',d.income],['docs',d.docs]])
+      for(const x of arr||[])if(x&&x.id)await write(col+'/'+String(x.id).replace(/\//g,'_'),x,false);
+    $('#rs').value='';toast('Backup restored');log('Control center','Backup restored');
+  }catch{}
+});
+async function gConnect(){
+  try{await window.HIA_gmailConnect();S.gmail='ok';render();toast('Gmail connected for 1 hour');log('Email manager','Gmail connected')}
+  catch(e){toast(e.message||'Gmail sign-in failed')}
+}
+if(PWA){
+  $('#pwa').hidden=false;
+  try{if(window.HIA_keys().ai)$('#k-ai').placeholder='Saved — paste a new key to replace';$('#k-g').value=window.HIA_keys().g||''}catch{}
+  $('#k-save').addEventListener('click',()=>{const a=$('#k-ai').value.trim(),g=$('#k-g').value.trim();window.HIA_setKeys(a,g);$('#k-ai').value='';
+    claude.use('sample').then(s=>{sample=s;$('#st-ai').textContent=s?'':noAI()});toast('Saved on this iPhone')});
+  $('#g-conn').addEventListener('click',gConnect);
+  $('#o-sync').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{const n=await window.HIA_syncOpps();toast(n?n+' new opportunit'+(n>1?'ies':'y'):'No new opportunities yet')}catch{toast('Could not reach the update file — are you online?')}finally{b.disabled=false}});
+}
+
+/* ---------- RENDER + BOOT ---------- */
+function render(){renderDash();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
+route();render();
+(async()=>{
+  const timer=setTimeout(()=>{$('#dbtxt').textContent='Database is slow to answer…'},10000);
+  db=await claude.use('db');
+  if(!db){clearTimeout(timer);$('#dbdot').className='dot off';$('#dbtxt').textContent='Database unavailable — sign in to Claude to use the app';return}
+  const ok=()=>{clearTimeout(timer);$('#dbdot').className='dot on';$('#dbtxt').textContent=PWA?'Saved on this iPhone · back up in Settings':'Live · data saved in the cloud'};
+  const fail=e=>{clearTimeout(timer);$('#dbdot').className='dot off';$('#dbtxt').textContent='Database error: '+(e&&(e.message||e.code)||'')};
+  const coll=(name,key,sort)=>db.collection(name).onSnapshot(q=>{ok();S[key]=q.docs.map(d=>Object.assign({id:d.id},d.data()));if(sort)S[key].sort(sort);render()},fail);
+  db.doc('profile/main').onSnapshot(s=>{ok();S.profile=s.exists?s.data():null;render()},fail);
+  db.doc('settings/main').onSnapshot(s=>{ok();S.settings=s.exists?s.data():null;render()},fail);
+  coll('opps','opps');coll('outbox','outbox');coll('income','income');coll('docs','docs');
+  coll('logs','logs',(a,b)=>String(b.t).localeCompare(String(a.t)));
+})();
+(async()=>{sample=await claude.use('sample');if(!sample){$('#st-ai').textContent=noAI()+'.'}})();
+(async()=>{assets=await claude.use('assets')})();
+(async()=>{const m=await claude.use('mcp');if(!m){S.gmail='no';render();return}try{const r=await m.listTools('Gmail');const s=(r.servers||[])[0];S.gmail=s&&s.tools&&s.tools.length?(s.authStatus==='connected'?'ok':s.authStatus==='needs_reauth'?'no':'unknown'):'no'}catch{S.gmail='no'}render()})();
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
