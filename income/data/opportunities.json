@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T05:58:08Z",
+ "updated": "2026-12-15T08:15:39Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -720,6 +720,47 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "job-162237",
+   "kind": "job",
+   "title": "Senior Mechanical Design Engineer - Structures & Systems",
+   "org": "Quest Defense Systems & Solutions, Inc.",
+   "location": "USA",
+   "remote": true,
+   "url": "https://jobicy.com/jobs/162237-senior-mechanical-design-engineer-structures-systems",
+   "found": "2026-12-15T08:15:39Z",
+   "posted": "2026-12-15",
+   "salary": "USD",
+   "contact": "",
+   "score": 58,
+   "reasons": "Matched: CATIA, Siemens NX, mechanical design, technical documentation. Watch out: asks for a senior level, has residency/clearance limits. Found automatically on Jobicy (keyword match, not AI) — read the posting before applying.",
+   "desc": "Embark on a journey with QDSS at the forefront of technological innovation as we seek talented Engineers to shape the future of cutting-edge projects and contribute to a culture of excellence and creativity. What we do matters. Quest Defense Systems & Solutions is seeking an experienced Mechanical Design Engineer to lead the integration of aircraft… Embark on a journey with QDSS at the forefront of technological inn…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Jobicy"
+  },
+  {
+   "id": "fl-40867375",
+   "kind": "freelance",
+   "title": "CAD Design for Partial Dentures",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/CAD-Design-for-Partial-Dentures",
+   "found": "2026-12-15T08:15:39Z",
+   "posted": "2026-12-15",
+   "salary": "20.0–35.0 USD (fixed price)",
+   "payment": 28,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 20.0–35.0 USD fixed price, 25 bids so far.",
+   "desc": "I need CAD designs for both upper and lower partial denture frameworks, manufactured in Cobalt-chrome metal. I will provide intraoral scan files for the case. Please create accurate, production-ready framework designs suitable for cobalt-chrome fabrication, with appropriate fit, retention, support, and clearance based on the supplied scans. The final deliverables should include the completed CAD design files in a fo…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -833,6 +874,13 @@
    "t": "2026-12-15T05:58:08Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-0815",
+   "t": "2026-12-15T08:15:39Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +1, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
