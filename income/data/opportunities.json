@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T21:26:57Z",
+ "updated": "2026-12-15T23:33:07Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -893,6 +893,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868702",
+   "kind": "freelance",
+   "title": "Bevel Gear Drawings for Manufacturing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Bevel-Gear-Drawings-for-Manufacturing",
+   "found": "2026-12-15T23:33:07Z",
+   "posted": "2026-12-15",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 8 bids so far.",
+   "desc": "I need precise 2D drawings with dimensions for bevel gears. These drawings will be used for manufacturing. Requirements: - Create 2D drawings based on a provided sample gear or clear measurements - Include all necessary dimensions for accurate manufacturing Ideal Skills and Experience: - Proficiency in technical drawing and CAD software - Experience in gear design and manufacturing processes - Attention to detail an…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868703",
+   "kind": "freelance",
+   "title": "Bevel Gear Drawings for Manufacturing -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Bevel-Gear-Drawings-for-Manufacturing-40868703",
+   "found": "2026-12-15T23:33:07Z",
+   "posted": "2026-12-15",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 2 bids so far.",
+   "desc": "I need precise 2D drawings with dimensions for bevel gears. These drawings will be used for manufacturing. Requirements: - Create 2D drawings based on a provided sample gear or clear measurements - Include all necessary dimensions for accurate manufacturing Ideal Skills and Experience: - Proficiency in technical drawing and CAD software - Experience in gear design and manufacturing processes - Attention to detail an…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -1060,6 +1104,13 @@
   {
    "id": "a-20261215-2126",
    "t": "2026-12-15T21:26:57Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-2333",
+   "t": "2026-12-15T23:33:07Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
