@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:44:41Z",
+ "updated": "2026-12-15T21:26:57Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -849,6 +849,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868610",
+   "kind": "freelance",
+   "title": "CAD Datasets and Business Workflows",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/CAD-Datasets-Business-Workflows",
+   "found": "2026-12-15T21:26:57Z",
+   "posted": "2026-12-15",
+   "salary": "10000.0–20000.0 USD (fixed price)",
+   "payment": 15000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 60,
+   "reasons": "Matched: Siemens NX, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10000.0–20000.0 USD fixed price, 4 bids so far.",
+   "desc": "CAD FILES If you have any organizational workflow or CAD datasets. Some sets we are looking for: -english speaking and latin american countries (chile, argentina, brazil, mexico and more) - minimum 4 years in business and 20 employees. - crm, sop, internal email and customer sided email conversations and more. -3D CAD models and assemblies -STEP, STL, SolidWorks and native CA -full machine and mold assemblies (solid…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868595",
+   "kind": "freelance",
+   "title": "CAD Drawings for Adaptive Reuse Project",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/architectural-engineering/CAD-Drawings-for-Adaptive-Reuse",
+   "found": "2026-12-15T21:26:57Z",
+   "posted": "2026-12-15",
+   "salary": "30.0–250.0 CAD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 CAD fixed price, 57 bids so far.",
+   "desc": "I need comprehensive CAD drawings and a detailed schedule for an adaptive reuse project with a building addition. The project involves transforming an existing structure to adapt reuse & addition to an existing elementary school. Key Requirements: - Existing building plans and new addition plans - Floor plans, elevations, and sections Ideal Skills and Experience: - Proficiency in CAD software - Experience with adapt…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -1011,6 +1055,13 @@
    "t": "2026-12-15T19:44:41Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-2126",
+   "t": "2026-12-15T21:26:57Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
