@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:15:55Z",
+ "updated": "2026-12-15T11:57:05Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -783,6 +783,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40867809",
+   "kind": "freelance",
+   "title": "Florida Stamp for Home Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/architectural-engineering/Florida-Stamp-for-Home-Drawings",
+   "found": "2026-12-15T11:57:05Z",
+   "posted": "2026-12-15",
+   "salary": "10.0–30.0 USD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 USD fixed price, 3 bids so far.",
+   "desc": "I need my architectural drawings for a single-family home or addition reviewed and stamped by a Florida-licensed architect or qualified design professional. The stamped plans will be submitted for review or approval by a city or county. Please ensure the seal, signature, and supporting documentation meet applicable Florida and local jurisdiction requirements for plan review.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -908,6 +930,13 @@
   {
    "id": "a-20261215-1015",
    "t": "2026-12-15T10:15:55Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-1157",
+   "t": "2026-12-15T11:57:05Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
