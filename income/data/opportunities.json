@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:15:39Z",
+ "updated": "2026-12-15T10:15:55Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -761,6 +761,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40867678",
+   "kind": "freelance",
+   "title": "Mechanical 3D CAD Models and Drawings -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Mechanical-CAD-Models-Drawings",
+   "found": "2026-12-15T10:15:55Z",
+   "posted": "2026-12-15",
+   "salary": "75000.0–150000.0 INR (fixed price)",
+   "payment": 112500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 75000.0–150000.0 INR fixed price, 10 bids so far.",
+   "desc": "I need accurate, manufacturing-ready mechanical CAD work, starting with 3D parts or assemblies created from existing 2D drawings or PDFs. The final delivery should include editable 3D model files and detailed 2D manufacturing drawings with proper dimensions, technical details, and professional drawing standards. AutoCAD and SOLIDWORKS experience is required, with the ability to produce precise mechanical designs sui…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -881,6 +903,13 @@
    "t": "2026-12-15T08:15:39Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +1, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-1015",
+   "t": "2026-12-15T10:15:55Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
