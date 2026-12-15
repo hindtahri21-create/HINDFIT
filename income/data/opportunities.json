@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T03:54:29Z",
+ "updated": "2026-12-15T05:58:08Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -698,6 +698,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40867184",
+   "kind": "freelance",
+   "title": "Australian New Home Approval Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/building-designer/Australian-New-Home-Approval-Drawings",
+   "found": "2026-12-15T05:58:08Z",
+   "posted": "2026-12-15",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 50 bids so far.",
+   "desc": "I have concept plans for a new home in South Australia and need them developed into complete architectural drawings suitable for both planning approval and building rules consent. The final drawing package should accurately translate my concepts into clear, compliant documentation for submission to the relevant South Australian authorities. Please ensure the plans are professionally detailed and coordinated for the …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -804,6 +826,13 @@
    "t": "2026-12-15T03:54:29Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-0558",
+   "t": "2026-12-15T05:58:08Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
