@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:53:19Z",
+ "updated": "2026-12-15T17:43:40Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -805,6 +805,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868307",
+   "kind": "freelance",
+   "title": "Garage Door Opening Construction Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Garage-Door-Opening-Construction-Drawing",
+   "found": "2026-12-15T17:43:40Z",
+   "posted": "2026-12-15",
+   "salary": "1500.0–3000.0 USD (fixed price)",
+   "payment": 2250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–3000.0 USD fixed price, 60 bids so far.",
+   "desc": "I need a detailed construction drawing for a new garage door opening. The opening will be cut into a concrete block wall, and I require support details above the opening. Requirements: - Detailed construction drawing - Support details above the opening - Experience with structural drawings and concrete block modifications",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868256",
+   "kind": "freelance",
+   "title": "SolidWorks Part Model and Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/SolidWorks-Part-Model-Drawing",
+   "found": "2026-12-15T17:43:40Z",
+   "posted": "2026-12-15",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 31 bids so far.",
+   "desc": "I need a mechanical part modelled in SolidWorks based on photos with measurements that I will provide. The deliverables should include: - An accurate 3D SolidWorks part model - A 2D manufacturing drawing with the required dimensions and views Please ensure the model and drawing are clear, practical, and suitable for manufacturing.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -953,6 +997,13 @@
    "t": "2026-12-15T15:53:19Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261215-1743",
+   "t": "2026-12-15T17:43:40Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
