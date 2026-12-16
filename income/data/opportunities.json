@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T08:16:37Z",
+ "updated": "2026-12-16T09:18:44Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1047,16 +1047,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40869450",
+   "kind": "freelance",
+   "title": "3D CAD Mechanical Part Design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/CAD-Mechanical-Part-Design",
+   "found": "2026-12-16T09:18:44Z",
+   "posted": "2026-12-16",
+   "salary": "10.0–30.0 AUD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 AUD fixed price, 31 bids so far.",
+   "desc": "I need a 3D CAD design for a mechanical part intended for moving or rotating machinery. This is part 1 of 3, so the design should be created with accuracy and a clear, editable CAD structure to support the following stages of the project. Please provide the completed 3D CAD model in a suitable editable format, with dimensions and design details clearly defined. File format will be STEP",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261214-1023",
-   "t": "2026-12-14T10:23:52Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +9",
-   "src": "worker"
-  },
   {
    "id": "a-20261214-1025",
    "t": "2026-12-14T10:25:44Z",
@@ -1258,6 +1273,13 @@
    "t": "2026-12-16T08:16:37Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-0918",
+   "t": "2026-12-16T09:18:44Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
