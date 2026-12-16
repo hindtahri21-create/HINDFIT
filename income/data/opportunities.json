@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:57:07Z",
+ "updated": "2026-12-16T13:13:46Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1113,16 +1113,69 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "him-httpshimalayasappcompaniesmicro1jobsseni",
+   "kind": "job",
+   "title": "Senior Mechanical Design Engineer - Consumer Hardware",
+   "org": "micro1",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://himalayas.app/companies/micro1/jobs/senior-mechanical-design-engineer-consumer-hardware?utm_source=api",
+   "found": "2026-12-16T13:13:46Z",
+   "posted": "2026-12-16",
+   "salary": "",
+   "contact": "",
+   "score": 85,
+   "reasons": "Matched: CATIA, Siemens NX, automotive, CAD / drawings, mechanical design. Watch out: asks for a senior level. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "Mechanical-Design-Engineer Mechanical-Engineer Mechanical-Product-Engineer Design-Engineer Role Title: Senior Mechanical Design Engineer - Consumer Hardware Role Type: Contractor Location: Fully remote Opportunity Snapshot Pay: $90 -$155/hour Duration: Initial phase of 20 part packages; production phase to follow Location: Fully remote, no geographic restrictions You'll need: 8+ years designing CNC-machined producti…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
+  },
+  {
+   "id": "him-httpshimalayasappcompaniesqesolarjobssen",
+   "kind": "job",
+   "title": "Senior Engineering Designer - Remote",
+   "org": "QE Solar",
+   "location": "United States",
+   "remote": true,
+   "url": "https://himalayas.app/companies/qe-solar/jobs/senior-engineering-designer-remote?utm_source=api",
+   "found": "2026-12-16T13:13:46Z",
+   "posted": "2026-12-16",
+   "salary": "",
+   "contact": "",
+   "score": 38,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation. Watch out: asks for a senior level. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "Engineering-Drafter Engineering-Designers CAD-Drafter Electrical-Designer Drafting-Engineer About QE Solar QE Solar is one of the nation's largest independent solar and BESS operations and maintenance providers, with over 15 years of operating experience. About QE Solar QE Solar is one of the nation's largest independent solar and BESS operations and maintenance providers, with over 15 years of operating experience.…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40869755",
+   "kind": "freelance",
+   "title": "Dental CAD Tooth Library Licensing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/Dental-CAD-Tooth-Library-Licensing",
+   "found": "2026-12-16T13:13:46Z",
+   "posted": "2026-12-16",
+   "salary": "100.0–1000.0 EUR (fixed price)",
+   "payment": 550,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, technical documentation, open worldwide. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 100.0–1000.0 EUR fixed price, 45 bids so far.",
+   "desc": "# Dental CAD Tooth Libraries – Original 3D Anatomy with Commercial Software Licensing ## Project Overview We are developing an independent dental CAD software platform for the design of crowns, bridges, veneers, implant-supported restorations, and full-arch rehabilitations. We are looking for an experienced dental technician, 3D dental artist, or professional dental library developer who can provide high-quality, or…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261214-1138",
-   "t": "2026-12-14T11:38:01Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Remotive +0, Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +5",
-   "src": "worker"
-  },
   {
    "id": "a-20261214-1139",
    "t": "2026-12-14T11:39:52Z",
@@ -1324,6 +1377,13 @@
    "t": "2026-12-16T11:57:07Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-1313",
+   "t": "2026-12-16T13:13:46Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +2, Freelancer.com +1",
    "src": "worker"
   }
  ]
