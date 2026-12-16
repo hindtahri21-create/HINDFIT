@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T02:55:18Z",
+ "updated": "2026-12-16T03:56:24Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -937,6 +937,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40869007",
+   "kind": "freelance",
+   "title": "Assemble 3D-Printed Prototype Housing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-printing/Assemble-Printed-Prototype-Housing",
+   "found": "2026-12-16T03:56:24Z",
+   "posted": "2026-12-16",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 24 bids so far.",
+   "desc": "I need local mechanical assembly for a C Guide Core prototype shell/housing in the Philadelphia area. Once the 3D-printed parts arrive, I will hand-deliver all components and pick up the completed assembly in person. No wiring, electronics, or shipping is involved. A signed NDA is required before I share any specifications or drawings. The work involves fitting the printed parts together and making small alignment a…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
@@ -1127,6 +1149,13 @@
    "t": "2026-12-16T02:55:18Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-0356",
+   "t": "2026-12-16T03:56:24Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
