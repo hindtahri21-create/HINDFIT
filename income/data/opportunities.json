@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T05:54:10Z",
+ "updated": "2026-12-16T07:16:06Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -981,16 +981,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40869292",
+   "kind": "freelance",
+   "title": "Bring a 1910s Homemade Cyclecar to Life in 3D CAD & Shop Drawings!",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Bring-Homemade-Cyclecar-Life-CAD",
+   "found": "2026-12-16T07:16:06Z",
+   "posted": "2026-12-16",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 44 bids so far.",
+   "desc": "I’ve got a fun, slightly ridiculous passion project and I’m looking for a CAD designer who enjoys vintage mechanics to help me bring it to life. I’ve wanted to build \"A Boys' Motor Car — Homemade\" from an old 1910s Popular Mechanics blueprint. Now I’m finally looking to build it—and I’d love to start by getting those century-old 2D sketches turned into a clean, accurate 3D model and a set of easy-to-read shop drawin…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "w-20261214-1",
-   "t": "2026-12-14T10:06:00Z",
-   "agent": "Job hunter",
-   "msg": "First run: found 9 real openings (6 Morocco, 3 abroad) with source links. Skipped 2 that required EU nationality or had no direct link.",
-   "src": "worker"
-  },
   {
    "id": "a-20261214-1021",
    "t": "2026-12-14T10:21:40Z",
@@ -1192,6 +1207,13 @@
    "t": "2026-12-16T05:54:10Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-0716",
+   "t": "2026-12-16T07:16:06Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
