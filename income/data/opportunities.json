@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:48:00Z",
+ "updated": "2026-12-16T23:45:59Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1302,16 +1302,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "arb-productdesignlondon281985",
+   "kind": "job",
+   "title": "Product Design",
+   "org": "Axle Careers",
+   "location": "London",
+   "remote": false,
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/axle-careers/product-design-london-281985",
+   "found": "2026-12-16T23:45:59Z",
+   "posted": "2026-12-16",
+   "salary": "",
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: automotive, mechanical design. Found automatically on Arbeitnow (keyword match, not AI) — read the posting before applying.",
+   "desc": "Engineering At Axle Energy, we’re building the infrastructure that will underpin the decarbonised energy system. Our software moves energy usage to times when electricity is cheap and green, by controlling vehicle charging, heating systems, and home batteries. We control hundreds of thousands of energy assets. We’re building in a legacy industry and moving gigawatt-hours of electrons in the real world, but we operat…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Arbeitnow"
+  },
+  {
+   "id": "fl-40870498",
+   "kind": "freelance",
+   "title": "Attached ADU Permit Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Attached-ADU-Permit-Drawings",
+   "found": "2026-12-16T23:45:59Z",
+   "posted": "2026-12-16",
+   "salary": "15.0–25.0 USD (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 15.0–25.0 USD hourly, 15 bids so far.",
+   "desc": "I need permit drawings and application support for an attached ADU addition to my main home. The ADU should include two bedrooms or more. Please prepare a complete, permit-ready drawing package suitable for submission to the relevant local authority and assist with the permit application process. The plans should clearly communicate the attached addition’s layout, dimensions, and required construction details.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261215-0815",
-   "t": "2026-12-15T08:15:39Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +1, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261215-1015",
    "t": "2026-12-15T10:15:55Z",
@@ -1513,6 +1547,13 @@
    "t": "2026-12-16T22:48:00Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-2345",
+   "t": "2026-12-16T23:45:59Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
