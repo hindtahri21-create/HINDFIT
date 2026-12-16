@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:53:15Z",
+ "updated": "2026-12-16T22:48:00Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1280,16 +1280,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40870431",
+   "kind": "freelance",
+   "title": "Reshape Existing 3D Model",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-design/Reshape-Existing-Model",
+   "found": "2026-12-16T22:48:00Z",
+   "posted": "2026-12-16",
+   "salary": "8.0–30.0 EUR (fixed price)",
+   "payment": 19,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 8.0–30.0 EUR fixed price, 19 bids so far.",
+   "desc": "I need an existing 3D model edited by resizing or reshaping specific parts to achieve a general visual style or look. I need to transform a 3d character model in T-Pose, the problem is that the neck is very hard for me to reshape and to turn the head in order to make the T-pose. Please adjust the model geometry cleanly while preserving the overall quality and usability of the original asset. The final deliverable sh…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261215-0558",
-   "t": "2026-12-15T05:58:08Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261215-0815",
    "t": "2026-12-15T08:15:39Z",
@@ -1489,6 +1504,13 @@
   {
    "id": "a-20261216-2153",
    "t": "2026-12-16T21:53:15Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-2248",
+   "t": "2026-12-16T22:48:00Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
