@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:58:55Z",
+ "updated": "2026-12-16T19:50:42Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1236,16 +1236,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40870248",
+   "kind": "freelance",
+   "title": "CAD Mechanical Design for School -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/CAD-Mechanical-Design-for-School",
+   "found": "2026-12-16T19:50:42Z",
+   "posted": "2026-12-16",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 12 bids so far.",
+   "desc": "I need detailed CAD drawings of a mechanical part or product design for a school presentation. The drawings should be clear and professional, suitable for academic submission. Requirements: - Expertise in CAD software (e.g., SolidWorks, AutoCAD) - Experience in mechanical design - Ability to create precise and detailed drawings - Strong attention to detail Ideal Skills and Experience: - Background in engineering or …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261214-2337",
-   "t": "2026-12-14T23:37:16Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261215-0158",
    "t": "2026-12-15T01:58:07Z",
@@ -1447,6 +1462,13 @@
    "t": "2026-12-16T18:58:55Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-1950",
+   "t": "2026-12-16T19:50:42Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
