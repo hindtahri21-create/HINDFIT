@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T07:16:06Z",
+ "updated": "2026-12-16T08:16:37Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1003,16 +1003,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40869394",
+   "kind": "freelance",
+   "title": "BrewLock Coffee Bag Clip | Mechanical Dials, Bambu 3MF & Physical Testing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-printing/BrewLock-Coffee-Bag-Clip-Mechanical",
+   "found": "2026-12-16T08:16:37Z",
+   "posted": "2026-12-16",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 55,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation, open worldwide. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 2 bids so far.",
+   "desc": "BrewLock Coffee Bag Clip | Mechanical Dials, Bambu 3MF & Physical Testing Fanuz Forge is commissioning one original, fully 3D-printable coffee bag clip for publication on our MakerWorld account. This is a fixed-price project covering parametric CAD, working prototypes, tested print files, documentation and exclusive rights to distribute the digital model. Apply only if you can personally print, assemble and test the…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40869318",
+   "kind": "freelance",
+   "title": "Complete Architectural Working Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/building-architecture/Complete-Architectural-Working-Drawings",
+   "found": "2026-12-16T08:16:37Z",
+   "posted": "2026-12-16",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 17 bids so far.",
+   "desc": "I need detailed architectural working drawings prepared for construction. The required deliverable is a full drawing set that includes architectural floor plans and elevations, along with doors, windows, finishes, dimensions, and sections. The drawings should be clear, accurate, and professionally formatted for practical use during the project.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261214-1021",
-   "t": "2026-12-14T10:21:40Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Remotive +0, Arbeitnow +13, Jobicy +2, RemoteOK +1, Himalayas +0, Freelancer.com +18",
-   "src": "worker"
-  },
   {
    "id": "a-20261214-1023",
    "t": "2026-12-14T10:23:52Z",
@@ -1214,6 +1251,13 @@
    "t": "2026-12-16T07:16:06Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-0816",
+   "t": "2026-12-16T08:16:37Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
