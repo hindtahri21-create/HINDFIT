@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:49:02Z",
+ "updated": "2026-12-16T18:58:55Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1214,16 +1214,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40870172",
+   "kind": "freelance",
+   "title": "Jewellery designer,cad designer",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/social-media-marketing/Jewellery-designer-cad-designer",
+   "found": "2026-12-16T18:58:55Z",
+   "posted": "2026-12-16",
+   "salary": "5000.0–10000.0 INR (fixed price)",
+   "payment": 7500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 5000.0–10000.0 INR fixed price, 2 bids so far.",
+   "desc": "Requires jewellery or cad designer only from surat",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261214-2124",
-   "t": "2026-12-14T21:24:14Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
-   "src": "worker"
-  },
   {
    "id": "a-20261214-2337",
    "t": "2026-12-14T23:37:16Z",
@@ -1425,6 +1440,13 @@
    "t": "2026-12-16T17:49:02Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261216-1858",
+   "t": "2026-12-16T18:58:55Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
