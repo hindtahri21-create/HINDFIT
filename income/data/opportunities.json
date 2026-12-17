@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:49:36Z",
+ "updated": "2026-12-17T18:59:21Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1538,16 +1538,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40872166",
+   "kind": "freelance",
+   "title": "Build Rideable Electric Scooter Prototype",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Build-Rideable-Electric-Scooter",
+   "found": "2026-12-17T18:59:21Z",
+   "posted": "2026-12-17",
+   "salary": "75000.0–150000.0 INR (fixed price)",
+   "payment": 112500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 75000.0–150000.0 INR fixed price, 14 bids so far.",
+   "desc": "I have CAD design files for an electric scooter and need them turned into a fully working, rideable prototype from scratch. At this stage, I only have the CAD files, so the work will include sourcing or specifying the required components and fabricating/assembling the scooter. The completed prototype must be safe and functional for teen riders to test, including an appropriate motor, battery, controller, wiring, bra…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40872088",
+   "kind": "freelance",
+   "title": "SOLIDWORKS CAM Templates for Plate Milling",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-cam/SOLIDWORKS-CAM-Templates-for-Plate",
+   "found": "2026-12-17T18:59:21Z",
+   "posted": "2026-12-17",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 22 bids so far.",
+   "desc": "I need help setting up Solidworks NC Shop Floor CAM for CNC Machining using a Haas VF3SS mill. Have used HSMWorks for past 5 years. Need help setting up CAD / CAM systems to support full Solidworks platform. The work should include: - Configurable CAM templates/setups that can be adapted to different plate sizes and feature layouts - Operations for common holes, pockets, contours, and facing where applicable - Appro…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261216-1313",
-   "t": "2026-12-16T13:13:46Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +2, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261216-1410",
    "t": "2026-12-16T14:10:41Z",
@@ -1749,6 +1786,13 @@
    "t": "2026-12-17T17:49:36Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261217-1859",
+   "t": "2026-12-17T18:59:21Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
