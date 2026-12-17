@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T04:58:27Z",
+ "updated": "2026-12-17T05:55:25Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1365,16 +1365,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40870886",
+   "kind": "freelance",
+   "title": "Convert Mechanical PDFs to CAD",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Convert-Mechanical-PDFs-CAD",
+   "found": "2026-12-17T05:55:25Z",
+   "posted": "2026-12-17",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 26 bids so far.",
+   "desc": "I need mechanical part or product drawings converted from PDF files into both editable 2D CAD drawings (DWG/DXF) and matching 3D models. The output should be accurate enough for design review and fitting, with dimensions, geometry, and key features reproduced clearly from the source drawings. Please ensure the 2D files remain fully editable and the 3D models align with the converted drawings.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261215-1944",
-   "t": "2026-12-15T19:44:41Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261215-2126",
    "t": "2026-12-15T21:26:57Z",
@@ -1576,6 +1591,13 @@
    "t": "2026-12-17T04:58:27Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261217-0555",
+   "t": "2026-12-17T05:55:25Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
