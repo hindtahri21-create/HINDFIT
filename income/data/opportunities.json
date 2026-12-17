@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:53:19Z",
+ "updated": "2026-12-17T16:56:27Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1494,16 +1494,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40871886",
+   "kind": "freelance",
+   "title": "Create 2D Manufacturing Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Create-Manufacturing-Drawings",
+   "found": "2026-12-17T16:56:27Z",
+   "posted": "2026-12-17",
+   "salary": "37500.0–75000.0 INR (fixed price)",
+   "payment": 56250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 37500.0–75000.0 INR fixed price, 24 bids so far.",
+   "desc": "I need professional 2D manufacturing drawings for mechanical parts. The finished drawings should clearly include all required dimensions and material details, ready to support fabrication and production. Please use standard mechanical drafting practices and deliver clean, accurate files in an appropriate CAD format, along with PDF drawings if applicable.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261216-1100",
-   "t": "2026-12-16T11:00:30Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
-   "src": "worker"
-  },
   {
    "id": "a-20261216-1157",
    "t": "2026-12-16T11:57:07Z",
@@ -1703,6 +1718,13 @@
   {
    "id": "a-20261217-1553",
    "t": "2026-12-17T15:53:19Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261217-1656",
+   "t": "2026-12-17T16:56:27Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
