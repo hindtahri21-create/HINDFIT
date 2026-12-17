@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:59:05Z",
+ "updated": "2026-12-17T15:53:19Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1472,16 +1472,31 @@
    "risk": "medium — unverified automatic match",
    "status": "new",
    "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40871819",
+   "kind": "freelance",
+   "title": "Realistic Nighttime Cityscape Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drawing/Realistic-Nighttime-Cityscape-Drawing",
+   "found": "2026-12-17T15:53:19Z",
+   "posted": "2026-12-17",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 77 bids so far.",
+   "desc": "I'm looking for a talented artist to create a detailed, realistic drawing of a nighttime cityscape based on a provided photo. The drawing should emphasize the beauty of city lights and reflections. Requirements: - High-resolution digital file - Realistic and detailed art style - Two silhouetted figures in the foreground sitting next to each other on the riverbank (I can provide more details) - Emphasis on city light…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261216-0918",
-   "t": "2026-12-16T09:18:44Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261216-1100",
    "t": "2026-12-16T11:00:30Z",
@@ -1683,6 +1698,13 @@
    "t": "2026-12-17T14:59:05Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261217-1553",
+   "t": "2026-12-17T15:53:19Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
