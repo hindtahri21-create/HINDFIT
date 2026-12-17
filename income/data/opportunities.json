@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:04:00Z",
+ "updated": "2026-12-17T02:57:23Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1343,16 +1343,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40870676",
+   "kind": "freelance",
+   "title": "Paying $150-700 per project to license your old mould, CAD and PCB files",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Paying-per-project-license-your",
+   "found": "2026-12-17T02:57:23Z",
+   "posted": "2026-12-17",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 75,
+   "reasons": "Matched: Siemens NX, plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 38 bids so far.",
+   "desc": "Buying licences to your OLD injection mould, CAD assembly and PCB project files (native files, for AI training). No new design work. We pay per complete project: - Injection mould tool design (full tool assembly + drawings + BOM): $500-700 - PCB project, 4-8 layer (schematic + layout + BOM, native Altium/KiCad/PADS): $150-250 - PCB 6-16 layer / HDI: $300-600 - Mechanical CAD assembly (native SolidWorks, Creo, NX, In…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261215-1358",
-   "t": "2026-12-15T13:58:17Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261215-1553",
    "t": "2026-12-15T15:53:19Z",
@@ -1554,6 +1569,13 @@
    "t": "2026-12-17T02:04:00Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261217-0257",
+   "t": "2026-12-17T02:57:23Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
