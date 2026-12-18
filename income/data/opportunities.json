@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:52:46Z",
+ "updated": "2026-12-18T13:10:19Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1692,16 +1692,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40868364",
+   "kind": "freelance",
+   "title": "Horological Engineer for Watch Movement Design and Prototype",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/mechanical-engineering/Horological-Engineer",
+   "found": "2026-12-18T13:10:19Z",
+   "posted": "2026-12-18",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 6 bids so far.",
+   "desc": "Designing a mechanical watch movement including the functional movement layout, gear train calculations, escapement design, selection of balance and hairspring components, and validation of the movement's mechanical operation. Deliverables include a physical metal prototype (any suitable alloy, open to the engineer's recommendation), along with final engineering drawings and calculations. Target timeline is one mont…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261217-0555",
-   "t": "2026-12-17T05:55:25Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261217-0716",
    "t": "2026-12-17T07:16:37Z",
@@ -1903,6 +1918,13 @@
    "t": "2026-12-18T11:52:46Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261218-1310",
+   "t": "2026-12-18T13:10:19Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
