@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T19:01:36Z",
+ "updated": "2026-12-18T19:54:45Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1780,16 +1780,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40874055",
+   "kind": "freelance",
+   "title": "Stone Cladding Shop Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/autocad/Stone-Cladding-Shop-Drawings",
+   "found": "2026-12-18T19:54:45Z",
+   "posted": "2026-12-18",
+   "salary": "2.0–8.0 USD (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 2.0–8.0 USD hourly, 19 bids so far.",
+   "desc": "External Natural Stone Cladding – Mechanical Fixing Shop Drawings We are looking for an experienced stone façade draftsman to prepare a complete professional shop drawing package for an external natural stone cladding project in the UAE. Scope of work: * Detailed façade elevations, plans and sections. * Mechanical fixing details using L-brackets, Z-brackets, Omega brackets and U-channels. * Stone panel layouts, join…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261217-1312",
-   "t": "2026-12-17T13:12:49Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261217-1410",
    "t": "2026-12-17T14:10:28Z",
@@ -1991,6 +2006,13 @@
    "t": "2026-12-18T19:01:36Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261218-1954",
+   "t": "2026-12-18T19:54:45Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
