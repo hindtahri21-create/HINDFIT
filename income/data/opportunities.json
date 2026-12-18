@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:10:19Z",
+ "updated": "2026-12-18T14:03:11Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1714,16 +1714,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40873610",
+   "kind": "freelance",
+   "title": "Pod Site Survey and AutoCAD Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Pod-Site-Survey-AutoCAD-Drawings",
+   "found": "2026-12-18T14:03:11Z",
+   "posted": "2026-12-18",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 0 bids so far.",
+   "desc": "I need a site visit to survey an installed pod and produce accurate AutoCAD documentation. The drawings should show the overall layout with all installed items, supported by a 3D model and coordinated 2D drawings. Please include the pod’s electrical installation details, including: - Cable routes, wire labels, and connection points - Power supply, breakers, and distribution board details - Lights, switches, sockets,…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261217-0716",
-   "t": "2026-12-17T07:16:37Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261217-0816",
    "t": "2026-12-17T08:16:00Z",
@@ -1923,6 +1938,13 @@
   {
    "id": "a-20261218-1310",
    "t": "2026-12-18T13:10:19Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261218-1403",
+   "t": "2026-12-18T14:03:11Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
