@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T20:47:44Z",
+ "updated": "2026-12-19T21:45:05Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2057,16 +2057,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "him-httpshimalayasappcompanieswesternpartiti",
+   "kind": "job",
+   "title": "BIM Designer",
+   "org": "Western Partitions Inc.",
+   "location": "United States",
+   "remote": true,
+   "url": "https://himalayas.app/companies/western-partitions-inc/jobs/bim-designer?utm_source=api",
+   "found": "2026-12-19T21:45:05Z",
+   "posted": "2026-12-19",
+   "salary": "",
+   "contact": "",
+   "score": 48,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation, offers visa/relocation support. Watch out: asks for a senior level. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "BIM-Designer BIM-Modeler CAD-Designer VDC-Designer Revit-Designer BIM Designer Location: Remote or Wilsonville, OR Western Partitions, Inc. BIM Designer Location: Remote or Wilsonville, OR Western Partitions, Inc. (WPI) is one of the largest and most reputable interior and exterior contracting firms in the US. WPI provides superior contracting services for drywall, prefabrication, metal studs, acoustical systems, wa…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40875464",
+   "kind": "freelance",
+   "title": "Construction-Ready Home CAD Plans",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Construction-Ready-Home-CAD-Plans",
+   "found": "2026-12-19T21:45:05Z",
+   "posted": "2026-12-19",
+   "salary": "750.0–1500.0 USD (fixed price)",
+   "payment": 1125,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 750.0–1500.0 USD fixed price, 68 bids so far.",
+   "desc": "I need construction-ready CAD plans for a new home, based on my rough sketch with room ideas and sizes. The completed drawing set should include architectural, structural, electrical and plumbing drawings, with the details needed to support construction. Please turn my initial concept into clear, coordinated plans that are accurate and ready to use on site. simple rectangular Southwestern footprint with uniform para…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261218-1550",
-   "t": "2026-12-18T15:50:26Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261218-1650",
    "t": "2026-12-18T16:50:53Z",
@@ -2268,6 +2302,13 @@
    "t": "2026-12-19T20:47:44Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261219-2145",
+   "t": "2026-12-19T21:45:05Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +1",
    "src": "worker"
   }
  ]
