@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:15:43Z",
+ "updated": "2026-12-19T02:03:34Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1824,16 +1824,72 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "arb-seniorstructuresdesignengineerallgenders",
+   "kind": "job",
+   "title": "Senior Structures Design Engineer (all genders)",
+   "org": "væridion",
+   "location": "Munich HQ",
+   "remote": false,
+   "url": "https://www.arbeitnow.com/jobs/companies/vaeridion/senior-structures-design-engineer-all-genders-munich-320666",
+   "found": "2026-12-19T02:03:34Z",
+   "posted": "2026-12-19",
+   "salary": "",
+   "contact": "",
+   "score": 58,
+   "reasons": "Matched: CATIA, automotive, CAD / drawings, mechanical design, technical documentation. Watch out: asks for a senior level, needs German. Found automatically on Arbeitnow (keyword match, not AI) — read the posting before applying.",
+   "desc": "Engineering Your Mission: As Senior Structures Design Engineer (all genders), you will be responsible for key structural design work for VÆRIDION’s CS-23 all-electric aircraft. You will develop lightweight, manufacturable, safe and certifiable airframe structures from concept through detailed design, prototype build, test support, and production-ready release. Your work will cover primary and secondary structures, m…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Arbeitnow"
+  },
+  {
+   "id": "fl-40874277",
+   "kind": "freelance",
+   "title": "Mechanical engineer: 3D-printable enclosure design + test print",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/Mechanical-engineer-printable-enclosure",
+   "found": "2026-12-19T02:03:34Z",
+   "posted": "2026-12-19",
+   "salary": "30.0–100.0 USD (fixed price)",
+   "payment": 65,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–100.0 USD fixed price, 13 bids so far.",
+   "desc": "I need a mechanical engineer to design a 3D-printable enclosure for my electronic device and test-print it to confirm it works. WHAT I NEED - A custom enclosure (two-part case or base + lid) sized to my device, with cutouts for its ports, buttons, LEDs/display and ventilation if needed. - Internal mounts or standoffs to hold the board securely, and a snap-fit or screw-fastened lid (heat-set inserts or self-tapping s…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40874272",
+   "kind": "freelance",
+   "title": "Evaluate Autodesk Inventor Add-In Usability",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/autodesk-inventor/Evaluate-Autodesk-Inventor-Add-Usability",
+   "found": "2026-12-19T02:03:34Z",
+   "posted": "2026-12-19",
+   "salary": "37500.0–75000.0 INR (fixed price)",
+   "payment": 56250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 37500.0–75000.0 INR fixed price, 2 bids so far.",
+   "desc": "I have a specific request: download the trial version of Autodesk Inventor along with the first add-in I have attached and put it through its paces in real-world use. The single goal is to judge how useful the add-in’s features are during everyday design tasks, especially while creating and editing 3D parts. Ease of use and overall convenience matter, but your primary lens should be practical value for actual design…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261217-1859",
-   "t": "2026-12-17T18:59:21Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
-   "src": "worker"
-  },
   {
    "id": "a-20261217-1950",
    "t": "2026-12-17T19:50:29Z",
@@ -2035,6 +2091,13 @@
    "t": "2026-12-19T01:15:43Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261219-0203",
+   "t": "2026-12-19T02:03:34Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
