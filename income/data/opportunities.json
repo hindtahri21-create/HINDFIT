@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:45:05Z",
+ "updated": "2026-12-19T22:44:36Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2098,16 +2098,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40875521",
+   "kind": "freelance",
+   "title": "Manufacturing-Ready Lounge Chair Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Manufacturing-Ready-Lounge-Chair",
+   "found": "2026-12-19T22:44:36Z",
+   "posted": "2026-12-19",
+   "salary": "10.0–30.0 USD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 USD fixed price, 15 bids so far.",
+   "desc": "I need a manufacturing-ready technical drawing of a lounge chair created from scratch, based on photos or sketches I will provide. The final drawing should include accurate measurements, detailed views, material and part specifications, and clear assembly details suitable for production. Please ensure the documentation is precise enough for a manufacturer to understand the chair’s construction and build it accuratel…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261218-1650",
-   "t": "2026-12-18T16:50:53Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261218-1746",
    "t": "2026-12-18T17:46:24Z",
@@ -2309,6 +2324,13 @@
    "t": "2026-12-19T21:45:05Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261219-2244",
+   "t": "2026-12-19T22:44:36Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
