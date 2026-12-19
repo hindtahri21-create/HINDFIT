@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:59:27Z",
+ "updated": "2026-12-19T13:50:57Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -1969,16 +1969,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40874981",
+   "kind": "freelance",
+   "title": "CAD Design Modification Specialist",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/CAD-Design-Modification-Specialist",
+   "found": "2026-12-19T13:50:57Z",
+   "posted": "2026-12-19",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 19 bids so far.",
+   "desc": "I need assistance modifying an existing CAD design. Tasks include: - Changing sizes, shapes, or dimensions - Adding or removing parts and features Current design is in a 3D CAD format (STEP, SolidWorks, Fusion 360, or Inventor). Ideal skills and experience: - Proficiency in 3D CAD software - Experience with design modification - Attention to detail and accuracy Looking forward to your proposals!",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40873595",
+   "kind": "freelance",
+   "title": "PHYSICAL PROTOTYPE NEEDED: Eczema-Friendly Waterproof Hair Wash Gloves",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/prototyping/Eczema-Friendly-Waterproof-Hair-Wash",
+   "found": "2026-12-19T13:50:57Z",
+   "posted": "2026-12-19",
+   "salary": "20.0–250.0 GBP (fixed price)",
+   "payment": 135,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 20.0–250.0 GBP fixed price, 64 bids so far.",
+   "desc": "I need specialised, reusable waterproof hair-washing gloves for adults with eczema that protect hands and forearms from water and shampoo while staying comfortable, gentle on sensitive skin, and practical for regular washing. A reference sketch/tech pack is attached; listed materials (such as silk) are examples only, not fixed requirements, and I am open to realistic, breathable waterproof alternatives recommended b…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261218-0721",
-   "t": "2026-12-18T07:21:21Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261218-0900",
    "t": "2026-12-18T09:00:54Z",
@@ -2180,6 +2217,13 @@
    "t": "2026-12-19T12:59:27Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261219-1350",
+   "t": "2026-12-19T13:50:57Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
