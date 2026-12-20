@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T01:13:33Z",
+ "updated": "2026-12-20T01:55:56Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2142,16 +2142,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40875625",
+   "kind": "freelance",
+   "title": "Precise SolidWorks Kettle Recreation",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-design/Precise-SolidWorks-Kettle-Recreation",
+   "found": "2026-12-20T01:55:56Z",
+   "posted": "2026-12-20",
+   "salary": "30.0–250.0 EUR (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 EUR fixed price, 44 bids so far.",
+   "desc": "I need a precise 3D recreation of an kettle built natively in SolidWorks 2022. You will photos as soon as we start. The model must be fully detailed: lid fit, handle connections, spout with its internal pour channel, etc",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261218-1954",
-   "t": "2026-12-18T19:54:45Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261218-2050",
    "t": "2026-12-18T20:50:39Z",
@@ -2351,6 +2366,13 @@
   {
    "id": "a-20261220-0113",
    "t": "2026-12-20T01:13:33Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261220-0155",
+   "t": "2026-12-20T01:55:56Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
