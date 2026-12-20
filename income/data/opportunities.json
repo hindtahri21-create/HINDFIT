@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:05:44Z",
+ "updated": "2026-12-20T17:58:21Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2252,16 +2252,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40876565",
+   "kind": "freelance",
+   "title": "Vehicle CAD Assemblies for Aero Analysis",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Vehicle-CAD-Assemblies-for-Aero",
+   "found": "2026-12-20T17:58:21Z",
+   "posted": "2026-12-20",
+   "salary": "1500.0–3000.0 USD (fixed price)",
+   "payment": 2250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: automotive, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–3000.0 USD fixed price, 26 bids so far.",
+   "desc": "CAD ASSEMBLY Looking for complete CAD assemblies of vehicles typically analyzed for aero/hydrodynamics—e.g., cars, bikes, motorcycles, ships, boats, aircraft, drones, or rockets. Ready for sale projects only.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261219-1145",
-   "t": "2026-12-19T11:45:18Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261219-1259",
    "t": "2026-12-19T12:59:27Z",
@@ -2461,6 +2476,13 @@
   {
    "id": "a-20261220-1705",
    "t": "2026-12-20T17:05:44Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261220-1758",
+   "t": "2026-12-20T17:58:21Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
