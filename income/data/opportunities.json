@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T03:54:56Z",
+ "updated": "2026-12-20T04:53:11Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2164,16 +2164,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40875734",
+   "kind": "freelance",
+   "title": "Sheet Metal Enclosure CAD Design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Sheet-Metal-Enclosure-CAD-Design",
+   "found": "2026-12-20T04:53:11Z",
+   "posted": "2026-12-20",
+   "salary": "750.0–1500.0 USD (fixed price)",
+   "payment": 1125,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 750.0–1500.0 USD fixed price, 17 bids so far.",
+   "desc": "I need a professional mechanical design engineer to develop a machine enclosure or cabinet from my sketch with main measurements. The work should include 3D modeling in SolidWorks, sheet metal design and development, and accurate 2D manufacturing drawings. The enclosure must incorporate ventilation, fans, or filter openings, along with mounting points for electrical parts or equipment. Required deliverables: - Solid…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261218-2248",
-   "t": "2026-12-18T22:48:13Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261218-2345",
    "t": "2026-12-18T23:45:01Z",
@@ -2375,6 +2390,13 @@
    "t": "2026-12-20T03:54:56Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261220-0453",
+   "t": "2026-12-20T04:53:11Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
