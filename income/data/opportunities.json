@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T21:04:54Z",
+ "updated": "2026-12-20T21:58:03Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2274,16 +2274,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "him-httpshimalayasappcompaniesehvertengineer",
+   "kind": "job",
+   "title": "Plumbing Design Engineer (Serbia)",
+   "org": "Ehvert Engineering Inc.",
+   "location": "Serbia",
+   "remote": true,
+   "url": "https://himalayas.app/companies/ehvert-engineering-inc/jobs/plumbing-design-engineer-serbia?utm_source=api",
+   "found": "2026-12-20T21:58:03Z",
+   "posted": "2026-12-20",
+   "salary": "",
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: mechanical design, technical documentation. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "Plumbing-Design-Engineering Plumbing-Engineer Mechanical-Engineer BIM-Engineer Design-Engineer Plumbing Design Engineer (Serbia) Location: Serbia, Remote Industry: Mission-Critical Facilities, Data Centers Employment Type: Full-time employment in Serbia through an Employer of Record (EOR) Ehvert Mission Critical, a business unit within Salas O’Brien, is seeking experienced Plumbing Designers to support the design, m…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40876783",
+   "kind": "freelance",
+   "title": "Turnkey Diesel Diagnostic Prototype Assembly",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/electrical-engineering/Turnkey-Diesel-Diagnostic-Prototype",
+   "found": "2026-12-20T21:58:03Z",
+   "posted": "2026-12-20",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 55,
+   "reasons": "Matched: automotive, CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 31 bids so far.",
+   "desc": "Hello, I am developing a portable diagnostic instrument for the 7.3L Ford Power Stroke diesel engine. I have an electrical engineer currently completing the electronic design, schematics and bill of materials. I am looking for a Florida area company that can take the completed design and handle the physical prototype assembly. I need someone who can: * Purchase all components from the supplied bill of materials. * A…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261219-1545",
-   "t": "2026-12-19T15:45:39Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261219-1650",
    "t": "2026-12-19T16:50:46Z",
@@ -2485,6 +2519,13 @@
    "t": "2026-12-20T21:04:54Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261220-2158",
+   "t": "2026-12-20T21:58:03Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +1",
    "src": "worker"
   }
  ]
