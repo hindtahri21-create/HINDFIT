@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:59:30Z",
+ "updated": "2026-12-21T16:59:18Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2535,16 +2535,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40877941",
+   "kind": "freelance",
+   "title": "SolidWorks CAD Designer for Quadruped Robot Body and Mechanical Integration",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/SolidWorks-CAD-Designer-for-Quadruped",
+   "found": "2026-12-21T16:59:18Z",
+   "posted": "2026-12-21",
+   "salary": "10.0–30.0 USD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 70,
+   "reasons": "Matched: Siemens NX, CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 USD fixed price, 25 bids so far.",
+   "desc": "I’m looking for an experienced SolidWorks designer to develop the body and internal structure of a physical quadruped robot, integrating existing legs, a motorized eye assembly and two retractable motorized props. This project involves mechanical design, CAD reconstruction and preparation for fabrication. SolidWorks is the required CAD program, with editable native parts and assemblies compatible with SolidWorks 202…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261220-0709",
-   "t": "2026-12-20T07:09:41Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261220-0758",
    "t": "2026-12-20T07:58:16Z",
@@ -2746,6 +2761,13 @@
    "t": "2026-12-21T15:59:30Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +3",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261221-1659",
+   "t": "2026-12-21T16:59:18Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
