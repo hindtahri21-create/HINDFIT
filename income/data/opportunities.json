@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T15:04:10Z",
+ "updated": "2026-12-21T15:59:30Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2469,16 +2469,75 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40877902",
+   "kind": "freelance",
+   "title": "UAV CAD, CFD and FEA Design including material selection",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/UAV-CAD-CFD-FEA-Design",
+   "found": "2026-12-21T15:59:30Z",
+   "posted": "2026-12-21",
+   "salary": "12500.0–37500.0 INR (fixed price)",
+   "payment": 25000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 12500.0–37500.0 INR fixed price, 9 bids so far.",
+   "desc": "I need complete UAV design and engineering support for personal use, focused on long-distance monitoring or inspection applications. The scope covers both fixed-wing VTOL and fixed-wing UAV configurations across different MTOW categories. I need the full CAD design along with aerodynamic and structural analysis, including CFD and FEA. The final deliverables should include the complete design files, material selectio…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40877879",
+   "kind": "freelance",
+   "title": "Modify the Open-Source Tangara Music Player into 1 REWIND Prototype",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/electronics/Modify-the-Open-Source-Tangara",
+   "found": "2026-12-21T15:59:30Z",
+   "posted": "2026-12-21",
+   "salary": "150.0–300.0 USD (fixed price)",
+   "payment": 225,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 38,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Watch out: asks for a senior level. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 150.0–300.0 USD fixed price, 41 bids so far.",
+   "desc": "I'm building REWIND, a palm-sized offline music player with no Wi-Fi and no streaming. I need 1 working prototype unit to film for a crowdfunding campaign. Start from the Tangara, an open-hardware, open-source music player. It already has the click wheel, side buttons, 3.5 mm headphone jack, USB-C, microSD, FLAC/MP3 playback, rechargeable battery and offline playback. Because its hardware and software are open, you …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40877281",
+   "kind": "freelance",
+   "title": "Update 3D Models and Assemblies",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Update-Models-Assemblies",
+   "found": "2026-12-21T15:59:30Z",
+   "posted": "2026-12-21",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 5 bids so far.",
+   "desc": "I need an existing mechanical design updated, with a focus on 3D product models and assembly drawings. The work will involve revising the current design accurately in SOLIDWORKS and delivering clear, usable models and drawings that reflect the updated assembly. The final deliverables should be suitable for review, further product development, and manufacturing preparation where needed.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261220-0548",
-   "t": "2026-12-20T05:48:32Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261220-0709",
    "t": "2026-12-20T07:09:41Z",
@@ -2680,6 +2739,13 @@
    "t": "2026-12-21T15:04:10Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261221-1559",
+   "t": "2026-12-21T15:59:30Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +3",
    "src": "worker"
   }
  ]
