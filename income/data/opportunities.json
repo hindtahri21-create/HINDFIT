@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:16:41Z",
+ "updated": "2026-12-22T14:17:26Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2708,16 +2708,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40879289",
+   "kind": "freelance",
+   "title": "Production Part Shop Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Production-Part-Shop-Drawing",
+   "found": "2026-12-22T14:17:26Z",
+   "posted": "2026-12-22",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 10 bids so far.",
+   "desc": "I need a complete machine-shop drawing for a single part that will be used in a production machine or product. The finished deliverable should be clear and ready for manufacturing, with all required dimensions, tolerances, material specifications, finishes, and any other notes needed by the machine shop to produce the part accurately. Please provide the drawing in a standard professional format suitable for fabricat…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-0303",
-   "t": "2026-12-21T03:03:57Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-0408",
    "t": "2026-12-21T04:08:23Z",
@@ -2919,6 +2934,13 @@
    "t": "2026-12-22T13:16:41Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261222-1417",
+   "t": "2026-12-22T14:17:26Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
