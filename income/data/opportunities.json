@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T10:58:10Z",
+ "updated": "2026-12-22T11:55:48Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2642,16 +2642,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40879029",
+   "kind": "freelance",
+   "title": "Detailed 3D Model From Image",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-print-design/Detailed-Model-From-Image",
+   "found": "2026-12-22T11:55:48Z",
+   "posted": "2026-12-22",
+   "salary": "600.0–650.0 INR (fixed price)",
+   "payment": 625,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: automotive, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–650.0 INR fixed price, 1 bids so far.",
+   "desc": "I need a very detailed 3D printable decorative figurine or model created from an image of an object, building, or vehicle. The model should be suitable for close-up display, with accurate proportions, refined surface details, and any small visible features captured carefully. I want a printed model along with file Please provide the final 3D-print-ready file in a suitable format such as STL, with clean geometry and …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261220-2350",
-   "t": "2026-12-20T23:50:33Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-0143",
    "t": "2026-12-21T01:43:48Z",
@@ -2853,6 +2868,13 @@
    "t": "2026-12-22T10:58:10Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261222-1155",
+   "t": "2026-12-22T11:55:48Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
