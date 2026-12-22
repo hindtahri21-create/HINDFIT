@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T03:03:08Z",
+ "updated": "2026-12-22T04:01:44Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2601,16 +2601,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "arb-seniorpcbdesignengineerzurich216549",
+   "kind": "job",
+   "title": "Senior PCB Design Engineer",
+   "org": "Destinusgroup",
+   "location": "Zürich, Switzerland",
+   "remote": false,
+   "url": "https://www.arbeitnow.ch/jobs/companies/destinusgroup/senior-pcb-design-engineer-zurich-216549",
+   "found": "2026-12-22T04:01:44Z",
+   "posted": "2026-12-22",
+   "salary": "",
+   "contact": "",
+   "score": 38,
+   "reasons": "Matched: automotive, mechanical design, technical documentation, open worldwide. Watch out: asks for a senior level. Found automatically on Arbeitnow (keyword match, not AI) — read the posting before applying.",
+   "desc": "Aviation & Aerospace R&D & Engineering Imagine this, you take ownership of complex electronic hardware, transforming technical requirements into reliable, high-performance flight computers. As a Senior PCB Design Engineer at Destinus, you will drive hardware development from concept to validation, working alongside multidisciplinary engineering teams to ensure seamless system integration. This is a hands-on role whe…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Arbeitnow"
+  },
+  {
+   "id": "fl-40878490",
+   "kind": "freelance",
+   "title": "Automated Sheet Metal Tray Rack Design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/automation/Automated-Sheet-Metal-Tray-Rack",
+   "found": "2026-12-22T04:01:44Z",
+   "posted": "2026-12-22",
+   "salary": "750.0–1500.0 USD (fixed price)",
+   "payment": 1125,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 750.0–1500.0 USD fixed price, 37 bids so far.",
+   "desc": "I need a complete design for an automated sheet metal blank racking system that stores light gauge steel sheets on 50 removable trays. The finished machine may be up to 25 ft tall. Each tray must measure 48 in. x 126 in. and safely support up to 2,000 lbs. The system needs to bring selected trays down to a working height, where sheets can be removed from the tray. trays must have sides on to accommodate up to two in…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261220-1705",
-   "t": "2026-12-20T17:05:44Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261220-1758",
    "t": "2026-12-20T17:58:21Z",
@@ -2812,6 +2846,13 @@
    "t": "2026-12-22T03:03:08Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261222-0401",
+   "t": "2026-12-22T04:01:44Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
