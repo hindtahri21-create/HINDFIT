@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:02:18Z",
+ "updated": "2026-12-22T17:55:23Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2796,16 +2796,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "him-httpshimalayasappcompaniespantheonelectr",
+   "kind": "job",
+   "title": "R & D Design Engineer",
+   "org": "Pantheon Electric",
+   "location": "United States",
+   "remote": true,
+   "url": "https://himalayas.app/companies/pantheon-electric/jobs/r-d-design-engineer?utm_source=api",
+   "found": "2026-12-22T17:55:23Z",
+   "posted": "2026-12-22",
+   "salary": "",
+   "contact": "",
+   "score": 85,
+   "reasons": "Matched: CATIA, Siemens NX, CAD / drawings, mechanical design, technical documentation. Watch out: asks for a senior level. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "Design-Engineer R&D-Engineer Product-Development-Engineer Mechanical-Engineer The R&D Design Engineer will be responsible for the development, design, validation and continuous improvement of products and engineered solutions from concept through production release. The R&D Design Engineer will be responsible for the development, design, validation and continuous improvement of products and engineered solutions from…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-0613",
-   "t": "2026-12-21T06:13:14Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-0741",
    "t": "2026-12-21T07:41:45Z",
@@ -3007,6 +3019,13 @@
    "t": "2026-12-22T17:02:18Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261222-1755",
+   "t": "2026-12-22T17:55:23Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +0",
    "src": "worker"
   }
  ]
