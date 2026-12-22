@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:55:48Z",
+ "updated": "2026-12-22T13:16:41Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2664,16 +2664,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40879187",
+   "kind": "freelance",
+   "title": "Static Structural Analysis & Mechanical Engineering Simulation using CalculiX",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/Static-Structural-Analysis-Mechanical",
+   "found": "2026-12-22T13:16:41Z",
+   "posted": "2026-12-22",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 22 bids so far.",
+   "desc": "Static Structural Analysis & Mechanical Engineering Simulation using CalculiX Project Overview I am looking for an experienced Mechanical Engineer / FEA Specialist to help with a static structural analysis and sizing project using CalculiX and Gmsh. The project involves evaluating a real mechanical component under specified loading conditions and determining whether the design meets the required engineering criteria…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40879125",
+   "kind": "freelance",
+   "title": "Simple Decorative 3D Model",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-print-design/Simple-Decorative-Model",
+   "found": "2026-12-22T13:16:41Z",
+   "posted": "2026-12-22",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 13 bids so far.",
+   "desc": "I need a 3D model for 3D printing: a decorative item or sculpture with simple, clean shapes. The final design should be print-ready, with clean geometry suitable for reliable 3D printing.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-0143",
-   "t": "2026-12-21T01:43:48Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-0303",
    "t": "2026-12-21T03:03:57Z",
@@ -2875,6 +2912,13 @@
    "t": "2026-12-22T11:55:48Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261222-1316",
+   "t": "2026-12-22T13:16:41Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
