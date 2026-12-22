@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:17:26Z",
+ "updated": "2026-12-22T15:59:51Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2730,16 +2730,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40879385",
+   "kind": "freelance",
+   "title": "Precision CAD Assembly Adjustments",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Precision-CAD-Assembly-Adjustments",
+   "found": "2026-12-22T15:59:51Z",
+   "posted": "2026-12-22",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 60,
+   "reasons": "Matched: Siemens NX, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 25 bids so far.",
+   "desc": "Looking for an experienced CAD engineer to make minor adjustments to an existing 3D mechanical assembly. Budget: 40 USD The task involves: - Modifying dimensions of existing STEP models (4 variants of the same mechanical assembly). - Adjusting mating components while preserving their original fit and functionality. - Making minor surface modifications where necessary. - Delivering updated STEP files and editable CAD…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40879418",
+   "kind": "freelance",
+   "title": "2BHK Carpentry Working Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/BHK-Carpentry-Working-Drawings",
+   "found": "2026-12-22T15:59:51Z",
+   "posted": "2026-12-22",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 11 bids so far.",
+   "desc": "Title: Carpentry working drawings and false ceiling plan, small 2BHK apartment Description: I need working drawings for a small 2BHK apartment. My design intent is ready, I need it drawn properly for the carpenter. Scope, 8 carpentry items: 1. Master bedroom TV wall unit 2. Master bedroom wardrobe 3. Master bedroom additional storage unit 4. Guest bedroom wardrobe 5. Guest bedroom study table 6. Living room pooja un…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-0408",
-   "t": "2026-12-21T04:08:23Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-0513",
    "t": "2026-12-21T05:13:16Z",
@@ -2941,6 +2978,13 @@
    "t": "2026-12-22T14:17:26Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261222-1559",
+   "t": "2026-12-22T15:59:51Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
