@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T07:25:08Z",
+ "updated": "2026-12-23T09:01:55Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2859,16 +2859,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40880419",
+   "kind": "freelance",
+   "title": "Scan-to-CAD Cast Part Model",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Scan-CAD-Cast-Part-Model",
+   "found": "2026-12-23T09:01:55Z",
+   "posted": "2026-12-23",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 85,
+   "reasons": "Matched: CATIA, Siemens NX, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 45 bids so far.",
+   "desc": "Description: We need an experienced Reverse Engineering / CAD specialist to convert our 3D scan into a clean, watertight, manufacturing-ready CAD model matching the physical object as-scanned / nominal. Scope Boundaries (Important): Part model only — no mold design. Do not create cavities, cores, slides, lifters, runners, parting surfaces, or mold bases. No shrinkage allowance. Model strictly as per the object (1:1 …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-2153",
-   "t": "2026-12-21T21:53:50Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-2252",
    "t": "2026-12-21T22:52:22Z",
@@ -3068,6 +3083,13 @@
   {
    "id": "a-20261223-0725",
    "t": "2026-12-23T07:25:08Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261223-0901",
+   "t": "2026-12-23T09:01:55Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
