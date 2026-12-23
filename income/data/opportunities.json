@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T05:58:57Z",
+ "updated": "2026-12-23T07:25:08Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2837,16 +2837,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40878658",
+   "kind": "freelance",
+   "title": "3D CAD Product Design – Complete 26-Letter Magnetic Alphabet (Staged Project) for injection moulding",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-art/Custom-Bubble-Alphabet-Design",
+   "found": "2026-12-23T07:25:08Z",
+   "posted": "2026-12-23",
+   "salary": "250.0–750.0 AUD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 60,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 AUD fixed price, 146 bids so far.",
+   "desc": "Custom 3D Bubble Alphabet Design – Injection Moulding & Magnetic Children’s Product I am developing a premium range of custom magnetic alphabet letters for my Australian children’s brand, Tully & May. I am looking for an experienced 3D CAD product designer with experience designing physical products for plastic injection moulding. Initial project: Design three uppercase letters (A, S and M) for manufacturer assessme…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-2055",
-   "t": "2026-12-21T20:55:27Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-2153",
    "t": "2026-12-21T21:53:50Z",
@@ -3048,6 +3063,13 @@
    "t": "2026-12-23T05:58:57Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261223-0725",
+   "t": "2026-12-23T07:25:08Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
