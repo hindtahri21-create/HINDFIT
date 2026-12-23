@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:01:55Z",
+ "updated": "2026-12-23T10:01:22Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2881,16 +2881,50 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "arb-seniorproductdesignengineerbatterseapowe",
+   "kind": "job",
+   "title": "Senior Product Design Engineer",
+   "org": "Sharkninjaoperatingllc",
+   "location": "Battersea Power Station",
+   "remote": false,
+   "url": "https://www.arbeitnow.co.uk/jobs/companies/sharkninjaoperatingllc/senior-product-design-engineer-battersea-power-station-485000",
+   "found": "2026-12-23T10:01:22Z",
+   "posted": "2026-12-23",
+   "salary": "",
+   "contact": "",
+   "score": 43,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings, mechanical design. Watch out: asks for a senior level. Found automatically on Arbeitnow (keyword match, not AI) — read the posting before applying.",
+   "desc": "10500 - Engineering NPD About Us &nbsp; SharkNinja&nbsp;is a global product design and technology company, with a diversified portfolio of 5-star rated lifestyle solutions that positively&nbsp;impact&nbsp;people’s lives in homes around the world. Powered by two trusted, global brands, Shark and Ninja , the company has a proven&nbsp;track record&nbsp;of bringing disruptive innovation to market and developing one cons…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Arbeitnow"
+  },
+  {
+   "id": "fl-40880479",
+   "kind": "freelance",
+   "title": "WristStress strap mechanical design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/mechanical-design/WristStress-strap-mechanical-design",
+   "found": "2026-12-23T10:01:22Z",
+   "posted": "2026-12-23",
+   "salary": "249.0–250.0 USD (fixed price)",
+   "payment": 250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 249.0–250.0 USD fixed price, 27 bids so far.",
+   "desc": "WristStress strap mechanical design Private project for Hodac @Mdesigner1, as agreed in messages. Fixed price USD 250 total. Milestones: 1. Concept - USD 50 2. Final CAD - USD 100 3. STEP, drawings and DFM - USD 100 Deliverables: native SolidWorks, STEP, STL, dimensioned technical drawings, DFM for TPU MJF/SLS and LSR. Reasonable revision rounds included during concept phase until concept approval. Start: when the f…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261221-2252",
-   "t": "2026-12-21T22:52:22Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261221-2348",
    "t": "2026-12-21T23:48:35Z",
@@ -3092,6 +3126,13 @@
    "t": "2026-12-23T09:01:55Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261223-1001",
+   "t": "2026-12-23T10:01:22Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
