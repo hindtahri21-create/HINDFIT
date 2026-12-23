@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:01:08Z",
+ "updated": "2026-12-23T17:56:13Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2988,16 +2988,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40880999",
+   "kind": "freelance",
+   "title": "Complete Mould for Engineering Plastics",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Complete-Mould-for-Engineering-Plastics",
+   "found": "2026-12-23T17:56:13Z",
+   "posted": "2026-12-23",
+   "salary": "37500.0–75000.0 INR (fixed price)",
+   "payment": 56250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 37500.0–75000.0 INR fixed price, 18 bids so far.",
+   "desc": "I need a complete injection mould designed for producing a part in an engineering plastic such as nylon or polycarbonate. The mould design should account for the material’s processing requirements and provide all information needed for manufacture, including the mould layout, parting line, gating and runner system, cooling approach, ejection system, and detailed component drawings. Please provide editable CAD files …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40880983",
+   "kind": "freelance",
+   "title": "3D CAD for Gaming Gear",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/CAD-for-Gaming-Gear",
+   "found": "2026-12-23T17:56:13Z",
+   "posted": "2026-12-23",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 101 bids so far.",
+   "desc": "I need detailed 3D CAD files for a gaming controller and gaming headset, both to be manufactured from plastic or rubber. Requirements: - 3D CAD files for a gaming controller and gaming headset - Designs should be suitable for plastic or rubber manufacturing - High precision and accuracy in measurements - Experience in designing ergonomic and functional gaming products Ideal Skills: - Proficiency in CAD software (e.g…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261222-0726",
-   "t": "2026-12-22T07:26:19Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261222-0901",
    "t": "2026-12-22T09:01:49Z",
@@ -3199,6 +3236,13 @@
    "t": "2026-12-23T17:01:08Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261223-1756",
+   "t": "2026-12-23T17:56:13Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
