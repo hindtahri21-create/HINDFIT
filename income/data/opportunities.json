@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T14:18:52Z",
+ "updated": "2026-12-23T15:59:34Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -2922,16 +2922,75 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40880897",
+   "kind": "freelance",
+   "title": "Geomagic CAD Model of Medical Item -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Geomagic-CAD-Model-Medical-Item-40880897",
+   "found": "2026-12-23T15:59:34Z",
+   "posted": "2026-12-23",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 39 bids so far.",
+   "desc": "I need a 3D CAD model created in Geomagic from scan data of a medical or dental item. The finished model should be CNC-ready and used for CNC machining. Requirements: - Convert scan data into a clean 3D CAD model - Proficiency in Geomagic and CNC machining processes - Experience with medical or dental modeling is a plus Ideal Skills: - CAD modeling - Attention to detail - Previous experience with similar projects Lo…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40880896",
+   "kind": "freelance",
+   "title": "Geomagic CAD Model of Medical Item",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Geomagic-CAD-Model-Medical-Item",
+   "found": "2026-12-23T15:59:34Z",
+   "posted": "2026-12-23",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 55 bids so far.",
+   "desc": "I need a 3D CAD model created in Geomagic from scan data of a medical or dental item. The finished model should be CNC-ready and used for CNC machining. Requirements: - Convert scan data into a clean 3D CAD model - Proficiency in Geomagic and CNC machining processes - Experience with medical or dental modeling is a plus Ideal Skills: - CAD modeling - Attention to detail - Previous experience with similar projects Lo…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40880860",
+   "kind": "freelance",
+   "title": "Modify Architectural PDF Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/building-designer/Modify-Architectural-PDF-Drawings",
+   "found": "2026-12-23T15:59:34Z",
+   "posted": "2026-12-23",
+   "salary": "3000.0–5000.0 INR (fixed price)",
+   "payment": 4000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 3000.0–5000.0 INR fixed price, 25 bids so far.",
+   "desc": "We need someone to adjust an existing architect drawing. We only have the drawing as a PDF; the original DWG file is not available, so you will need to work from the PDF. Details of the required changes and the PDF will be shared with shortlisted freelancers.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261222-0503",
-   "t": "2026-12-22T05:03:25Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261222-0559",
    "t": "2026-12-22T05:59:27Z",
@@ -3133,6 +3192,13 @@
    "t": "2026-12-23T14:18:52Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261223-1559",
+   "t": "2026-12-23T15:59:34Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +3",
    "src": "worker"
   }
  ]
