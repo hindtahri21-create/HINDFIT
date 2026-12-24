@@ -238,7 +238,7 @@ textarea{min-height:120px;resize:vertical}
 .bars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(var(--saf),var(--maj));min-height:3px}
 .log{font-size:13.5px;border-bottom:1px solid #ffffff0a;padding:10px 0}.log b{color:var(--saf);font-weight:600}
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px}.sec-h h3{font-size:18px}
-nav{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:#0f1628eb;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff14;border-radius:26px;padding:6px;box-shadow:0 12px 36px #000a;max-width:560px;margin:0 auto}
+nav{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:#0f1628eb;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffff14;border-radius:26px;padding:6px;box-shadow:0 12px 36px #000a;max-width:560px;margin:0 auto}
 nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;padding:7px 0;border-radius:20px;min-height:52px;position:relative}
 nav a.on{color:#fff;background:linear-gradient(135deg,#4b6bff,#3b5af0)}nav svg{width:22px;height:22px}
 nav .bdg{position:absolute;top:4px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--saf);color:#1b1205;font-size:11px;line-height:18px;text-align:center}
@@ -330,6 +330,14 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
   <div class="grid mini" id="ctk"></div><p class="note" id="ctk2" style="margin:8px 2px 0"></p>
   <div class="chips" id="ctf" style="margin-top:14px"></div>
   <div id="ctl" style="margin-top:12px"></div>
+</section>
+
+<section class="view" id="v-pitch">
+  <h2 class="title">Pitch clients</h2>
+  <p class="sub">Offer your CAD help to companies as a freelancer. Read the message, change what you want, then open it in Gmail and press send.</p>
+  <div class="chips" id="ptf"></div>
+  <div id="ptl" style="margin-top:12px"></div>
+  <button class="btn ghost" type="button" data-add="client">+ Add a company</button>
 </section>
 
 <section class="view" id="v-studio">
@@ -478,6 +486,7 @@ details summary{cursor:pointer;color:#b9c6ff;min-height:32px}
 <nav id="nav">
   <a href="#dashboard" data-n="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Home</a>
   <a href="#contacts" data-n="emails"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg>Emails<span class="bdg" id="b-find" hidden></span></a>
+  <a href="#pitch" data-n="pitch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg>Pitch<span class="bdg" id="b-pitch" hidden></span></a>
   <a href="#jobs" data-n="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Jobs</a>
   <a href="#email" data-n="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send<span class="bdg" id="b-send" hidden></span></a>
   <a href="#profile" data-n="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</a>
@@ -521,9 +530,9 @@ function hydrate(){if(!PWA)return;for(const el of document.querySelectorAll('[da
 const noAI=()=>PWA?'Add your Anthropic API key in Settings to use AI':'AI is not available in this view';
 
 /* ---------- routing ---------- */
-const VIEWS=['dashboard','contacts','jobs','freelance','clients','email','income','profile','studio','agents','prefs'];
+const VIEWS=['dashboard','contacts','pitch','jobs','freelance','clients','email','income','profile','studio','agents','prefs'];
 const GROUP={find:[['jobs','Jobs'],['freelance','Freelance'],['clients','Clients']],me:[['profile','Profile'],['income','Money'],['studio','Write'],['agents','Agents'],['prefs','Settings']]};
-const navOf=v=>v==='dashboard'?'home':v==='contacts'?'emails':GROUP.find.some(g=>g[0]===v)?'find':v==='email'?'send':'me';
+const navOf=v=>v==='dashboard'?'home':v==='contacts'?'emails':v==='pitch'?'pitch':GROUP.find.some(g=>g[0]===v)?'find':v==='email'?'send':'me';
 const lastIn={find:'jobs',me:'profile'};
 let curView='dashboard';
 function route(){
@@ -535,7 +544,7 @@ function route(){
 }
 function renderSeg(){
   const cnt={contacts:()=>S.opps.filter(o=>/@/.test(o.contact||'')&&ctStatus(o).st==='new').length,jobs:()=>S.opps.filter(o=>o.kind==='job'&&(!o.status||o.status==='new')).length,
-    freelance:()=>S.opps.filter(o=>(o.kind==='freelance'||o.kind==='translation')&&(!o.status||o.status==='new')).length,clients:()=>S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&o.status!=='dismissed').length};
+    freelance:()=>S.opps.filter(o=>(o.kind==='freelance'||o.kind==='translation')&&(!o.status||o.status==='new')).length,clients:()=>S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&!isPitch(o)&&o.status!=='dismissed').length};
   for(const el of document.querySelectorAll('.seg[data-group]')){
     el.innerHTML=GROUP[el.dataset.group].map(([v,l])=>{const c=cnt[v]?cnt[v]():0;return `<a href="#${v}" class="${v===curView?'on':''}">${l}${c?`<span>${c}</span>`:''}</a>`}).join('');
   }
@@ -599,6 +608,8 @@ function renderDash(){
   if(ready)T.push(['c-ok','send',`${ready} message${ready>1?'s':''} ready to send`,'Approved — one tap to send with your CV','#email','approved']);
   if(drafts)T.push(['c-maj','mail',`${drafts} message${drafts>1?'s':''} to read and approve`,'Check the text before it goes out','#email','draft']);
   if(toDecide)T.push(['c-sky','mail',`${toDecide} company email${toDecide>1?'s':''} waiting`,'Emails tab: send your CV or not','#contacts']);
+  const pt=S.opps.filter(o=>isPitch(o)&&ptState(o).st==='todo').length;
+  if(pt)T.push(['c-ok','send',`${pt} freelance pitch${pt>1?'es':''} ready`,'Open in Gmail and press send','#pitch']);
   if(strong)T.push(['c-saf','star',`${strong} strong job match${strong>1?'es':''}`,'Score 70% or more','#jobs']);
   if(!T.length)T.push(['c-ok','ok','All done for now','New emails and jobs arrive every day','#contacts']);
   $('#todo').innerHTML=T.map(([c,i,t,d,h,em])=>`<a class="todo" href="${h}" ${em?`data-em="${em}"`:''}><span class="ic ${c}">${ICON[i]}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><span class="go">›</span></a>`).join('');
@@ -658,7 +669,7 @@ function renderOpps(){
   else if(fState.job!=='all')jobs=jobs.filter(o=>o.status===fState.job);
   jobs.sort((a,b)=>(b.score||0)-(a.score||0));
   $('#jobl').innerHTML=jobs.length?jobs.map(oppCard).join(''):(fState.job==='companies'?'<div class="empty">No companies yet. Each one added has a published recruitment email and its source.</div>':'<div class="empty">No jobs here yet. The background worker adds new ones on each run.</div>');
-  const cl=S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&o.status!=='dismissed').sort((a,b)=>(b.score||0)-(a.score||0));
+  const cl=S.opps.filter(o=>(o.kind==='client'||o.kind==='content')&&!isPitch(o)&&o.status!=='dismissed').sort((a,b)=>(b.score||0)-(a.score||0));
   $('#clil').innerHTML=cl.length?cl.map(oppCard).join(''):'<div class="empty">No client leads yet.</div>';
   const ff=[['all','All'],['freelance','Freelance'],['translation','Translation'],['completed','Completed']];
   $('#frf').innerHTML=ff.map(([k,l])=>`<button type="button" class="chip ${fState.fr===k?'on':''}" data-f="fr" data-k="${k}">${l}</button>`).join('');
@@ -738,6 +749,59 @@ function renderContacts(){
         ${m&&safeUrl(m.viewUrl)?`<a class="btn sm ghost" href="${esc(safeUrl(m.viewUrl))}" target="_blank" rel="noopener">Open in Gmail</a>`:''}
       </div></div>`}).join(''):'<div class="empty">Nothing here. New emails come from the daily search.</div>';
 }
+
+/* ---------- PITCH CLIENTS (freelance) ---------- */
+const PT_KEY='hia-pitch-edits';let PT={};try{PT=JSON.parse(localStorage.getItem(PT_KEY)||'{}')||{}}catch{}
+const ptSave=()=>{try{localStorage.setItem(PT_KEY,JSON.stringify(PT))}catch{}};
+function isPitch(o){return o.kind==='client'&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.contact||'')}
+function ptState(o){const c=ctStatus(o);if(['sent','replied'].includes(c.st))return{st:c.st,m:c.m};return{st:o.status==='dismissed'?'no':'todo',m:c.m}}
+function ptMsg(o){const e=PT[o.id];if(e)return e;
+  if(o.pitch&&o.pitch.body)return{subject:o.pitch.subject,body:o.pitch.body+'\n\nCordialement,\n'+sigOf(S.profile||{})};
+  return templateMessage(o,'client')}
+function ptFollow(o,m){return{subject:'Re: '+String(m.subject||'').replace(/^re:\s*/i,''),body:`Bonjour,\n\nJe reviens vers vous au sujet de mon message du ${new Date(m.sentAt).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}. Si votre équipe a une pièce à modéliser ou des plans à reprendre, je peux m'en charger.\n\nSi ce n'est pas le bon moment, une simple réponse me suffit et je ne vous relancerai pas.\n\nCordialement,\n${sigOf(S.profile||{})}`}}
+const mailUrl=(app,to,m)=>(app==='gmail'?`googlegmail:///co?to=${encodeURIComponent(to)}&`:`mailto:${encodeURIComponent(to)}?`)+`subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body.replace(/\r?\n/g,'\r\n'))}`;
+function renderPitch(){
+  const rows=S.opps.filter(isPitch).map(o=>Object.assign({o},ptState(o))),cnt=k=>rows.filter(r=>r.st===k).length;
+  const bp=$('#b-pitch');bp.hidden=!cnt('todo');bp.textContent=cnt('todo');
+  if($('#ptl').contains(document.activeElement)&&/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+  fState.pt=fState.pt||'todo';
+  $('#ptf').innerHTML=[['todo','To send'],['sent','Sent'],['replied','Replies'],['no','Not sending']].map(([k,l])=>`<button type="button" class="chip ${fState.pt===k?'on':''}" data-f="pt" data-k="${k}">${l} (${cnt(k)})</button>`).join('');
+  const open=new Set([...document.querySelectorAll('#ptl details[open]')].map(d=>d.closest('[data-id]').dataset.id));
+  const list=rows.filter(r=>r.st===fState.pt).sort((a,b)=>(b.o.score||0)-(a.o.score||0));
+  $('#ptl').innerHTML=list.length?list.map(({o,st,m})=>{const x=ptMsg(o),url=safeUrl(o.url),days=m&&m.sentAt?Math.floor((Date.now()-Date.parse(m.sentAt))/864e5):0;
+    return `<div class="card" data-id="${esc(o.id)}">
+      <b>${esc(o.org||o.title)}</b><div class="meta">${esc(o.location||'')}</div>
+      <div class="mail-to">${esc(o.contact)}</div>
+      ${o.reasons?`<p class="note" style="margin:4px 0">${esc(o.reasons)}</p>`:''}
+      ${url?`<div class="meta"><a href="${esc(url)}" target="_blank" rel="noopener">Company page</a></div>`:''}
+      ${st==='todo'?`<details style="margin-top:8px" ${open.has(o.id)?'open':''}><summary>Read or edit the message</summary>
+        <label>Subject<input data-pt="subject" value="${esc(x.subject)}"></label><label>Message<textarea data-pt="body" style="min-height:300px">${esc(x.body)}</textarea></label>
+        <button class="btn sm ghost" data-pact="reset" type="button">Undo my changes</button></details>
+        <div class="row" style="margin-top:12px"><button class="btn saf" data-pact="gmail" type="button">Open in Gmail</button><button class="btn ghost" data-pact="mail" type="button">Other mail app</button><button class="btn ghost" data-pact="copy" type="button">Copy</button></div>
+        ${o.pitchOpened?`<div class="warn"><b>Did you press send?</b><div class="row" style="margin-top:8px"><button class="btn sm okb" data-pact="sent" type="button">Yes, sent</button><button class="btn sm ghost" data-pact="notyet" type="button">Not yet</button></div></div>`:''}
+        <div class="row" style="margin-top:10px"><button class="btn sm ghost" data-pact="no" type="button">Don't send to this company</button></div>`:''}
+      ${st==='sent'?`<div class="row" style="margin-top:8px"><span class="pill ok">Sent ${esc(fmtD(m.sentAt))}</span></div><div class="row" style="margin-top:10px"><button class="btn sm okb" data-pact="replied" type="button">They replied</button>${days>=5&&!(m.followups>0)?'<button class="btn sm saf" data-pact="follow" type="button">Open follow-up in Gmail</button>':''}</div>${m.followups>0?'<p class="note">One follow-up prepared. That is enough for this company.</p>':days<5?'<p class="note">You can follow up once, 5 days after sending.</p>':''}`:''}
+      ${st==='replied'?'<span class="pill ok">They replied. Answer them in Gmail.</span>':''}
+      ${st==='no'?'<button class="btn sm ghost" style="margin-top:10px" data-pact="back" type="button">Put back</button>':''}
+    </div>`}).join(''):`<div class="empty">${{todo:'No messages waiting. Add a company with its public email.',sent:'Nothing sent yet.',replied:'No replies yet.',no:'Nothing here.'}[fState.pt]}</div>`;
+}
+$('#ptl').addEventListener('input',e=>{const k=e.target.dataset.pt;if(!k)return;const id=e.target.closest('[data-id]').dataset.id,o=S.opps.find(x=>x.id===id);PT[id]=Object.assign({},ptMsg(o),{[k]:e.target.value});ptSave()});
+$('#ptl').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-pact]');if(!b)return;const id=b.closest('[data-id]').dataset.id,o=S.opps.find(x=>x.id===id);if(!o)return;
+  const a=b.dataset.pact,x=ptMsg(o),now=new Date().toISOString();if(document.activeElement)document.activeElement.blur();
+  if(a==='gmail'||a==='mail'){
+    if(set().paused){toast('Email is paused. Resume it in Send first.');return}
+    if(!(S.profile&&S.profile.name&&(S.profile.phone||S.profile.email))){toast('Add your name and phone in Me → Profile first');location.hash='#profile';return}
+    await write('opps/'+id,{pitchOpened:now});location.href=mailUrl(a,o.contact,x);return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(x.subject+'\n\n'+x.body);toast('Copied')}catch{toast('Copy blocked. Select the text instead')}return}
+  if(a==='reset'){delete PT[id];ptSave();renderPitch();return}
+  if(a==='notyet'){await write('opps/'+id,{pitchOpened:''});return}
+  if(a==='no'||a==='back'){await write('opps/'+id,{status:a==='no'?'dismissed':'new'});return}
+  if(a==='sent'){await write('outbox/pt-'+id,{id:'pt-'+id,oppId:id,kind:'client',to:o.contact,subject:x.subject,body:x.body,status:'sent',sentAt:now,created:now,followups:0,attachCv:false},false);await write('opps/'+id,{status:'applied',pitchOpened:''});log('Pitch','Sent to '+(o.org||o.contact));toast('Saved as sent');return}
+  const m=ptState(o).m;if(!m)return;
+  if(a==='replied'){await write('outbox/'+m.id,{status:'replied',repliedAt:now,seen:true});return}
+  if(a==='follow'){const f=ptFollow(o,m);await write('outbox/'+m.id,{followups:1});location.href=mailUrl('gmail',o.contact,f)}
+});
 
 /* ---------- AI ---------- */
 function profileFacts(){
@@ -1195,7 +1259,7 @@ if(PWA){
 }
 
 /* ---------- RENDER + BOOT ---------- */
-function render(){renderContacts();renderDash();renderSeg();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
+function render(){renderContacts();renderPitch();renderDash();renderSeg();renderOpps();renderEmail();renderIncome();renderAgents();renderProfile();renderPrefs()}
 route();render();
 (async()=>{
   const timer=setTimeout(()=>{$('#dbtxt').textContent='Database is slow to answer…'},10000);
