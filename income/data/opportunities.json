@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:56:47Z",
+ "updated": "2026-12-24T13:16:01Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3275,16 +3275,69 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "job-171137",
+   "kind": "job",
+   "title": "Senior Mechanical Design Engineer – Liquid Cooling Systems",
+   "org": "Armada",
+   "location": "USA",
+   "remote": true,
+   "url": "https://jobicy.com/jobs/171137-senior-mechanical-design-engineer-liquid-cooling-systems",
+   "found": "2026-12-24T13:16:01Z",
+   "posted": "2026-12-24",
+   "salary": "USD",
+   "contact": "",
+   "score": 38,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation. Watch out: asks for a senior level. Found automatically on Jobicy (keyword match, not AI) — read the posting before applying.",
+   "desc": "About Armada Armada is the Sovereign AI Infrastructure company. AI is the fastest-moving technology in human history, yet it still runs on a centralized infrastructure model built for a different era: a few massive campuses that take years to build and are rented from providers, networks and jurisdictions you don't control. The Armada Sovereign AI… About Armada Armada is the Sovereign AI Infrastructure company. AI i…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Jobicy"
+  },
+  {
+   "id": "him-httpshimalayasappcompanies8ksolutionsjob",
+   "kind": "job",
+   "title": "AV Broadcast Design Engineer",
+   "org": "8K Solutions",
+   "location": "United States",
+   "remote": true,
+   "url": "https://himalayas.app/companies/8k-solutions/jobs/av-broadcast-design-engineer?utm_source=api",
+   "found": "2026-12-24T13:16:01Z",
+   "posted": "2026-12-24",
+   "salary": "",
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "Broadcast-Design-Engineer Broadcast-Engineer AV-Engineer Media-Infrastructure-Engineering Position Overview The Broadcast Engineer produces conceptual system layouts, signal flow diagrams, and preliminary (pencil) CAD designs that guide detailed engineering development by CAD technicians and fabrication specialists. Position Overview The Broadcast Engineer produces conceptual system layouts, signal flow diagrams, an…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40881954",
+   "kind": "freelance",
+   "title": "Complete Society Flat Interior Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/Complete-Society-Flat-Interior-Drawings",
+   "found": "2026-12-24T13:16:01Z",
+   "posted": "2026-12-24",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 9 bids so far.",
+   "desc": "I need complete interior design drawings for all flat types in a residential society with 1,000+ flats. The work should cover the full home interiors for each applicable flat layout, with clear, accurate AutoCAD drawings suitable for execution. Please prepare coordinated interior design documentation, including space planning, furniture layouts, dimensions, and other necessary drawing details for each flat type. The…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261223-0300",
-   "t": "2026-12-23T03:00:15Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261223-0403",
    "t": "2026-12-23T04:03:42Z",
@@ -3486,6 +3539,13 @@
    "t": "2026-12-24T11:56:47Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261224-1316",
+   "t": "2026-12-24T13:16:01Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +1, RemoteOK +0, Himalayas +1, Freelancer.com +1",
    "src": "worker"
   }
  ]
