@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:06:06Z",
+ "updated": "2026-12-24T15:59:49Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3335,16 +3335,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40882199",
+   "kind": "freelance",
+   "title": "Refine Robot Head 3D Model",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-art/Refine-Robot-Head-Model",
+   "found": "2026-12-24T15:59:49Z",
+   "posted": "2026-12-24",
+   "salary": "30.0–250.0 AUD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 AUD fixed price, 34 bids so far.",
+   "desc": "I need an existing robot 3D model updated by improving its overall shape and details, with the main focus on the head and face. The revised model should have cleaner forms, stronger facial features, and more refined detailing while maintaining the character’s existing design direction. Please provide the updated 3D model in a clean, usable format, with the head and face visibly improved and integrated naturally with…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40882197",
+   "kind": "freelance",
+   "title": "3D Character Artist Needed – Convert 2D Fantasy Character into a High-Quality 3D Model",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/blender/Character-Artist-Needed-Convert-Fantasy",
+   "found": "2026-12-24T15:59:49Z",
+   "posted": "2026-12-24",
+   "salary": "10.0–30.0 USD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 USD fixed price, 15 bids so far.",
+   "desc": "We are looking for a talented 3D character artist to create one high-quality 3D character based on our existing 2D character illustration for a dark fantasy mobile RPG. We will provide full-body artwork and a detailed facial reference. The most important requirement is accurately preserving the original character's identity, facial features, body proportions, clothing, accessories and artistic style. REQUIREMENTS - …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261223-0558",
-   "t": "2026-12-23T05:58:57Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261223-0725",
    "t": "2026-12-23T07:25:08Z",
@@ -3546,6 +3583,13 @@
    "t": "2026-12-24T15:06:06Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261224-1559",
+   "t": "2026-12-24T15:59:49Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
