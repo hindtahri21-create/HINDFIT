@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:52:28Z",
+ "updated": "2026-12-25T13:06:21Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3467,16 +3467,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40883142",
+   "kind": "freelance",
+   "title": "SolidWorks Gantry based Pick-and-Place System Design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/SolidWorks-Gantry-based-Pick-Place",
+   "found": "2026-12-25T13:06:21Z",
+   "posted": "2026-12-25",
+   "salary": "37500.0–75000.0 INR (fixed price)",
+   "payment": 56250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 37500.0–75000.0 INR fixed price, 15 bids so far.",
+   "desc": "I need a complete 3D SolidWorks model for a gantry based pick-and-place handling solution. After the 3D design is complete, I need the full manufacturing documentation, including: - Detailed manufacturing drawings - Bill of Materials (BoM) - Assembly and operating manual - 3D model. The model and drawings should be suitable for fabrication and assembly, with clear component details, dimensions, and assembly informat…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261224-0403",
-   "t": "2026-12-24T04:03:47Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261224-0506",
    "t": "2026-12-24T05:06:29Z",
@@ -3678,6 +3693,13 @@
    "t": "2026-12-25T11:52:28Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261225-1306",
+   "t": "2026-12-25T13:06:21Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
