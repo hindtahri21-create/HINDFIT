@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:52:12Z",
+ "updated": "2026-12-25T21:49:08Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3508,16 +3508,75 @@
    "risk": "medium — unverified automatic match",
    "status": "new",
    "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40883577",
+   "kind": "freelance",
+   "title": "CAD Drawing Layout Redesign -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/CAD-Drawing-Layout-Redesign-40883577",
+   "found": "2026-12-25T21:49:08Z",
+   "posted": "2026-12-25",
+   "salary": "20.0–250.0 GBP (fixed price)",
+   "payment": 135,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 20.0–250.0 GBP fixed price, 53 bids so far.",
+   "desc": "I need an experienced CAD designer to change the layout or design of an existing CAD drawing. The updated measurements will be based on a marked-up copy of the current drawing. Requirements: - Change layout or design - Update measurements using a marked-up copy - Deliver in both DWG and PDF formats Ideal Skills and Experience: - Proficiency in CAD software - Attention to detail - Experience with layout modifications…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40883576",
+   "kind": "freelance",
+   "title": "CAD Drawing Layout Redesign",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/CAD-Drawing-Layout-Redesign",
+   "found": "2026-12-25T21:49:08Z",
+   "posted": "2026-12-25",
+   "salary": "20.0–250.0 GBP (fixed price)",
+   "payment": 135,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 20.0–250.0 GBP fixed price, 48 bids so far.",
+   "desc": "I need an experienced CAD designer to change the layout or design of an existing CAD drawing. The updated measurements will be based on a marked-up copy of the current drawing. Requirements: - Change layout or design - Update measurements using a marked-up copy - Deliver in both DWG and PDF formats Ideal Skills and Experience: - Proficiency in CAD software - Attention to detail - Experience with layout modifications…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40883412",
+   "kind": "freelance",
+   "title": "Architectural Freelancer for 3D Modeling",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/Architectural-Freelancer-for-Modeling",
+   "found": "2026-12-25T21:49:08Z",
+   "posted": "2026-12-25",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 40,
+   "reasons": "Matched: CAD / drawings, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 70 bids so far.",
+   "desc": "As a freelance architect, I'm seeking an experienced professional in the architectural field to assist me with various tasks related to 3D modeling, design concept development, and construction documentation. Key Responsibilities: - 3D Modeling and Rendering: You'll be responsible for helping me to visualize and present architectural designs in 3D. This includes creating realistic and visually appealing models. - De…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261224-1415",
-   "t": "2026-12-24T14:15:32Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261224-1506",
    "t": "2026-12-24T15:06:06Z",
@@ -3719,6 +3778,13 @@
    "t": "2026-12-25T20:52:12Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261225-2149",
+   "t": "2026-12-25T21:49:08Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +3",
    "src": "worker"
   }
  ]
