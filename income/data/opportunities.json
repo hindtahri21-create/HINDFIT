@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:56:59Z",
+ "updated": "2026-12-25T11:52:28Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3423,16 +3423,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40883097",
+   "kind": "freelance",
+   "title": "Mechanical Parts 3D Modeling - 25/12/2026 06:17 EST",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Mechanical-Parts-Modeling-EST",
+   "found": "2026-12-25T11:52:28Z",
+   "posted": "2026-12-25",
+   "salary": "100.0–400.0 INR (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 100.0–400.0 INR hourly, 4 bids so far.",
+   "desc": "I need an experienced AutoCAD professional to build a complete 3D model of a set of mechanical parts. The model must be accurate enough for downstream manufacturing use, so I will be relying on you to include every feature—from hole patterns and tolerances to surface finishes—exactly as shown in my reference sketches and datasheets. To make the project genuinely useful on the shop floor, please generate three compan…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40883098",
+   "kind": "freelance",
+   "title": "DIN Rail Raspberry Pi 5 Enclosure",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-design/DIN-Rail-Raspberry-Enclosure",
+   "found": "2026-12-25T11:52:28Z",
+   "posted": "2026-12-25",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 35 bids so far.",
+   "desc": "Design all the necessary parts for a DIN rail mounted case that will house the following components: • Raspberry Pi5 board. (see Datasheet) • Waveshare Pi5 Connector Adapter (E) – SKU: 35344 (see Details ) • A bespoke fibre optic expansion module for the GPIO of the Raspberry Pi5 board (refer to 3D model and files attached) The format of the case should comply with DIN 43880. The housing can be mounted on a TS 35 DI…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261224-0301",
-   "t": "2026-12-24T03:01:45Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261224-0403",
    "t": "2026-12-24T04:03:47Z",
@@ -3634,6 +3671,13 @@
    "t": "2026-12-25T10:56:59Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261225-1152",
+   "t": "2026-12-25T11:52:28Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
