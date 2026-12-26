@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T23:45:20Z",
+ "updated": "2026-12-26T01:18:23Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3596,16 +3596,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40883657",
+   "kind": "freelance",
+   "title": "Test Autodesk Inventor Add-In Usability -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/autodesk-inventor/Test-Autodesk-Inventor-Add-Usability-40883657",
+   "found": "2026-12-26T01:18:23Z",
+   "posted": "2026-12-26",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 2 bids so far.",
+   "desc": "I have a specific request: download the trial version of Autodesk Inventor along with the first add-in I have attached and put it through its paces in real-world use. The single goal is to judge how useful the add-in’s features are during everyday design tasks, especially while creating and editing 3D parts. Ease of use and overall convenience matter, but your primary lens should be practical value for actual design…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261224-1659",
-   "t": "2026-12-24T16:59:38Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261224-1753",
    "t": "2026-12-24T17:53:31Z",
@@ -3805,6 +3820,13 @@
   {
    "id": "a-20261225-2345",
    "t": "2026-12-25T23:45:20Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261226-0118",
+   "t": "2026-12-26T01:18:23Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
