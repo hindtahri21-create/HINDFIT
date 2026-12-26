@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T07:14:55Z",
+ "updated": "2026-12-26T08:05:52Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3662,16 +3662,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40884001",
+   "kind": "freelance",
+   "title": "SIRANOVA Sira Pro – 3D Printable Robot Enclosure STL Files",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-design/SIRANOVA-Sira-Pro-Printable-Robot",
+   "found": "2026-12-26T08:05:52Z",
+   "posted": "2026-12-26",
+   "salary": "10.0–50.0 USD (fixed price)",
+   "payment": 30,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 60,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–50.0 USD fixed price, 25 bids so far.",
+   "desc": "3D-printable enclosure CAD / STL files for SIRANOVA Sira Pro educational robot We need a 3D designer to create print-ready STL files for the Sira Pro desktop educational robot enclosure, based on our existing concept reference: https://shop.siranova.international/products/sira-pro-egitim-robotu . The work is mechanical enclosure design ONLY. We will print, assemble and install all electronics ourselves in Türkiye. N…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261224-2256",
-   "t": "2026-12-24T22:56:05Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261224-2349",
    "t": "2026-12-24T23:49:41Z",
@@ -3871,6 +3886,13 @@
   {
    "id": "a-20261226-0714",
    "t": "2026-12-26T07:14:55Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261226-0805",
+   "t": "2026-12-26T08:05:52Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
