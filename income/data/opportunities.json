@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:57:19Z",
+ "updated": "2026-12-27T19:48:52Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3945,16 +3945,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40885928",
+   "kind": "freelance",
+   "title": "Convert Inventor Part to SolidWorks",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/autodesk-inventor/Convert-Inventor-Part-SolidWorks",
+   "found": "2026-12-27T19:48:52Z",
+   "posted": "2026-12-27",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 7 bids so far.",
+   "desc": "I need an original Autodesk Inventor part file (.ipt) recreated as a native SolidWorks part file compatible with SolidWorks 2024 or newer. The SolidWorks model must include the full editable feature history, with properly recreated sketches and features rather than a simple imported solid. The completed file should accurately match the original part geometry and provide a clear, fully editable SolidWorks feature tre…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40885915",
+   "kind": "freelance",
+   "title": "Functional 3D Modeling and Visuals",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/ai-hw-sw/Functional-Modeling-Visuals",
+   "found": "2026-12-27T19:48:52Z",
+   "posted": "2026-12-27",
+   "salary": "15.0–25.0 USD (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 15.0–25.0 USD hourly, 33 bids so far.",
+   "desc": "I need functional 3D modeling for 3D printing, AI-assisted 3D visualizations, product concepts, or short vertical promotional videos. For 3D-printing work, the final STL files must be clean, watertight, accurately dimensioned, and prepared with suitable print-ready tolerances. I can provide measurements, floor plans, sketches, photos, or reference images as needed. Clear communication and a fast turnaround are impor…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261226-1301",
-   "t": "2026-12-26T13:01:00Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261226-1353",
    "t": "2026-12-26T13:53:25Z",
@@ -4156,6 +4193,13 @@
    "t": "2026-12-27T18:57:19Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261227-1948",
+   "t": "2026-12-27T19:48:52Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
