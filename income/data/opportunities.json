@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T08:56:14Z",
+ "updated": "2026-12-27T09:53:00Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3879,16 +3879,31 @@
    "risk": "medium — unverified automatic match",
    "status": "new",
    "source": "auto:Jobicy"
+  },
+  {
+   "id": "fl-40885289",
+   "kind": "freelance",
+   "title": "Modern Minimalist Ring CAD Design -- 2",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/graphic-design/Modern-Minimalist-Ring-CAD-Design",
+   "found": "2026-12-27T09:53:00Z",
+   "posted": "2026-12-27",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 8 bids so far.",
+   "desc": "I'm seeking a skilled CAD designer to create detailed designs for a modern minimal style ring. Requirements: - Design CAD files for a modern minimal ring - Experience in jewellery design, particularly rings - Attention to detail and creativity in minimalistic designs Ideal Skills: - Proficiency in CAD software - Previous experience with jewellery, especially modern minimal styles - Strong portfolio showcasing releva…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261226-0258",
-   "t": "2026-12-26T02:58:05Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261226-0358",
    "t": "2026-12-26T03:58:31Z",
@@ -4090,6 +4105,13 @@
    "t": "2026-12-27T08:56:14Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261227-0953",
+   "t": "2026-12-27T09:53:00Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
