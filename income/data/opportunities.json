@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:55:34Z",
+ "updated": "2026-12-27T14:48:57Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3901,16 +3901,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40885607",
+   "kind": "freelance",
+   "title": "2D Gas Pipeline Assembly Drafting",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Gas-Pipeline-Assembly-Drafting",
+   "found": "2026-12-27T14:48:57Z",
+   "posted": "2026-12-27",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 9 bids so far.",
+   "desc": "I need an overall 2D assembly layout for a gas pipeline. The drawing should clearly present the complete pipeline arrangement in a clean, accurate, and professional format suitable for review and coordination. Please create the layout based on the information and references I provide, with clear drafting standards, readable dimensions, and properly organized annotations. The final deliverable should be an editable 2…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40885579",
+   "kind": "freelance",
+   "title": "Building Floor Plan Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Building-Floor-Plan-Drawing-40885579",
+   "found": "2026-12-27T14:48:57Z",
+   "posted": "2026-12-27",
+   "salary": "15.0–25.0 USD (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 15.0–25.0 USD hourly, 44 bids so far.",
+   "desc": "I need a clear, accurate 2D floor plan for a building or room. The drawing should present the layout in a professional, easy-to-read format suitable for planning and reference. Please deliver the final floor plan in a commonly editable format, along with a PDF or high-resolution version for viewing and sharing.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261226-0805",
-   "t": "2026-12-26T08:05:52Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261226-0854",
    "t": "2026-12-26T08:54:42Z",
@@ -4112,6 +4149,13 @@
    "t": "2026-12-27T13:55:34Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261227-1448",
+   "t": "2026-12-27T14:48:57Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
