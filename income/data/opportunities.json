@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:01:06Z",
+ "updated": "2026-12-27T05:55:15Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -3816,16 +3816,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40885079",
+   "kind": "freelance",
+   "title": "Compra de Arquivos Nativos Siemens NX",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/siemens-nx/Compra-Arquivos-Nativos-Siemens",
+   "found": "2026-12-27T05:55:15Z",
+   "posted": "2026-12-27",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 60,
+   "reasons": "Matched: Siemens NX, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 1 bids so far.",
+   "desc": "Estamos desenvolvendo um software com fins pedagógicos voltado para estudantes que desejam aprender e se aprimorar no uso do Siemens NX. Para enriquecer o material e a base de estudos, buscamos profissionais ou projetistas que já tenham modelado peças e montagens no software Siemens NX e tenham interesse em licenciar ou vender seus arquivos nativos (.prt). Requisitos e escopo: - Disponibilizar arquivos 3D modelados …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261225-2149",
-   "t": "2026-12-25T21:49:08Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +3",
-   "src": "worker"
-  },
   {
    "id": "a-20261225-2250",
    "t": "2026-12-25T22:50:26Z",
@@ -4027,6 +4042,13 @@
    "t": "2026-12-27T05:01:06Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261227-0555",
+   "t": "2026-12-27T05:55:15Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
