@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:04:49Z",
+ "updated": "2026-12-28T11:58:31Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4059,13 +4059,6 @@
  ],
  "logs": [
   {
-   "id": "a-20261227-0118",
-   "t": "2026-12-27T01:18:10Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
-   "src": "worker"
-  },
-  {
    "id": "a-20261227-0259",
    "t": "2026-12-27T02:59:42Z",
    "agent": "Free job search (GitHub)",
@@ -4264,6 +4257,13 @@
   {
    "id": "a-20261228-1104",
    "t": "2026-12-28T11:04:49Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261228-1158",
+   "t": "2026-12-28T11:58:31Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
    "src": "worker"
