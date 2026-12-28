@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:56:46Z",
+ "updated": "2026-12-28T19:06:36Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4206,16 +4206,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40887361",
+   "kind": "freelance",
+   "title": "Automotive Surface Designer — Complete LMP-Style Prototype Body Design to Machinable 1:1 STEP",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/catia/Automotive-Surface-Designer-Complete-LMP",
+   "found": "2026-12-28T19:06:36Z",
+   "posted": "2026-12-28",
+   "salary": "1500.0–3000.0 USD (fixed price)",
+   "payment": 2250,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 85,
+   "reasons": "Matched: CATIA, automotive, CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–3000.0 USD fixed price, 47 bids so far.",
+   "desc": "We are developing an original closed-cockpit prototype racing car and need an experienced automotive surface designer to complete the full body design and deliver production-ready CAD. We provide: - Approved design reference images (front / side / rear / top design intent) - A fixed monocoque STEP file (2,850 × 1,420 × 1,050 mm) — this geometry is the basis and must not be changed - Overall dimensions: length 4,962 …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261227-0805",
-   "t": "2026-12-27T08:05:26Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +1, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261227-0856",
    "t": "2026-12-27T08:56:14Z",
@@ -4417,6 +4432,13 @@
    "t": "2026-12-28T17:56:46Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261228-1906",
+   "t": "2026-12-28T19:06:36Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
