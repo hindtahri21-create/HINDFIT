@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T09:16:15Z",
+ "updated": "2026-12-29T10:10:57Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4382,16 +4382,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40888250",
+   "kind": "freelance",
+   "title": "Residential Floor Plan CAD Drafting",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Residential-Floor-Plan-CAD-Drafting",
+   "found": "2026-12-29T10:10:57Z",
+   "posted": "2026-12-29",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 75 bids so far.",
+   "desc": "I’m looking for an experienced architectural CAD designer to convert a fully dimensioned hand-drawn residential floor plan into a clean, accurate, and professionally presented 2D AutoCAD drawing. The project involves a simple single-storey apartment of approximately 80–100 sqm, featuring 2–3 bedrooms, straight walls, and a finalized layout. All required dimensions and design details will be provided. This is strictl…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261227-1857",
-   "t": "2026-12-27T18:57:19Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261227-1948",
    "t": "2026-12-27T19:48:52Z",
@@ -4593,6 +4608,13 @@
    "t": "2026-12-29T09:16:15Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261229-1010",
+   "t": "2026-12-29T10:10:57Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
