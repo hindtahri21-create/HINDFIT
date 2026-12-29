@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T10:10:57Z",
+ "updated": "2026-12-29T11:02:02Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4404,16 +4404,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40888337",
+   "kind": "freelance",
+   "title": "Introduce Historical CAD Archive Contacts",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-solidworks/Introduce-Historical-CAD-Archive",
+   "found": "2026-12-29T11:02:02Z",
+   "posted": "2026-12-29",
+   "salary": "10.0–20.0 GBP (fixed price)",
+   "payment": 15,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 85,
+   "reasons": "Matched: CATIA, Siemens NX, CAD / drawings, mechanical design, technical documentation. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–20.0 GBP fixed price, 2 bids so far.",
+   "desc": "We work with a client that licenses historical technical archives from engineering and manufacturing companies. When the data qualifies, the minimum licence fee is USD 50,000 (confirmed after review of a small sample).Your incentive comes from the company you introduce — not from us. Many engineers and consultants arrange a finder’s fee or percentage directly with the company for making the introduction. You negotia…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40888296",
+   "kind": "freelance",
+   "title": "Autocad Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/cad-drafting-review/Autocad-Drawing",
+   "found": "2026-12-29T11:02:02Z",
+   "posted": "2026-12-29",
+   "salary": "600.0–1500.0 INR (fixed price)",
+   "payment": 1050,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 600.0–1500.0 INR fixed price, 17 bids so far.",
+   "desc": "I need an AutoCAD drawing for updating an existing Site, road, or land layout. The final drawing should clearly reflect the required revisions and be provided in an editable AutoCAD format.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261227-1948",
-   "t": "2026-12-27T19:48:52Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
-   "src": "worker"
-  },
   {
    "id": "a-20261227-2048",
    "t": "2026-12-27T20:48:40Z",
@@ -4615,6 +4652,13 @@
    "t": "2026-12-29T10:10:57Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261229-1102",
+   "t": "2026-12-29T11:02:02Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
