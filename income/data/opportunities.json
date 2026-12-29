@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:17:11Z",
+ "updated": "2026-12-29T06:37:58Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4316,16 +4316,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40888005",
+   "kind": "freelance",
+   "title": "Automotive Stamping RFQ Costing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Automotive-Stamping-RFQ-Costing",
+   "found": "2026-12-29T06:37:58Z",
+   "posted": "2026-12-29",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: automotive, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 3 bids so far.",
+   "desc": "I need accurate RFQ costing for automotive stamped sheet-metal parts, covering both one-time prototype costs and regular production costs. I can provide 2D drawings with dimensions and 3D CAD models to support the estimate. Please assess material, press tooling, stamping operations, labor, secondary processes, scrap, overheads, and any other relevant fabrication factors. The deliverable should be a clear, itemized c…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40887854",
+   "kind": "freelance",
+   "title": "3D Print of Technical Drawing",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-animation/Print-Technical-Drawing",
+   "found": "2026-12-29T06:37:58Z",
+   "posted": "2026-12-29",
+   "salary": "10.0–30.0 USD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 USD fixed price, 37 bids so far.",
+   "desc": "I need a 3D model created from a technical drawing or CAD file. The final output should be a physical 3D print. The printed item will serve as a working or replacement part. Requirements: - Convert technical drawing or CAD file into a 3D model - Ensure model is suitable for 3D printing - Deliver high-quality, functional printed part Ideal Skills: - Proficiency in CAD software - Experience with 3D modeling and printi…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261227-1547",
-   "t": "2026-12-27T15:47:05Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261227-1649",
    "t": "2026-12-27T16:49:54Z",
@@ -4527,6 +4564,13 @@
    "t": "2026-12-29T04:17:11Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261229-0637",
+   "t": "2026-12-29T06:37:58Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
