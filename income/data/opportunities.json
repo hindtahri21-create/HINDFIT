@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T15:03:35Z",
+ "updated": "2026-12-29T16:00:05Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4470,16 +4470,53 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40888594",
+   "kind": "freelance",
+   "title": "CNC-Ready STL to STEP Concan help reconstruct your two STL models into accurate, fully editable STEP files suitable for CNC machining. My f…",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/CNC-Ready-STL-STEP-Concan",
+   "found": "2026-12-29T16:00:05Z",
+   "posted": "2026-12-29",
+   "salary": "250.0–750.0 USD (fixed price)",
+   "payment": 500,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 250.0–750.0 USD fixed price, 43 bids so far.",
+   "desc": "I need an STL file converted into a clean, accurate STEP model for CNC machining production. The model should be rebuilt and simplified where needed to make it practical for machining, while preserving the intended overall shape. Please add rounded inside corners where required so cutting tools can machine the part effectively. The final deliverable must be a CNC-ready STEP file with clean, usable CAD geometry rathe…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40888574",
+   "kind": "freelance",
+   "title": "Precise 3D STL to STEP Model Conversion (for CNC Machining)",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-cad/Precise-STL-STEP-Model-Conversion",
+   "found": "2026-12-29T16:00:05Z",
+   "posted": "2026-12-29",
+   "salary": "8.0–30.0 EUR (fixed price)",
+   "payment": 19,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 8.0–30.0 EUR fixed price, 35 bids so far.",
+   "desc": "I have two STL files containing 3D models intended for 3D printing. I would like these models to be converted into fully editable STEP files suitable for CNC machining. This is not a simple mesh-to-STEP conversion. The models require accurate CAD reconstruction to ensure that all dimensions, geometries, contours, and surface details are preserved with maximum precision. The STEP files will be used to machine physica…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261228-0127",
-   "t": "2026-12-28T01:27:47Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261228-0301",
    "t": "2026-12-28T03:01:39Z",
@@ -4681,6 +4718,13 @@
    "t": "2026-12-29T15:03:35Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261229-1600",
+   "t": "2026-12-29T16:00:05Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
    "src": "worker"
   }
  ]
