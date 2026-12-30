@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:59:27Z",
+ "updated": "2026-12-30T10:57:36Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4646,16 +4646,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40889774",
+   "kind": "freelance",
+   "title": "Refine Compact Motorized Prototype",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-modelling/Refine-Compact-Motorized-Prototype",
+   "found": "2026-12-30T10:57:36Z",
+   "posted": "2026-12-30",
+   "salary": "1500.0–12500.0 INR (fixed price)",
+   "payment": 7000,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 45,
+   "reasons": "Matched: CAD / drawings, mechanical design. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 1500.0–12500.0 INR fixed price, 3 bids so far.",
+   "desc": "I need to improve an existing compact motorized mechanism currently at the prototype stage. The work will involve reviewing the current design, identifying practical mechanical improvements, and refining it for better prototype performance and manufacturability. This project requires an NDA before I can share drawings, specifications, and prototype details. Please be comfortable working with confidential product inf…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261228-2255",
-   "t": "2026-12-28T22:55:04Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
-   "src": "worker"
-  },
   {
    "id": "a-20261228-2352",
    "t": "2026-12-28T23:52:04Z",
@@ -4857,6 +4872,13 @@
    "t": "2026-12-30T09:59:27Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +2",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261230-1057",
+   "t": "2026-12-30T10:57:36Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
