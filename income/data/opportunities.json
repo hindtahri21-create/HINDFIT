@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:09:39Z",
+ "updated": "2026-12-31T06:04:36Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4863,16 +4863,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40890875",
+   "kind": "freelance",
+   "title": "Comprehensive CAD Jewelry Design",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-design/Comprehensive-CAD-Jewelry-Design",
+   "found": "2026-12-31T06:04:36Z",
+   "posted": "2026-12-31",
+   "salary": "115.0–200.0 HKD (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 115.0–200.0 HKD hourly, 3 bids so far.",
+   "desc": "I need CAD files for a complete range of jewelry designs, including rings, necklaces, and earrings. Requirements: - Convert provided images into precise CAD designs. - Designs must be suitable for 3D printing and production. Ideal candidates will have: - Proficiency in CAD software specialized for jewelry. - Strong attention to detail and design accuracy. - Experience in 3D printing and jewelry production processes.…",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261229-2154",
-   "t": "2026-12-29T21:54:25Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261229-2249",
    "t": "2026-12-29T22:49:23Z",
@@ -5074,6 +5089,13 @@
    "t": "2026-12-31T05:09:39Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261231-0604",
+   "t": "2026-12-31T06:04:36Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Remotive +0, Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
