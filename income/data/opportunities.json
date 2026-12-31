@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:07:39Z",
+ "updated": "2026-12-31T04:06:24Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4819,16 +4819,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40890747",
+   "kind": "freelance",
+   "title": "Update Bali Villa Drawings",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/2d-drafting/Update-Bali-Villa-Drawings",
+   "found": "2026-12-31T04:06:24Z",
+   "posted": "2026-12-31",
+   "salary": "8.0–15.0 AUD (hourly)",
+   "payment": 0,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 8.0–15.0 AUD hourly, 14 bids so far.",
+   "desc": "I need existing 2D CAD drawings updated for a three-bedroom, three-bathroom residential villa renovation in Bali, Indonesia. The villa is approximately 250 m² on a 400 m² plot. The first priority is to review the roof structure drawings, correct them and turn them into detailed drawings for construction. The roof design is already settled. I can explain how I expect the supporting structure to be represented, while …",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261229-2000",
-   "t": "2026-12-29T20:00:35Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261229-2056",
    "t": "2026-12-29T20:56:33Z",
@@ -5030,6 +5045,13 @@
    "t": "2026-12-31T03:07:39Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261231-0406",
+   "t": "2026-12-31T04:06:24Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
   }
  ]
