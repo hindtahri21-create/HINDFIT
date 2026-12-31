@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T04:06:24Z",
+ "updated": "2026-12-31T05:09:39Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4841,16 +4841,31 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "fl-40890752",
+   "kind": "freelance",
+   "title": "Design Replacement Plastic Clip",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/3d-printing/Design-Replacement-Plastic-Clip",
+   "found": "2026-12-31T05:09:39Z",
+   "posted": "2026-12-31",
+   "salary": "10.0–30.0 AUD (fixed price)",
+   "payment": 20,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 50,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 10.0–30.0 AUD fixed price, 25 bids so far.",
+   "desc": "I need a small plastic clip printed to replace a broken one. Requirements: - Designed to hold two parts together firmly - Must be durable and functional I can provide: - Photos of the broken clip next to a ruler for accurate dimensions Ideal skills: - Proficiency in 3D modeling and printing - Experience with durable plastic materials",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261229-2056",
-   "t": "2026-12-29T20:56:33Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261229-2154",
    "t": "2026-12-29T21:54:25Z",
@@ -5050,6 +5065,13 @@
   {
    "id": "a-20261231-0406",
    "t": "2026-12-31T04:06:24Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20261231-0509",
+   "t": "2026-12-31T05:09:39Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +1",
    "src": "worker"
