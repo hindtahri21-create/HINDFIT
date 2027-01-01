@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:53:11Z",
+ "updated": "2027-01-01T21:48:35Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -5011,16 +5011,50 @@
    "risk": "medium — unverified automatic match",
    "status": "new",
    "source": "auto:Himalayas"
+  },
+  {
+   "id": "him-httpshimalayasappcompaniesfergusoncomjob",
+   "kind": "job",
+   "title": "VDC Industrial Specialist",
+   "org": "Ferguson",
+   "location": "United States",
+   "remote": true,
+   "url": "https://himalayas.app/companies/ferguson-com/jobs/vdc-industrial-specialist?utm_source=api",
+   "found": "2027-01-01T21:48:35Z",
+   "posted": "2027-01-01",
+   "salary": "",
+   "contact": "",
+   "score": 43,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings, open worldwide. Watch out: asks for a senior level. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "VDC-Specialist Virtual-Design-And-Construction CAD-Drafter Industrial-Drafter BIM-Specialist Job Posting: Since 1953, Ferguson has been a source of quality supplies for a variety of industries. Job Posting: Since 1953, Ferguson has been a source of quality supplies for a variety of industries. Together We Build Better infrastructure, better homes and better businesses. We exist to make our customers’ complex project…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
+  },
+  {
+   "id": "fl-40892725",
+   "kind": "freelance",
+   "title": "Cut Motorcycle Key From Code",
+   "org": "Freelancer.com client",
+   "location": "Remote",
+   "remote": true,
+   "url": "https://www.freelancer.com/projects/locksmith/Cut-Motorcycle-Key-From-Code",
+   "found": "2027-01-01T21:48:35Z",
+   "posted": "2027-01-01",
+   "salary": "30.0–250.0 USD (fixed price)",
+   "payment": 140,
+   "feePct": 10,
+   "hours": 0,
+   "contact": "",
+   "score": 35,
+   "reasons": "Matched: CAD / drawings. Found automatically on Freelancer.com (keyword match, not AI) — read the posting before applying. Budget 30.0–250.0 USD fixed price, 5 bids so far.",
+   "desc": "I need a new standard metal motorcycle key cut with no electronics, chip, or remote buttons. I can provide the motorcycle lock or key code, and the finished key must work with all locks on the motorcycle, not just the ignition. Please ensure the key is accurately cut and tested for smooth operation across the ignition, fuel cap, and any other matching locks.",
+   "risk": "medium — check the client's payment verification on Freelancer",
+   "status": "new",
+   "source": "auto:Freelancer.com"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261231-1410",
-   "t": "2026-12-31T14:10:58Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261231-1502",
    "t": "2026-12-31T15:02:57Z",
@@ -5222,6 +5256,13 @@
    "t": "2027-01-01T20:53:11Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20270101-2148",
+   "t": "2027-01-01T21:48:35Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +1",
    "src": "worker"
   }
  ]
