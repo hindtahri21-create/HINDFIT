@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:00:14Z",
+ "updated": "2027-01-01T19:54:35Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -4992,16 +4992,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "him-httpshimalayasappcompaniesleidosjobsmech",
+   "kind": "job",
+   "title": "Mechanical Sr. Designer",
+   "org": "Leidos",
+   "location": "United States",
+   "remote": true,
+   "url": "https://himalayas.app/companies/leidos/jobs/mechanical-sr-designer?utm_source=api",
+   "found": "2027-01-01T19:54:35Z",
+   "posted": "2027-01-01",
+   "salary": "",
+   "contact": "",
+   "score": 38,
+   "reasons": "Matched: CAD / drawings, mechanical design, technical documentation. Watch out: asks for a senior level. Found automatically on Himalayas (keyword match, not AI) — read the posting before applying.",
+   "desc": "Mechanical-Designer CAD-Designer Design-Engineer Design-Drafter This position is a full-time remote position Please be advised that during the interview, you will be required to keep your camera on, and your interviewer will be taking your picture for identification purposes if an offer letter is extended to you. This position is a full-time remote position Please be advised that during the interview, you will be re…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Himalayas"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261231-1154",
-   "t": "2026-12-31T11:54:26Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261231-1311",
    "t": "2026-12-31T13:11:20Z",
@@ -5203,6 +5215,13 @@
    "t": "2027-01-01T19:00:14Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
+   "src": "worker"
+  },
+  {
+   "id": "a-20270101-1954",
+   "t": "2027-01-01T19:54:35Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +0",
    "src": "worker"
   }
  ]
