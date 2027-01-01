@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:48:35Z",
+ "updated": "2027-01-01T22:49:25Z",
  "opps": [
   {
    "id": "seg-4711454",
@@ -5052,16 +5052,28 @@
    "risk": "medium — check the client's payment verification on Freelancer",
    "status": "new",
    "source": "auto:Freelancer.com"
+  },
+  {
+   "id": "arb-internshipmechanicaldesignintegrationdel",
+   "kind": "job",
+   "title": "Internship- Mechanical Design & Integration",
+   "org": "Fiducial",
+   "location": "Delft",
+   "remote": false,
+   "url": "https://www.arbeitnow.nl/jobs/companies/fiducial/internship-mechanical-design-integration-delft-360351",
+   "found": "2027-01-01T22:49:25Z",
+   "posted": "2027-01-01",
+   "salary": "",
+   "contact": "",
+   "score": 70,
+   "reasons": "Matched: plastic parts / trims, CAD / drawings, mechanical design, technical documentation, offers visa/relocation support. Found automatically on Arbeitnow (keyword match, not AI) — read the posting before applying.",
+   "desc": "Internships WE CANNOT PROVIDE VISA SPONSORSHIP Details Preferred starting date: ASAP Weekly availability: Full-time (5 days/week) Period: 6 months Location: Aerospace Innovation Hub, Delft, the Netherlands About the company Fiducial is a young but fast-growing deep-tech start-up with big ambitions at the frontier of autonomy, perception, and defence. Currently, we are developing software for advanced onboard UAV sit…",
+   "risk": "medium — unverified automatic match",
+   "status": "new",
+   "source": "auto:Arbeitnow"
   }
  ],
  "logs": [
-  {
-   "id": "a-20261231-1502",
-   "t": "2026-12-31T15:02:57Z",
-   "agent": "Free job search (GitHub)",
-   "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
-   "src": "worker"
-  },
   {
    "id": "a-20261231-1558",
    "t": "2026-12-31T15:58:45Z",
@@ -5263,6 +5275,13 @@
    "t": "2027-01-01T21:48:35Z",
    "agent": "Free job search (GitHub)",
    "msg": "Free sources: Arbeitnow +0, Jobicy +0, RemoteOK +0, Himalayas +1, Freelancer.com +1",
+   "src": "worker"
+  },
+  {
+   "id": "a-20270101-2249",
+   "t": "2027-01-01T22:49:25Z",
+   "agent": "Free job search (GitHub)",
+   "msg": "Free sources: Arbeitnow +1, Jobicy +0, RemoteOK +0, Himalayas +0, Freelancer.com +0",
    "src": "worker"
   }
  ]
